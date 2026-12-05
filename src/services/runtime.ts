@@ -38,8 +38,9 @@ const ENV = (() => {
 })();
 
 const WS_API_URL = ENV.VITE_WS_API_URL || '';
-// C-LAB Geo Desk: the API is always this install's own origin.
-const DEFAULT_WEB_API_URL = '';
+// C-LAB Geo Desk: the canonical API origin is this install's own public URL
+// (same origin as the site), never an upstream World Monitor host.
+const DEFAULT_WEB_API_URL = brand.publicUrl.replace(/\/+$/, '');
 const BRAND_HOST = (() => { try { return new URL(brand.publicUrl).hostname; } catch { return ''; } })();
 
 const DEFAULT_REMOTE_HOSTS: Record<string, string> = {
