@@ -185,27 +185,9 @@ test.describe('panel font scaling', () => {
     expect(gaugeGeometry.label.bottom).toBeLessThanOrEqual(gaugeGeometry.delta.top + 0.5);
     expect(gaugeGeometry.delta.bottom).toBeLessThanOrEqual(gaugeGeometry.root.bottom + 0.5);
 
-    const chatPanel = page.locator('.panel[data-panel="chat-analyst"]');
-    await chatPanel.scrollIntoViewIfNeeded();
-    const chatButtons = chatPanel.locator('.chat-analyst-send, .chat-analyst-clear, .chat-analyst-export, .chat-options-toggle');
-    await expect(chatButtons).toHaveCount(4);
-    await expect(chatButtons.first()).toBeVisible({ timeout: 60_000 });
-    const clipping = await chatButtons.evaluateAll(buttons => buttons.map((button) => {
-      const element = button as HTMLElement;
-      const row = element.closest<HTMLElement>('.chat-analyst-input-row, .chat-analyst-toolbar')!;
-      const buttonRect = element.getBoundingClientRect();
-      const rowRect = row.getBoundingClientRect();
-      return {
-        content: element.scrollHeight - element.clientHeight,
-        top: rowRect.top - buttonRect.top,
-        bottom: buttonRect.bottom - rowRect.bottom,
-      };
-    }));
-    for (const button of clipping) {
-      expect(button.content).toBeLessThanOrEqual(0);
-      expect(button.top).toBeLessThanOrEqual(0.5);
-      expect(button.bottom).toBeLessThanOrEqual(0.5);
-    }
+    // C-LAB Geo Desk: the analyst chat panel is switched off in
+    // feature-flags.json (panelsOff), so it must not mount at all.
+    await expect(page.locator('.panel[data-panel="chat-analyst"]')).toHaveCount(0);
   });
 
   test('persists an absolute panel override and captures it in the active tab snapshot', async ({ page }) => {

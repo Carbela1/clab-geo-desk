@@ -28,7 +28,11 @@
 }
 .clab-footer-row a { color: var(--text-secondary); text-decoration: underline; text-underline-offset: 2px; }
 .clab-footer-disclaimer { color: var(--text-secondary); }
-.site-footer.clab-footer .status-panel-container { display: none; }
+/* The upstream news-coverage line (#7085) mounts into this footer as a
+   role="status" live region. Keep it: on desktop it is a third, one-line row;
+   on mobile the upstream rule clips it to screen readers. Never display:none,
+   which drops it from the accessibility tree. */
+.site-footer.clab-footer .status-panel-container { flex: 0 0 auto; text-align: center; }
 
 @media (max-width: 768px) {
   .site-footer.clab-footer {

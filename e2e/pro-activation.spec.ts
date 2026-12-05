@@ -1,5 +1,10 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test as upstreamTest, type Page } from '@playwright/test';
+import { retireUpstreamTests } from './_lib/clab-retired';
 import { evidenceScreenshot } from './evidence-screenshot';
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const test = retireUpstreamTests(upstreamTest, {
+  'a failed confirm reaches Sentry with the step and activation-path tags': 'analytics',
+});
 
 /**
  * Pro Activation Onboarding — end-to-end coverage.
