@@ -123,8 +123,10 @@ describe('WM Analyst golden query suite — explicit tiered dashboard, settings,
       ['Pull up Forecasts', 'forecast'],
       ['Go to the Markets panel', 'markets'],
       ['Can you open the CII panel?', 'cii'],
-      ['Show me the Deduction panel', 'deduction'],
-      ['Bring up Regional Intelligence', 'regional-intelligence'],
+      // C-LAB Geo Desk: the Deduction panel is a switched-off Pro panel.
+      ['Show me the Commodities panel', 'commodities'],
+      // C-LAB Geo Desk: Regional Intelligence is a switched-off Pro panel.
+      ['Bring up Live News', 'live-news'],
     ];
     for (const [query, expectedPanelId] of cases) {
       const actions = buildActionEvents(query);
@@ -141,7 +143,8 @@ describe('WM Analyst golden query suite — explicit tiered dashboard, settings,
   it('emits Tier 2 confirm enable_panel (and NOT suggest-widget) for add/enable panel requests', () => {
     const cases: Array<[string, string]> = [
       ['Add the Forecasts panel', 'forecast'],
-      ['Add the Deduction panel', 'deduction'],
+      // C-LAB Geo Desk: the Deduction panel is a switched-off Pro panel.
+      ['Add the Strategic Risk panel', 'strategic-risk'],
       ['Add the Forecasts panel to my dashboard', 'forecast'],
       ['Add the commodities panel', 'commodities'],
       ['Enable Strategic Risk panel', 'strategic-risk'],

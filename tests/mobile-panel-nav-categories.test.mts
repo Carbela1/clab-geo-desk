@@ -101,14 +101,15 @@ describe('getProPanelKeys (mobile nav PRO chip)', () => {
   // NOTE: runs on the web surface (no Tauri under tsx) — desktop-only
   // premium fields (`_desktop && {...}` in panels.ts) are absent here, so
   // assertions cover the web gating shape.
-  it('includes enabled premium panels, excludes free and disabled ones', () => {
+  it('surfaces no premium panels, even when switched-off Pro panels are enabled in settings', () => {
     const result = getProPanelKeys(settings({
       'stock-analysis': true,   // premium: 'locked' on all surfaces
       'chat-analyst': true,     // premium: 'locked' on all surfaces
       'daily-market-brief': false, // premium but disabled
       intel: true,              // free panel
     }), 'full');
-    assert.deepEqual(result.sort(), ['chat-analyst', 'stock-analysis']);
+    // C-LAB Geo Desk: Pro panels are switched off, so no PRO chip is ever shown.
+    assert.deepEqual(result.sort(), []);
   });
 
   it('drops unknown keys (custom widgets / MCP panels)', () => {
@@ -116,14 +117,13 @@ describe('getProPanelKeys (mobile nav PRO chip)', () => {
     assert.deepEqual(result, []);
   });
 
-  it('full-variant defaults surface a non-empty premium suite', () => {
+  it('full-variant defaults surface no premium suite', () => {
     const enabledDefaults = settings(
       Object.fromEntries((VARIANT_DEFAULTS['full'] ?? []).map((k: string) => [k, true])),
     );
     const result = getProPanelKeys(enabledDefaults, 'full');
-    assert.ok(result.includes('stock-analysis'));
-    assert.ok(result.includes('chat-analyst'));
-    assert.ok(result.length >= 5, `expected a meaningful premium suite, got ${result.join(', ')}`);
+    // C-LAB Geo Desk: no Pro suite (feature-flags.json product.proPanels=false).
+    assert.deepEqual(result, [], `expected no premium panels, got ${result.join(', ')}`);
   });
 });
 
