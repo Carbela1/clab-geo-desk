@@ -150,9 +150,6 @@
         },
         {
           "path": "scripts/seo-umami-collect.mjs"
-        },
-        {
-          "path": "src/services/analytics.ts"
         }
       ]
     },
@@ -1920,9 +1917,6 @@
           "path": "scripts/_widget-data-policy.cjs"
         },
         {
-          "path": "scripts/ais-relay.cjs"
-        },
-        {
           "path": "scripts/audit-resilience-cohorts.mjs"
         },
         {
@@ -1933,24 +1927,6 @@
         },
         {
           "path": "scripts/openapi-inject-servers.mjs"
-        },
-        {
-          "path": "scripts/seed-china-decision-signals.mjs"
-        },
-        {
-          "path": "scripts/seed-infra.mjs"
-        },
-        {
-          "path": "scripts/seed-insights.mjs"
-        },
-        {
-          "path": "scripts/seed-military-maritime-news.mjs"
-        },
-        {
-          "path": "scripts/seed-resilience-scores.mjs"
-        },
-        {
-          "path": "scripts/seed-service-statuses.mjs"
         },
         {
           "path": "scripts/shared/news-catalog.json"
@@ -3483,9 +3459,6 @@
         },
         {
           "path": "src/app/panel-layout.ts"
-        },
-        {
-          "path": "src/config/variant-meta.ts"
         }
       ]
     },
@@ -5308,9 +5281,6 @@
       "references": [
         {
           "path": "src/app/panel-layout.ts"
-        },
-        {
-          "path": "src/config/variant-meta.ts"
         }
       ]
     },
@@ -6175,9 +6145,6 @@
         },
         {
           "path": "src/app/panel-layout.ts"
-        },
-        {
-          "path": "src/config/variant-meta.ts"
         }
       ]
     },
@@ -6578,6 +6545,80 @@
       "references": [
         {
           "path": "scripts/shared/news-catalog.json"
+        }
+      ]
+    },
+    {
+      "host": "geo.clabdesk.com",
+      "provider": "C-LAB Geo Desk web app",
+      "kind": "structured",
+      "observed": true,
+      "license": "Excluded: this install's own web application",
+      "attribution": "Excluded from the external-provider count: first-party web origin.",
+      "status": "excluded",
+      "references": [
+        {
+          "path": "api/oauth/_ema-assertion.ts"
+        },
+        {
+          "path": "scripts/_country-stock-index-moex.mjs"
+        },
+        {
+          "path": "scripts/_upstash-rest.mjs"
+        },
+        {
+          "path": "scripts/build-un-m49-regions.mjs"
+        },
+        {
+          "path": "scripts/china-coverage-health.mjs"
+        },
+        {
+          "path": "scripts/china-macro/calendar.mjs"
+        },
+        {
+          "path": "scripts/china-macro/source-runtime.mjs"
+        },
+        {
+          "path": "scripts/cross-strait-activity/adapters.mjs"
+        },
+        {
+          "path": "scripts/cross-strait-activity/japan-x.mjs"
+        },
+        {
+          "path": "scripts/deploy-error-canary.mjs"
+        },
+        {
+          "path": "scripts/generate-orbital-mission-coverage.mjs"
+        },
+        {
+          "path": "scripts/lib/company-monitoring-classifier-client.mjs"
+        },
+        {
+          "path": "scripts/lib/grid-clock-sources.mjs"
+        },
+        {
+          "path": "scripts/publish-mcp-registry.mjs"
+        },
+        {
+          "path": "scripts/seed-hyperliquid-flow.mjs"
+        },
+        {
+          "path": "scripts/seed-no2-activity.mjs"
+        },
+        {
+          "path": "scripts/seo-aeo-fanout-audit.mjs"
+        },
+        {
+          "path": "scripts/seo-indexnow-submit.mjs"
+        },
+        {
+          "path": "scripts/syndication-candidates.mjs"
+        },
+        {
+          "path": "scripts/verify-sitemaps.mjs"
+        },
+        {
+          "path": "server/_shared/investigations-client.ts"
         }
       ]
     },
@@ -7101,9 +7142,6 @@
       "references": [
         {
           "path": "scripts/lib/discovery-drops.mjs"
-        },
-        {
-          "path": "src/config/variant-meta.ts"
         }
       ]
     },
@@ -8941,6 +8979,24 @@
           "path": "scripts/ais-relay.cjs"
         },
         {
+          "path": "scripts/seed-china-decision-signals.mjs"
+        },
+        {
+          "path": "scripts/seed-infra.mjs"
+        },
+        {
+          "path": "scripts/seed-insights.mjs"
+        },
+        {
+          "path": "scripts/seed-military-maritime-news.mjs"
+        },
+        {
+          "path": "scripts/seed-resilience-scores.mjs"
+        },
+        {
+          "path": "scripts/seed-service-statuses.mjs"
+        },
+        {
           "path": "server/worldmonitor/research/v1/list-tech-events.ts"
         },
         {
@@ -9151,15 +9207,10 @@
       "host": "maps.worldmonitor.app",
       "provider": "maps.worldmonitor.app",
       "kind": "structured",
-      "observed": true,
+      "observed": false,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
       "attribution": "Excluded from the external-provider count: not an ingested upstream dataset.",
-      "status": "excluded",
-      "references": [
-        {
-          "path": "src/services/country-geometry.ts"
-        }
-      ]
+      "status": "excluded"
     },
     {
       "host": "mapservices.weather.noaa.gov",
@@ -11376,9 +11427,6 @@
         },
         {
           "path": "scripts/seed-security-advisories.mjs"
-        },
-        {
-          "path": "src/utils/proxy.ts"
         }
       ]
     },
@@ -13904,9 +13952,6 @@
         },
         {
           "path": "src/app/panel-layout.ts"
-        },
-        {
-          "path": "src/config/variant-meta.ts"
         }
       ]
     },
@@ -15759,6 +15804,20 @@
       ]
     },
     {
+      "host": "worldmonitor",
+      "provider": "Docker Compose app service",
+      "kind": "structured",
+      "observed": true,
+      "license": "Excluded: internal container hostname",
+      "attribution": "Excluded from the provider count: in-cluster service URL.",
+      "status": "excluded",
+      "references": [
+        {
+          "path": "scripts/ais-relay.cjs"
+        }
+      ]
+    },
+    {
       "host": "worldmonitor.app",
       "provider": "World Monitor web app",
       "kind": "structured",
@@ -15810,28 +15869,10 @@
           "path": "api/telegram-feed.js"
         },
         {
-          "path": "scripts/_country-stock-index-moex.mjs"
-        },
-        {
-          "path": "scripts/_upstash-rest.mjs"
-        },
-        {
           "path": "scripts/build-agent-skills-index.mjs"
         },
         {
           "path": "scripts/capture-mcp-fixture.mjs"
-        },
-        {
-          "path": "scripts/china-coverage-health.mjs"
-        },
-        {
-          "path": "scripts/china-macro/calendar.mjs"
-        },
-        {
-          "path": "scripts/cross-strait-activity/adapters.mjs"
-        },
-        {
-          "path": "scripts/cross-strait-activity/japan-x.mjs"
         },
         {
           "path": "scripts/eval-classify-labels.mjs"
@@ -15864,16 +15905,10 @@
           "path": "scripts/measure-mobile-mainthread.mjs"
         },
         {
-          "path": "scripts/publish-mcp-registry.mjs"
-        },
-        {
           "path": "scripts/seed-digest-notifications.mjs"
         },
         {
           "path": "scripts/seed-five-factor-scorecard.mjs"
-        },
-        {
-          "path": "scripts/seed-hyperliquid-flow.mjs"
         },
         {
           "path": "scripts/seed-infra.mjs"
@@ -15931,9 +15966,6 @@
         },
         {
           "path": "src/services/premium-fetch.ts"
-        },
-        {
-          "path": "src/services/runtime.ts"
         },
         {
           "path": "src/settings-main.ts"
@@ -23028,9 +23060,6 @@
           "path": "api/oauth-protected-resource.ts"
         },
         {
-          "path": "api/oauth/_ema-assertion.ts"
-        },
-        {
           "path": "api/story.js"
         },
         {
@@ -23058,9 +23087,6 @@
           "path": "scripts/build-sitemap.mjs"
         },
         {
-          "path": "scripts/build-un-m49-regions.mjs"
-        },
-        {
           "path": "scripts/build-use-cases.mjs"
         },
         {
@@ -23076,9 +23102,6 @@
           "path": "scripts/comparison-shortlist.mjs"
         },
         {
-          "path": "scripts/deploy-error-canary.mjs"
-        },
-        {
           "path": "scripts/discover-content-corpus-pages.mjs"
         },
         {
@@ -23086,9 +23109,6 @@
         },
         {
           "path": "scripts/freeze-resilience-ranking.mjs"
-        },
-        {
-          "path": "scripts/generate-orbital-mission-coverage.mjs"
         },
         {
           "path": "scripts/generate-sandbox-fixtures.mjs"
@@ -23101,9 +23121,6 @@
         },
         {
           "path": "scripts/lib/email-unsubscribe.cjs"
-        },
-        {
-          "path": "scripts/lib/grid-clock-sources.mjs"
         },
         {
           "path": "scripts/lib/internal-links.mjs"
@@ -23136,15 +23153,6 @@
           "path": "scripts/replay-orbital-change.mjs"
         },
         {
-          "path": "scripts/seed-no2-activity.mjs"
-        },
-        {
-          "path": "scripts/seo-aeo-fanout-audit.mjs"
-        },
-        {
-          "path": "scripts/seo-indexnow-submit.mjs"
-        },
-        {
           "path": "scripts/syndication-candidates.mjs"
         },
         {
@@ -23158,9 +23166,6 @@
         },
         {
           "path": "server/_shared/entitlement-coverage.ts"
-        },
-        {
-          "path": "server/_shared/investigations-client.ts"
         },
         {
           "path": "server/worldmonitor/cyber/v1/get-network-info.ts"
@@ -23191,9 +23196,6 @@
         },
         {
           "path": "src/config/schema-graph-ids.ts"
-        },
-        {
-          "path": "src/config/variant-meta.ts"
         },
         {
           "path": "src/embed/embed-url.ts"

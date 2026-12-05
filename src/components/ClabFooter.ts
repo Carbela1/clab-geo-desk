@@ -5,6 +5,7 @@
 // The footer text is fixed legal wording and is intentionally not translated
 // per locale; both disclaimer languages are always shown.
 import brand from '../../brand.config.json';
+import { setTrustedHtml, trustedHtml } from '../utils/dom-utils';
 
 export const DISCLAIMER_HE = 'המידע לצורכי מידע בלבד ואינו מהווה ייעוץ השקעות או המלצה';
 export const DISCLAIMER_EN = 'Information only. Not investment advice or a recommendation.';
@@ -32,6 +33,6 @@ export function mountClabFooter(target: HTMLElement = document.body): void {
   const footer = document.createElement('footer');
   footer.className = 'site-footer clab-footer clab-footer-standalone';
   footer.setAttribute('aria-label', brand.productName);
-  footer.innerHTML = clabFooterHtml();
+  setTrustedHtml(footer, trustedHtml(clabFooterHtml(), 'static footer built from brand.config.json at build time'));
   target.appendChild(footer);
 }
