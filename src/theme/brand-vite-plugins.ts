@@ -61,6 +61,8 @@ const paletteVars = (p: Palette) => `
   --text: ${p.text};
   --text-secondary: ${p.textSecondary};
   --text-dim: ${p.textDim};
+  /* Upstream's --text-faint was tuned for a darker page; these keep AA 4.5:1 on our surfaces and hovers. */
+  --text-faint: ${p.textFaint};
   --accent: ${p.accent};
   --input-bg: ${p.inputBg};
   --panel-bg: ${p.panelBg};

@@ -19,7 +19,8 @@ const FULL_META: VariantMeta = {
   title: `${brand.productName} | ${brand.tagline}`,
   description: brand.description,
   keywords: 'geopolitical dashboard, global map, markets, energy, climate, earthquakes, conflict data, macro data, OSINT, real-time monitoring',
-  url: brand.publicUrl,
+  // Upstream canonicalizes the dashboard document on /dashboard (/ is the welcome page).
+  url: `${brand.publicUrl}/dashboard`,
   siteName: brand.productName,
   shortName: brand.shortName,
   subject: brand.tagline,
