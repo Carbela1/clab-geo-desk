@@ -5673,297 +5673,297 @@
   },
   "layerExplanation": {
     "labels": {
-      "source": "Source",
-      "freshness": "Freshness",
-      "confidence": "Confidence",
-      "limitations": "Limitations",
-      "related": "Related",
-      "groundedIn": "Grounded in",
-      "curated": "Curated v1",
-      "fallback": "Fallback",
-      "layerGuide": "Layer guide"
+      "source": "מקור",
+      "freshness": "עדכניות",
+      "confidence": "רמת ביטחון",
+      "limitations": "מגבלות",
+      "related": "קשור",
+      "groundedIn": "מבוסס על",
+      "curated": "אוצר v1",
+      "fallback": "ברירת מחדל",
+      "layerGuide": "מדריך שכבות"
     },
     "layers": {
       "hotspots": {
-        "category": "News / Hotspots",
-        "purpose": "Highlights monitored geopolitical hotspots and raises their level when related news and escalation signals converge.",
-        "source": "{{appName}} hotspot registry, RSS/GDELT news intelligence, hotspot escalation scoring, military activity, and country instability context.",
-        "freshness": "Hotspot locations are curated/static. News feeds are freshness-tracked separately; hotspot levels are recomputed when the dashboard news feeds refresh, around 10 minutes apart, while GDELT intelligence has longer seeded/cache budgets.",
-        "confidence": "Useful as a triage cue, not a citation-grade claim without opening the underlying news and country context.",
+        "category": "חדשות / מוקדים",
+        "purpose": "מדגישה מוקדים גאופוליטיים במעקב ומעלה את דרגתם כשחדשות קשורות ואותות הסלמה מתכנסים.",
+        "source": "מרשם המוקדים של {{appName}}, מודיעין חדשות RSS/GDELT, ניקוד הסלמה למוקדים, פעילות צבאית והקשר של אי-יציבות במדינה.",
+        "freshness": "מיקומי המוקדים קבועים ונבחרו ידנית. עדכניות פידי החדשות נמדדת בנפרד; דרגות המוקדים מחושבות מחדש כשפידי החדשות של הלוח מתרעננים, בערך כל 10 דקות, ומודיעין GDELT פועל עם תקציבי מטמון ארוכים יותר.",
+        "confidence": "שימושי כאות למיון ראשוני, לא כטענה ברמת ציטוט בלי לפתוח את החדשות וההקשר של המדינה.",
         "limitations": {
-          "0": "News volume and keyword matching can overrepresent highly covered regions.",
-          "1": "Low-profile events may be missed when RSS/GDELT coverage is sparse or delayed."
+          "0": "נפח חדשות והתאמת מילות מפתח עלולים להגדיל את משקלם של אזורים שמסוקרים בהרחבה.",
+          "1": "אירועים בפרופיל נמוך עלולים להתפספס כשהסיקור ב-RSS/GDELT דל או מתעכב."
         },
         "related": {
-          "0": "Live News panel",
-          "1": "Strategic Risk panel",
-          "2": "Country brief",
-          "3": "Hotspot popups"
+          "0": "פאנל חדשות חיות",
+          "1": "פאנל סיכון אסטרטגי",
+          "2": "תקציר מדינה",
+          "3": "חלוניות מוקדים"
         }
       },
       "no2Activity": {
-        "category": "Economy",
-        "purpose": "Colors countries and industrial clusters by the direction of their Sentinel-5P tropospheric NO2, a combustion trace, over the latest 56-day window against the same dates in prior years.",
-        "source": "Copernicus Sentinel-5P TROPOMI NO2 via the CDSE Sentinel Hub Statistical API, aggregated daily per region by the seed-no2-activity service. Contains modified Copernicus Sentinel data.",
-        "freshness": "Seeded every 24 hours; the window ends 3 days before the run so late granules can land, with a 72-hour freshness budget.",
-        "confidence": "A region reads only with at least 14 valid days and 2 baseline years; cloud cover is the dominant noise, so a thin window refuses a reading rather than guessing.",
+        "category": "כלכלה",
+        "purpose": "צובעת מדינות ואשכולות תעשייה לפי כיוון ה-NO2 הטרופוספרי שמודד Sentinel-5P, עקבה של בעירה, בחלון של 56 הימים האחרונים מול אותם תאריכים בשנים קודמות.",
+        "source": "נתוני NO2 של Copernicus Sentinel-5P TROPOMI דרך ה-Statistical API של CDSE Sentinel Hub, מצרפים יומיים לכל אזור בשירות seed-no2-activity. מכיל נתוני Copernicus Sentinel מעובדים.",
+        "freshness": "נזרע כל 24 שעות; החלון מסתיים 3 ימים לפני הריצה כדי לאפשר לנתונים מאוחרים להגיע, עם תקציב עדכניות של 72 שעות.",
+        "confidence": "אזור מוצג רק עם לפחות 14 ימים תקינים ו-2 שנות בסיס; כיסוי עננים הוא הרעש העיקרי, ולכן חלון דל מסרב להציג קריאה במקום לנחש.",
         "limitations": {
-          "0": "Baseline pending is the expected state for weeks after a region is added, while prior-year windows are still being fetched.",
-          "1": "NO2 tracks combustion, so cleaner generation or cleaner vehicles read as weakening activity."
+          "0": "\"בסיס בהמתנה\" הוא המצב הצפוי במשך שבועות אחרי הוספת אזור, בזמן שחלונות השנים הקודמות עדיין נשלפים.",
+          "1": "NO2 עוקב אחר בעירה, ולכן ייצור חשמל או רכבים נקיים יותר נקראים כהיחלשות בפעילות."
         },
         "related": {
-          "0": "China activity nowcast",
-          "1": "Country brief"
+          "0": "הערכת פעילות בזמן אמת בסין",
+          "1": "תקציר מדינה"
         }
       },
       "reservoirLevels": {
-        "category": "Climate",
-        "purpose": "Marks strategic reservoirs and lakes by how their water-surface level compares with the usual level for the time of year, and by how fast it is changing.",
-        "source": "NASA ICESat-2 ATL13 inland water-surface height from NSIDC, processed with SlideRule Earth and combined per satellite pass by the seed-reservoir-levels service.",
-        "freshness": "Seeded daily. NASA publishes each pass 50 to 70 days after it is measured, and a reservoir is revisited every few days to about a month.",
-        "confidence": "A pass counts only when at least 5 water segments agree within 0.25 m. A seasonal reading needs passes from at least 3 earlier years at the same time of year.",
+        "category": "אקלים",
+        "purpose": "מסמנת מאגרים ואגמים אסטרטגיים לפי השוואת גובה פני המים לגובה הרגיל לעונה, ולפי קצב השינוי.",
+        "source": "גובה פני מים יבשתיים NASA ICESat-2 ATL13 מ-NSIDC, מעובד עם SlideRule Earth ומשולב לכל מעבר לוויין בשירות seed-reservoir-levels.",
+        "freshness": "נזרע מדי יום. NASA מפרסמת כל מעבר 50 עד 70 ימים אחרי המדידה, ומאגר נמדד שוב כל כמה ימים ועד כחודש.",
+        "confidence": "מעבר נספר רק כשלפחות 5 מקטעי מים מסכימים בטווח של 0.25 מ'. קריאה עונתית דורשת מעברים מלפחות 3 שנים קודמות באותה עונה.",
         "limitations": {
-          "0": "Level only, not volume: the same drop means a different loss of storage in each reservoir.",
-          "1": "A water body with no pass in 150 days is marked as having no recent pass; its last reading, changes and date are still shown."
+          "0": "גובה בלבד, לא נפח: אותה ירידה משמעה אובדן אגירה שונה בכל מאגר.",
+          "1": "גוף מים ללא מעבר ב-150 ימים מסומן כחסר מעבר אחרון; הקריאה האחרונה, השינויים והתאריך עדיין מוצגים."
         },
         "related": {
-          "0": "Strategic Water Levels panel",
-          "1": "Climate anomalies"
+          "0": "פאנל מפלסי מים אסטרטגיים",
+          "1": "חריגות אקלים"
         }
       },
       "conflicts": {
-        "category": "Conflict",
-        "purpose": "Shows curated conflict zones and geopolitical boundary overlays so analysts can orient live signals against known theaters.",
-        "source": "{{appName}} conflict-zone registry, UCDP/ACLED conflict context, and documented boundary metadata such as the Korean DMZ.",
-        "freshness": "Base zones are curated/static. Dynamic conflict-event inputs are tracked separately through ACLED/UCDP feeds and health signals.",
-        "confidence": "Good for geographic orientation; not a real-time incident confirmation by itself.",
+        "category": "סכסוכים",
+        "purpose": "מציגה אזורי סכסוך נבחרים ושכבות גבולות גאופוליטיים כדי למקם אותות חיים מול זירות מוכרות.",
+        "source": "מרשם אזורי הסכסוך של {{appName}}, הקשר סכסוכים מ-UCDP/ACLED, ומטא-נתוני גבולות מתועדים כמו האזור המפורז בקוריאה.",
+        "freshness": "אזורי הבסיס קבועים ונבחרו ידנית. קלטי אירועי סכסוך דינמיים נמדדים בנפרד דרך פידי ACLED/UCDP ואותות תקינות.",
+        "confidence": "טוב להתמצאות גאוגרפית; כשלעצמו אינו אישור של אירוע בזמן אמת.",
         "limitations": {
-          "0": "Static zones can lag fast tactical changes.",
-          "1": "Some conflict evidence appears in conflict events, country instability, or related panels rather than as a conflict-zone polygon."
+          "0": "אזורים קבועים עלולים לפגר אחרי שינויים טקטיים מהירים.",
+          "1": "חלק מראיות הסכסוך מופיעות באירועי סכסוך, באי-יציבות מדינה או בפאנלים קשורים, ולא כמצולע של אזור סכסוך."
         },
         "related": {
-          "0": "UCDP Events",
-          "1": "Country Instability Index panel",
-          "2": "Strategic Risk",
-          "3": "Country brief"
+          "0": "אירועי UCDP",
+          "1": "פאנל מדד אי-היציבות במדינות",
+          "2": "סיכון אסטרטגי",
+          "3": "תקציר מדינה"
         }
       },
       "aircraftEmergencies": {
-        "category": "Aviation",
-        "purpose": "Shows reported transponder codes 7500, 7600 and 7700 independently of military classification.",
-        "source": "adsb.lol exact squawk queries. Aircraft details use provider fields. Attribution is ODbL.",
-        "freshness": "Checks each minute while visible. Last message must be at most 120 seconds old. Map positions must be at most 90 seconds old. Unknown reports expire after 15 minutes.",
-        "confidence": "A reported transponder signal does not confirm an incident, cause, landing or resolution.",
+        "category": "תעופה",
+        "purpose": "מציגה קודי משדר מדווחים 7500, 7600 ו-7700 ללא תלות בסיווג צבאי.",
+        "source": "שאילתות squawk מדויקות ב-adsb.lol. פרטי כלי הטיס לפי שדות הספק. הייחוס לפי ODbL.",
+        "freshness": "נבדק כל דקה כשהשכבה גלויה. ההודעה האחרונה חייבת להיות בת 120 שניות לכל היותר. מיקומים במפה חייבים להיות בני 90 שניות לכל היותר. דיווחים לא ידועים פגים אחרי 15 דקות.",
+        "confidence": "אות משדר מדווח אינו מאשר אירוע, סיבה, נחיתה או סיום.",
         "limitations": {
-          "0": "Receiver coverage is incomplete.",
-          "1": "Last message time is not the time the squawk was selected.",
-          "2": "Aircraft without fresh positions appear only in the details list.",
-          "3": "Conflicts and loss of reception become unknown."
+          "0": "כיסוי המקלטים חלקי.",
+          "1": "זמן ההודעה האחרונה אינו הזמן שבו נבחר קוד ה-squawk.",
+          "2": "כלי טיס ללא מיקום עדכני מופיעים רק ברשימת הפרטים.",
+          "3": "סתירות ואובדן קליטה הופכים ל\"לא ידוע\"."
         },
         "related": {
-          "0": "Aircraft details"
+          "0": "פרטי כלי טיס"
         }
       },
       "ais": {
-        "category": "Maritime",
-        "purpose": "Shows vessel density and AIS disruption signals around strategic waters and chokepoints.",
-        "source": "AISStream relay snapshots, {{appName}} maritime service, and chokepoint disruption classifiers.",
-        "freshness": "AIS relay snapshots are rebuilt every 5 seconds by default; the server may cache the base density snapshot for 5 minutes, and the layer is disabled or stale when relay credentials/connectivity are unavailable.",
-        "confidence": "Useful for maritime anomaly screening, but AIS is self-reported and vessels can go dark.",
+        "category": "ימי",
+        "purpose": "מציגה צפיפות כלי שיט ואותות שיבוש AIS סביב מים אסטרטגיים וצווארי בקבוק.",
+        "source": "תמונות מצב של ממסר AISStream, השירות הימי של {{appName}} ומסווגי שיבוש בצווארי בקבוק.",
+        "freshness": "תמונות המצב של ממסר ה-AIS נבנות מחדש כל 5 שניות כברירת מחדל; השרת עשוי לשמור את תמונת הצפיפות הבסיסית במטמון ל-5 דקות, והשכבה מושבתת או ישנה כשאין הרשאות או קישוריות לממסר.",
+        "confidence": "שימושי לסינון חריגות ימיות, אבל AIS מדווח עצמית וכלי שיט יכולים להיעלם מהמכ\"ם.",
         "limitations": {
-          "0": "Terrestrial AIS coverage is uneven, with weaker Middle East, Asia, and open-ocean visibility documented.",
-          "1": "Dark shipping is inferred from gaps and congestion patterns, not direct proof of intent."
+          "0": "כיסוי AIS יבשתי אינו אחיד, עם נראות חלשה מתועדת במזרח התיכון, באסיה ובים הפתוח.",
+          "1": "שיט \"חשוך\" מוסק מפערים ומדפוסי עומס, ואינו הוכחה ישירה לכוונה."
         },
         "related": {
-          "0": "Supply Chain panel",
-          "1": "Chokepoint strip",
-          "2": "Military vessels",
-          "3": "Country brief AIS signals"
+          "0": "פאנל שרשרת אספקה",
+          "1": "רצועת צווארי הבקבוק",
+          "2": "כלי שיט צבאיים",
+          "3": "אותות AIS בתקציר מדינה"
         }
       },
       "tradeRoutes": {
-        "category": "Maritime",
-        "purpose": "Draws major container, energy, and bulk routes through strategic chokepoints for disruption-path reasoning.",
-        "source": "{{appName}} trade-route registry plus supply-chain chokepoint status and transit summaries.",
-        "freshness": "Route geometry is static. Chokepoint status is warm-pinged every 6 minutes and transit summaries refresh every 10 minutes through supply-chain caches and relay paths.",
-        "confidence": "Good for route-level exposure context; not a ship-level routing feed.",
+        "category": "ימי",
+        "purpose": "משרטטת נתיבי מכולות, אנרגיה ותפזורת מרכזיים דרך צווארי בקבוק אסטרטגיים, לניתוח מסלולי שיבוש.",
+        "source": "מרשם נתיבי הסחר של {{appName}} יחד עם מצב צווארי הבקבוק בשרשרת האספקה וסיכומי מעבר.",
+        "freshness": "גאומטריית הנתיבים קבועה. מצב צווארי הבקבוק נבדק כל 6 דקות וסיכומי המעבר מתרעננים כל 10 דקות דרך מטמוני שרשרת האספקה ונתיבי הממסר.",
+        "confidence": "טוב להקשר חשיפה ברמת נתיב; אינו פיד ניתוב ברמת אונייה.",
         "limitations": {
-          "0": "Routes are modeled corridors and may not match a specific voyage plan.",
-          "1": "Disruption overlays depend on current chokepoint and AIS health."
+          "0": "הנתיבים הם מסדרונות ממודלים ועשויים שלא להתאים לתוכנית הפלגה ספציפית.",
+          "1": "שכבות השיבוש תלויות בתקינות הנוכחית של צווארי הבקבוק וה-AIS."
         },
         "related": {
-          "0": "Supply Chain panel",
-          "1": "Route Explorer",
-          "2": "Scenario Engine",
-          "3": "Waterways layer"
+          "0": "פאנל שרשרת אספקה",
+          "1": "סייר הנתיבים",
+          "2": "מנוע התרחישים",
+          "3": "שכבת נתיבי מים"
         }
       },
       "flights": {
-        "category": "Aviation",
-        "purpose": "Highlights airport disruption and NOTAM closures, airspace NOTAMs in effect now or starting within 24 hours (temporary flight restrictions, restricted, danger and prohibited areas, military operating areas, airspace reservations and closures), and live aircraft positions when tracking is available.",
-        "source": "FAA ASWS, AviationStack, FAA NOTAM Management Service (NMS-API) and ICAO NOTAMs, adsb.lol (ODbL), Wingbits, legacy OpenSky service recovery, optional non-commercial airplanes.live/adsb.fi gap-fill, and the aviation service. Airspace NOTAMs are drawn as polygons where NMS supplies them, circles where the NOTAM gives a radius up to 250 NM, and markers otherwise.",
-        "freshness": "Airport disruption seeds run on a 30-minute cadence; airspace NOTAMs are seeded every 5 minutes from NMS change pulls with a daily full resync, against a 20-minute freshness budget; the aviation panel also refreshes operational views on a 5-minute polling cycle.",
-        "confidence": "Best for disruption triage; individual live aircraft coverage depends on ADS-B availability and configured providers. NOTAM text is authoritative as distributed by the FAA.",
+        "category": "תעופה",
+        "purpose": "מדגישה שיבושים בשדות תעופה וסגירות NOTAM, הודעות NOTAM למרחב האווירי שבתוקף עכשיו או שמתחילות בתוך 24 שעות (הגבלות טיסה זמניות, אזורים מוגבלים, מסוכנים ואסורים, אזורי פעילות צבאית, הקצאות וסגירות של מרחב אווירי), ומיקומי כלי טיס חיים כשיש מעקב.",
+        "source": "FAA ASWS, AviationStack, שירות ניהול NOTAM של FAA (NMS-API) והודעות NOTAM של ICAO, adsb.lol (ODbL), Wingbits, שחזור שירות OpenSky הישן, השלמת פערים אופציונלית לא מסחרית מ-airplanes.live/adsb.fi, ושירות התעופה. הודעות NOTAM למרחב האווירי משורטטות כמצולעים כש-NMS מספק אותם, כעיגולים כשההודעה נותנת רדיוס עד 250 מייל ימי, ואחרת כסמנים.",
+        "freshness": "נתוני שיבוש בשדות תעופה נזרעים כל 30 דקות; הודעות NOTAM למרחב האווירי נזרעות כל 5 דקות משליפות שינויים ב-NMS עם סנכרון מלא יומי, מול תקציב עדכניות של 20 דקות; פאנל התעופה מרענן גם תצוגות תפעוליות כל 5 דקות.",
+        "confidence": "הכי טוב למיון שיבושים; כיסוי של כלי טיס בודדים בזמן אמת תלוי בזמינות ADS-B ובספקים שהוגדרו. נוסח ה-NOTAM מחייב כפי שהופץ על ידי ה-FAA.",
         "limitations": {
-          "0": "AviationStack-backed simulated demo data can appear when an API key is absent.",
-          "1": "Live aircraft positions can be delayed or absent where ADS-B coverage is weak or blocked.",
-          "2": "Airspace NOTAM areas are drawn on the deck.gl map only; the SVG and globe maps show airport markers.",
-          "3": "Most US TFRs describe their shape only in text, so they appear as a marker at the NOTAM position, not as the restricted shape.",
-          "4": "Schedules inside a NOTAM's effective window (for example daily hours) are shown in the tooltip but not applied to visibility."
+          "0": "כשאין מפתח API עלולים להופיע נתוני הדגמה מדומים של AviationStack.",
+          "1": "מיקומי כלי טיס חיים עלולים להתעכב או להיעדר באזורים שבהם כיסוי ADS-B חלש או חסום.",
+          "2": "אזורי NOTAM של מרחב אווירי משורטטים רק במפת deck.gl; מפות SVG והגלובוס מציגות סמני שדות תעופה.",
+          "3": "רוב הגבלות הטיסה הזמניות בארה\"ב מתארות את צורתן בטקסט בלבד, ולכן הן מופיעות כסמן במיקום ה-NOTAM ולא כצורת האזור המוגבל.",
+          "4": "לוחות זמנים בתוך חלון התוקף של NOTAM (למשל שעות יומיות) מוצגים בחלונית אך לא משפיעים על הנראות."
         },
         "related": {
-          "0": "Airline Intel panel",
-          "1": "Aviation command bar",
-          "2": "Country brief aviation signals",
-          "3": "Aircraft emergencies",
-          "4": "GPS jamming"
+          "0": "פאנל מודיעין חברות תעופה",
+          "1": "סרגל פקודות התעופה",
+          "2": "אותות תעופה בתקציר מדינה",
+          "3": "מצבי חירום של כלי טיס",
+          "4": "שיבוש GPS"
         }
       },
       "ucdpEvents": {
-        "category": "Conflict",
-        "purpose": "Plots event-level armed conflict records with country, actors, date, and fatality ranges.",
-        "source": "Uppsala Conflict Data Program GED API via the conflict service and UCDP event seed.",
-        "freshness": "Seeded every 6 hours when the UCDP seed is healthy.",
-        "confidence": "Higher editorial consistency than raw breaking feeds, but intentionally lagging and not a live battlefield feed.",
+        "category": "סכסוכים",
+        "purpose": "ממקמת רשומות של סכסוכים מזוינים ברמת אירוע, עם מדינה, צדדים, תאריך וטווחי הרוגים.",
+        "source": "ה-API של GED מתוכנית נתוני הסכסוכים של אופסלה (UCDP), דרך שירות הסכסוכים וזריעת אירועי UCDP.",
+        "freshness": "נזרע כל 6 שעות כשזריעת UCDP תקינה.",
+        "confidence": "עקביות עריכתית גבוהה יותר מפידים גולמיים של מבזקים, אך מפגרת במכוון ואינה פיד שדה קרב חי.",
         "limitations": {
-          "0": "Annual/research-grade release cadence can miss very recent events.",
-          "1": "Fatality ranges are estimates and should be interpreted as ranges, not exact counts."
+          "0": "קצב פרסום שנתי ברמת מחקר עלול לפספס אירועים טריים מאוד.",
+          "1": "טווחי ההרוגים הם הערכות ויש לקרוא אותם כטווחים, לא כספירות מדויקות."
         },
         "related": {
-          "0": "UCDP Events panel",
-          "1": "Country Instability Index conflict component",
-          "2": "Country timeline"
+          "0": "פאנל אירועי UCDP",
+          "1": "רכיב הסכסוך במדד אי-היציבות במדינות",
+          "2": "ציר זמן של מדינה"
         }
       },
       "weather": {
-        "category": "Weather",
-        "purpose": "Shows active official severe-weather alerts from national meteorological services, merged into one weather:alerts:v1 feed.",
-        "source": "United States National Weather Service (NWS), Environment and Climate Change Canada (ECCC), and WMO Severe Weather Information Centre (SWIC) CAP aggregation, seeded through the {{appName}} relay.",
-        "freshness": "NWS, ECCC, and SWIC alerts are seeded every 15 minutes by the relay and monitored against a 45-minute freshness budget.",
-        "confidence": "Authoritative for alerts issued by the contributing national services, subject to upstream publication timing. NWS and ECCC render as polygons; SWIC geocoded alerts render at the issuing service country centroid with an explicit precision marker.",
+        "category": "מזג אוויר",
+        "purpose": "מציגה התרעות רשמיות פעילות על מזג אוויר קיצוני משירותים מטאורולוגיים לאומיים, ממוזגות לפיד weather:alerts:v1 אחד.",
+        "source": "שירות מזג האוויר הלאומי של ארה\"ב (NWS), Environment and Climate Change Canada (ECCC), וצבירת CAP של מרכז המידע על מזג אוויר קיצוני של WMO (SWIC), נזרעים דרך הממסר של {{appName}}.",
+        "freshness": "התרעות NWS, ECCC ו-SWIC נזרעות כל 15 דקות על ידי הממסר ונמדדות מול תקציב עדכניות של 45 דקות.",
+        "confidence": "מחייב עבור התרעות שהנפיקו השירותים הלאומיים התורמים, בכפוף לתזמון הפרסום אצלם. NWS ו-ECCC מוצגים כמצולעים; התרעות SWIC עם קידוד גאוגרפי מוצגות במרכז המדינה של השירות המנפיק, עם סימון דיוק מפורש.",
         "limitations": {
-          "0": "Most SWIC members publish geocodes, not polygons; those alerts appear as country-level points with the verbatim area description, not warned-area overlays.",
-          "1": "SWIC coverage depends on which WMO members currently publish to the aggregator; density varies by region.",
-          "2": "US and Canadian SWIC rows are skipped because NWS and ECCC already supply polygon-tier coverage for those countries."
+          "0": "רוב חברי SWIC מפרסמים קודים גאוגרפיים ולא מצולעים; התרעות אלה מופיעות כנקודות ברמת מדינה עם תיאור האזור המקורי, ולא כשכבות של אזור ההתרעה.",
+          "1": "הכיסוי של SWIC תלוי בחברי WMO שמפרסמים כרגע למאגר; הצפיפות משתנה לפי אזור.",
+          "2": "שורות SWIC של ארה\"ב וקנדה מדולגות כי NWS ו-ECCC כבר מספקים כיסוי ברמת מצולע למדינות אלה."
         },
         "related": {
-          "0": "Natural Events layer",
-          "1": "Weather alert popups",
-          "2": "Data freshness status"
+          "0": "שכבת אירועי טבע",
+          "1": "חלוניות התרעות מזג אוויר",
+          "2": "מצב עדכניות הנתונים"
         }
       },
       "canadaRoads": {
-        "category": "Transport",
-        "purpose": "Shows official road incidents, alerts, conditions, closures, construction, and hazards across supported Canadian jurisdictions.",
-        "source": "Ontario 511, Alberta 511, and Manitoba 511 provincial feeds, City of Toronto Road Restrictions, and DriveBC Open511, seeded through {{appName}}.",
-        "freshness": "Ontario, Alberta, and Manitoba 511 are seeded every 15 minutes and monitored against a 45-minute freshness budget. Toronto restrictions are seeded every 2 hours; DriveBC Open511 every 30 minutes.",
-        "confidence": "Authoritative for the supported provincial and municipal publishers, subject to upstream publication timing and mapped geometry.",
+        "category": "תחבורה",
+        "purpose": "מציגה אירועי דרכים, התרעות, תנאים, סגירות, עבודות ומפגעים רשמיים בתחומי שיפוט נתמכים בקנדה.",
+        "source": "פידי 511 של אונטריו, אלברטה ומניטובה, הגבלות הדרכים של העיר טורונטו ו-DriveBC Open511, נזרעים דרך {{appName}}.",
+        "freshness": "פידי 511 של אונטריו, אלברטה ומניטובה נזרעים כל 15 דקות ונמדדים מול תקציב עדכניות של 45 דקות. הגבלות טורונטו נזרעות כל שעתיים; DriveBC Open511 כל 30 דקות.",
+        "confidence": "מחייב עבור המפרסמים המחוזיים והעירוניים הנתמכים, בכפוף לתזמון הפרסום אצלם ולגאומטריה הממופה.",
         "limitations": {
-          "0": "Alberta 511 roadconditions is not ingested (the vendor endpoint 404s); live Alberta paint is events and alerts only.",
-          "1": "Provincial alerts without coordinates do not appear as map dots.",
-          "2": "Road-condition polylines may simplify complex highway geometry."
+          "0": "תנאי הדרך של Alberta 511 אינם נקלטים (נקודת הקצה של הספק מחזירה 404); המידע החי מאלברטה כולל רק אירועים והתרעות.",
+          "1": "התרעות מחוזיות ללא קואורדינטות אינן מופיעות כנקודות במפה.",
+          "2": "קווי מצב הדרך עשויים לפשט גאומטריה מורכבת של כבישים מהירים."
         },
         "related": {
-          "0": "Weather Alerts",
-          "1": "Data freshness status"
+          "0": "התרעות מזג אוויר",
+          "1": "מצב עדכניות הנתונים"
         }
       },
       "canadaAlerts": {
-        "category": "Emergency Alerts",
-        "purpose": "Shows active Alberta, British Columbia, and Saskatchewan public-safety warnings as map dots alongside US NWS weather.",
-        "source": "Alberta Emergency Alert Atom, the OGL-BC Evacuation Orders and Alerts GeoJSON layer, and the SaskAlert public JSON feed plus same-host CAP 1.2 details are normalized into one canadaAlerts union. CAP/GeoRSS polygons, B.C. evacuation polygons, and SaskAlert CAP polygons become centroids; records without geometry use the source province centroid.",
-        "freshness": "Provincial sources are seeded every 15 minutes and the union is monitored against a 45-minute freshness budget. An empty feed (no active alerts) is a valid zero-record success.",
-        "confidence": "Authoritative for alerts published by Alberta Emergency Alert, B.C. Evacuation Orders and Alerts, and SaskAlert, subject to upstream publication timing and mapped alert geometry.",
+        "category": "התרעות חירום",
+        "purpose": "מציגה אזהרות ביטחון ציבורי פעילות באלברטה, קולומביה הבריטית וססקצ'ואן כנקודות במפה, לצד מזג האוויר של NWS בארה\"ב.",
+        "source": "Atom של Alberta Emergency Alert, שכבת GeoJSON של צווי פינוי והתרעות של OGL-BC, ופיד ה-JSON הציבורי של SaskAlert יחד עם פרטי CAP 1.2 מאותו מארח, מנורמלים לאיחוד canadaAlerts אחד. מצולעי CAP/GeoRSS, מצולעי פינוי בקולומביה הבריטית ומצולעי CAP של SaskAlert הופכים למרכזים; רשומות ללא גאומטריה משתמשות במרכז המחוז של המקור.",
+        "freshness": "המקורות המחוזיים נזרעים כל 15 דקות והאיחוד נמדד מול תקציב עדכניות של 45 דקות. פיד ריק (אין התרעות פעילות) הוא הצלחה תקינה עם אפס רשומות.",
+        "confidence": "מחייב עבור התרעות שפרסמו Alberta Emergency Alert, צווי הפינוי וההתרעות של קולומביה הבריטית ו-SaskAlert, בכפוף לתזמון הפרסום אצלם ולגאומטריית ההתרעה הממופה.",
         "limitations": {
-          "0": "Coverage is limited to Alberta, British Columbia, and Saskatchewan. Ontario has no eligible province-operated machine feed outside excluded NAAD.",
-          "1": "Does not replace US NWS weather alerts or Ontario/Toronto road layers.",
-          "2": "Entries without a mappable severity (Alberta CAP/colour semantics, B.C. evacuation status, or SaskAlert CAP severity) are dropped rather than invented. SaskAlert summary colour/level is not treated as CAP severity."
+          "0": "הכיסוי מוגבל לאלברטה, קולומביה הבריטית וססקצ'ואן. לאונטריו אין פיד מכונה כשיר שמופעל על ידי המחוז מחוץ ל-NAAD המוחרג.",
+          "1": "אינו מחליף את התרעות מזג האוויר של NWS או את שכבות הדרכים של אונטריו/טורונטו.",
+          "2": "רשומות ללא חומרה שניתן למפות (סמנטיקת CAP/צבע של אלברטה, מצב פינוי בקולומביה הבריטית או חומרת CAP של SaskAlert) מושמטות ולא מומצאות. צבע/רמת הסיכום של SaskAlert אינם נחשבים לחומרת CAP."
         },
         "related": {
-          "0": "Weather Alerts",
-          "1": "Natural Events layer",
-          "2": "Data freshness status"
+          "0": "התרעות מזג אוויר",
+          "1": "שכבת אירועי טבע",
+          "2": "מצב עדכניות הנתונים"
         }
       },
       "cyberThreats": {
-        "category": "Cyber",
-        "purpose": "Maps geo-enriched indicators of compromise such as C2 servers, malware hosts, phishing, malicious URLs, and ransomware infrastructure.",
-        "source": "abuse.ch Feodo Tracker and URLhaus, C2IntelFeeds, AlienVault OTX, AbuseIPDB, ransomware.live RSS/news feed, and IP geolocation enrichment.",
-        "freshness": "Cyber threat seeds run every 2 hours; displayed IOCs use a 14-day rolling window and are capped for map performance.",
-        "confidence": "Good for infrastructure visibility, but attribution and IP geolocation can be noisy.",
+        "category": "סייבר",
+        "purpose": "ממפה אינדיקטורים להתקפה עם מיקום גאוגרפי, כמו שרתי שליטה ובקרה, מארחי נוזקות, פישינג, כתובות זדוניות ותשתיות כופרה.",
+        "source": "Feodo Tracker ו-URLhaus של abuse.ch, C2IntelFeeds, AlienVault OTX, AbuseIPDB, פיד ה-RSS/חדשות של ransomware.live, והעשרת מיקום גאוגרפי לכתובות IP.",
+        "freshness": "זריעת איומי הסייבר רצה כל שעתיים; האינדיקטורים המוצגים מבוססים על חלון מתגלגל של 14 יום ומוגבלים בכמות לטובת ביצועי המפה.",
+        "confidence": "טוב לנראות תשתיות, אבל ייחוס ומיקום IP עלולים להיות רועשים.",
         "limitations": {
-          "0": "IP geolocation can point to hosting infrastructure rather than an operator or victim.",
-          "1": "Feed availability, API keys, and per-feed abuse reports can bias coverage."
+          "0": "מיקום IP עשוי להצביע על תשתית אחסון ולא על המפעיל או הקורבן.",
+          "1": "זמינות הפידים, מפתחות API ודיווחי שימוש לרעה לכל פיד עלולים להטות את הכיסוי."
         },
         "related": {
-          "0": "Cyber Threats map popups",
-          "1": "country instability cyber contribution",
-          "2": "Data freshness status"
+          "0": "חלוניות מפת איומי סייבר",
+          "1": "תרומת הסייבר לאי-יציבות מדינה",
+          "2": "מצב עדכניות הנתונים"
         }
       },
       "natural": {
-        "category": "Natural Disasters",
-        "purpose": "Shows earthquakes, severe disaster alerts, and active Earth-observation events for situational awareness.",
-        "source": "USGS earthquakes, GDACS alerts, and NASA EONET events merged into the natural events service.",
-        "freshness": "Natural events are seeded every 30 minutes; USGS earthquake expectations are documented at roughly 5-minute source cadence.",
-        "confidence": "Strong for detected public disaster signals; confidence varies by hazard type and upstream reporting latency.",
+        "category": "אסונות טבע",
+        "purpose": "מציגה רעידות אדמה, התרעות על אסונות חמורים ואירועי תצפית כדור הארץ פעילים, לתמונת מצב.",
+        "source": "רעידות אדמה של USGS, התרעות GDACS ואירועי NASA EONET, ממוזגים לשירות אירועי הטבע.",
+        "freshness": "אירועי טבע נזרעים כל 30 דקות; קצב המקור של רעידות האדמה מ-USGS מתועד כבערך 5 דקות.",
+        "confidence": "חזק עבור אותות אסון ציבוריים שזוהו; רמת הביטחון משתנה לפי סוג הסיכון ועיכוב הדיווח במקור.",
         "limitations": {
-          "0": "Low-severity GDACS alerts are filtered out to keep the map readable.",
-          "1": "EONET wildfires are freshness-filtered, so older open events may not appear as active map points."
+          "0": "התרעות GDACS בחומרה נמוכה מסוננות כדי לשמור על מפה קריאה.",
+          "1": "שריפות EONET מסוננות לפי עדכניות, ולכן אירועים פתוחים ישנים יותר עשויים שלא להופיע כנקודות פעילות."
         },
         "related": {
-          "0": "Natural Events layer popups",
-          "1": "Weather Alerts",
-          "2": "Country brief natural signals"
+          "0": "חלוניות שכבת אירועי טבע",
+          "1": "התרעות מזג אוויר",
+          "2": "אותות טבע בתקציר מדינה"
         }
       },
       "waterways": {
-        "category": "Maritime",
-        "purpose": "Marks strategic waterways and chokepoints so disruption signals can be interpreted against fixed maritime geography.",
-        "source": "{{appName}} strategic-waterways registry with supply-chain chokepoint status overlays from AIS, NGA warnings, and PortWatch-derived feeds.",
-        "freshness": "Waterway locations are static; live chokepoint status is warm-pinged every 6 minutes and transit summaries refresh every 10 minutes when the relay/PortWatch path is healthy.",
-        "confidence": "High for fixed geography; live disruption confidence depends on the companion AIS, NGA, and PortWatch feeds.",
+        "category": "ימי",
+        "purpose": "מסמנת נתיבי מים וצווארי בקבוק אסטרטגיים כדי לפרש אותות שיבוש מול הגאוגרפיה הימית הקבועה.",
+        "source": "מרשם נתיבי המים האסטרטגיים של {{appName}} עם שכבות מצב צווארי בקבוק בשרשרת האספקה מ-AIS, אזהרות NGA ופידים שנגזרו מ-PortWatch.",
+        "freshness": "מיקומי נתיבי המים קבועים; מצב צווארי הבקבוק החי נבדק כל 6 דקות וסיכומי המעבר מתרעננים כל 10 דקות כשנתיב הממסר/PortWatch תקין.",
+        "confidence": "גבוה עבור גאוגרפיה קבועה; הביטחון בשיבוש חי תלוי בפידי ה-AIS, NGA ו-PortWatch הנלווים.",
         "limitations": {
-          "0": "A visible chokepoint marker does not mean there is an active disruption.",
-          "1": "Area geofences and modeled routes can simplify complex traffic patterns."
+          "0": "סמן צוואר בקבוק גלוי אינו אומר שיש שיבוש פעיל.",
+          "1": "גדרות גאוגרפיות ונתיבים ממודלים עשויים לפשט דפוסי תנועה מורכבים."
         },
         "related": {
-          "0": "Supply Chain panel",
-          "1": "Trade Routes layer",
-          "2": "Route Explorer",
-          "3": "Scenario Engine"
+          "0": "פאנל שרשרת אספקה",
+          "1": "שכבת נתיבי סחר",
+          "2": "סייר הנתיבים",
+          "3": "מנוע התרחישים"
         }
       },
       "ciiChoropleth": {
-        "category": "Country Risk",
-        "purpose": "Colors countries by the current Country Instability Index score for broad strategic-risk triage.",
-        "source": "{{appName}} Country Instability Index scoring service using conflict, unrest, advisories, cyber, ship tracking, aviation, natural-event, and news signals.",
-        "freshness": "Risk-score cache is warm-pinged every 8 minutes; seed-meta and health.riskScores expose live, stale, partial, or degraded state against a 30-minute freshness budget.",
-        "confidence": "Composite model signal, not an official country rating or probability forecast.",
+        "category": "סיכון מדינה",
+        "purpose": "צובעת מדינות לפי הציון הנוכחי במדד אי-היציבות במדינות, למיון רחב של סיכון אסטרטגי.",
+        "source": "שירות הניקוד של מדד אי-היציבות במדינות של {{appName}}, על בסיס אותות של סכסוכים, תסיסה, אזהרות מסע, סייבר, מעקב אוניות, תעופה, אירועי טבע וחדשות.",
+        "freshness": "מטמון ציוני הסיכון נבדק כל 8 דקות; seed-meta ו-health.riskScores חושפים מצב חי, ישן, חלקי או פגום מול תקציב עדכניות של 30 דקות.",
+        "confidence": "אות של מודל מורכב, לא דירוג מדינה רשמי ולא תחזית הסתברותית.",
         "limitations": {
-          "0": "Sparse or degraded source families can reduce confidence even when a country still has a score.",
-          "1": "Country-level color can hide subnational variation and should be checked against panels before citation."
+          "0": "משפחות מקורות דלות או פגומות עלולות להוריד את רמת הביטחון גם כשלמדינה עדיין יש ציון.",
+          "1": "צבע ברמת מדינה עלול להסתיר שונות בתוך המדינה, ויש לבדוק מול הפאנלים לפני ציטוט."
         },
         "related": {
-          "0": "Country Instability Index panel",
-          "1": "Strategic Risk panel",
-          "2": "Data freshness status",
-          "3": "Country brief"
+          "0": "פאנל מדד אי-היציבות במדינות",
+          "1": "פאנל סיכון אסטרטגי",
+          "2": "מצב עדכניות הנתונים",
+          "3": "תקציר מדינה"
         }
       }
     },
     "fallback": {
-      "category": "Layer",
-      "purpose": "This layer can be toggled on the map, but a curated source and confidence card has not been added yet.",
-      "source": "Not curated in the v1 layer-explainability set.",
-      "freshness": "No layer-level freshness contract is declared here. Check the visible panel badges, popups, or data freshness status when available.",
-      "confidence": "Unknown until source-specific metadata is added.",
+      "category": "שכבה",
+      "purpose": "אפשר להפעיל את השכבה הזו במפה, אבל עדיין לא נוסף לה כרטיס מקור ורמת ביטחון.",
+      "source": "לא נכלל בסט ההסברים של שכבות v1.",
+      "freshness": "לא הוגדר כאן חוזה עדכניות ברמת השכבה. בדקו את תגי הפאנל, החלוניות או מצב עדכניות הנתונים כשהם זמינים.",
+      "confidence": "לא ידוע עד שיתווספו מטא-נתונים ספציפיים למקור.",
       "limitations": {
-        "0": "The lack of a curated card does not mean the layer is unsupported.",
-        "1": "Use layer popups and related panels for source-specific context."
+        "0": "היעדר כרטיס אינו אומר שהשכבה אינה נתמכת.",
+        "1": "השתמשו בחלוניות השכבה ובפאנלים הקשורים להקשר ספציפי למקור."
       },
       "related": {
-        "0": "Layer guide"
+        "0": "מדריך שכבות"
       }
     }
   },
