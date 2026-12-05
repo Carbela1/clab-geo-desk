@@ -1,6 +1,14 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
 import type { AppContext } from '@/app/app-context';
 import { BILLING_BANNER_DISMISS_KEYS } from '@/services/billing-state';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "revealAnalystPanel awaits an in-flight lazy HUD load instead of scrolling the grid": 'switchedOff',
+  "revealAnalystPanel retries loadHud() after an initial boot chunk failure": 'switchedOff',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 function makeDeferred<T = void>() {
   let resolve!: (value: T) => void;

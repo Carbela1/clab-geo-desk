@@ -119,7 +119,7 @@ describe('claim card on /verify', () => {
     const html = renderClaimCardHtml(checkClaim('Mars colony declares independence from Earth', search('Mars colony declares independence from Earth')), NOW);
     const host = document.createElement('div');
     host.innerHTML = html;
-    expect(host.querySelector('.vc-verdict-title')?.textContent).toBe('Not in WorldMonitor\'s current sources');
+    expect(host.querySelector('.vc-verdict-title')?.textContent).toBe('Not in C-LAB Geo Desk\'s current sources');
     expect(host.textContent).toContain('does not make it false');
     expect(host.textContent).not.toMatch(/\bfake\b|\bdebunked\b|\bis false\b|\bverified true\b/i);
     expect(host.querySelector('.hl-list')).toBeNull();
@@ -521,7 +521,7 @@ describe('/verify page bootstrap', () => {
     history.replaceState(null, '', '/verify?claim=Mars%20colony%20declares%20independence');
     await import('@/verify-main');
     await vi.waitFor(() => expect(document.querySelector('.vc-verdict-title')).not.toBeNull());
-    expect(document.querySelector('.vc-verdict-title')?.textContent).toBe('Not in WorldMonitor\'s current sources');
+    expect(document.querySelector('.vc-verdict-title')?.textContent).toBe('Not in C-LAB Geo Desk\'s current sources');
   });
 
   it('navigating away from a pending check drops its result', async () => {

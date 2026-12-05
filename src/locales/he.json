@@ -2657,50 +2657,50 @@
         "fullRecord": "Full record"
       },
       "reliability": {
-        "measured": "{{domain}} n={{n}} · skill {{skill}} vs actual rate",
-        "measuredHint": "How published {{domain}} forecasts scored over {{n}} graded forecasts in the last {{days}} days, against always forecasting how often the domain's forecasts actually came true: 0 means the same error as that rate, 1 is perfect, and below 0 means a larger error. Brier {{score}} against {{base}} for that rate, where lower is better. A domain score has no uncertainty interval yet. This is the domain's record, not this forecast's.",
-        "unmeasured": "Not yet measured",
-        "unmeasuredHint": "{{domain}} forecasts have {{n}} graded results in the last {{days}} days. A domain's accuracy is shown once its results come from at least {{min}} forecast families, with at least {{outcomes}} that came true and as many that did not."
+        "measured": "{{domain}} n={{n}} · מיומנות {{skill}} מול השיעור בפועל",
+        "measuredHint": "כיצד נוקדו תחזיות {{domain}} שפורסמו, על פני {{n}} תחזיות מדורגות ב-{{days}} הימים האחרונים, לעומת תחזית קבועה של התדירות שבה תחזיות התחום התממשו בפועל: 0 פירושו אותה שגיאה כמו השיעור הזה, 1 הוא מושלם, ומתחת ל-0 פירושו שגיאה גדולה יותר. ציון Brier {{score}} לעומת {{base}} עבור השיעור הזה, כשנמוך יותר עדיף. לציון התחום עדיין אין רווח אי-ודאות. זהו הרקורד של התחום, לא של תחזית זו.",
+        "unmeasured": "טרם נמדד",
+        "unmeasuredHint": "לתחזיות {{domain}} יש {{n}} תוצאות מדורגות ב-{{days}} הימים האחרונים. דיוק התחום מוצג כשתוצאותיו מגיעות מלפחות {{min}} משפחות תחזית, עם לפחות {{outcomes}} שהתממשו ומספר שווה שלא."
       },
       "audit": {
-        "label": "Accuracy under audit",
-        "hint": "Under audit since {{date}}. An audit found errors in how forecasts were scored. The scores are withdrawn while corrections are made. Forecasts are still being published and recorded.",
-        "unverified": "Recorded outcome, not verified while accuracy is under audit."
+        "label": "הדיוק בבדיקה",
+        "hint": "בבדיקה מאז {{date}}. בדיקה מצאה שגיאות באופן שבו נוקדו התחזיות. הציונים נמשכו עד להשלמת התיקונים. התחזיות ממשיכות להתפרסם ולהירשם.",
+        "unverified": "תוצאה שנרשמה, לא אומתה בזמן שהדיוק בבדיקה."
       },
       "resolution": {
-        "last": "Last: {{outcome}}",
-        "lastSr": "The previous window of this forecast resolved {{outcome}}.",
-        "history": "Recent windows, newest first: {{list}}",
+        "last": "אחרון: {{outcome}}",
+        "lastSr": "החלון הקודם של תחזית זו הוכרע: {{outcome}}.",
+        "history": "חלונות אחרונים, מהחדש לישן: {{list}}",
         "outcome": {
-          "yes": "YES",
-          "no": "NO",
-          "void": "VOID"
+          "yes": "כן",
+          "no": "לא",
+          "void": "בטל"
         },
         "void": {
-          "no_establishable_metric": "The feed had no reading for this question",
-          "value_source_never_settled": "The feed never published a settled value",
-          "count_source_window_not_retained": "The feed no longer held the question window",
-          "unsupported_window": "The question could not be checked against its feed",
-          "unsupported_metric_key": "The question could not be checked against its feed",
-          "not_hard_spec": "The question could not be checked against its feed",
-          "missing_threshold": "The question was missing a threshold",
-          "missing_deadline": "The question was missing a deadline",
-          "missing_generated_at": "The forecast was missing its start date",
-          "beyond_archive_horizon": "The news archive no longer covered the question window",
-          "no_archive_evidence": "The news archive had nothing on the subject",
-          "all_judges_void": "Both judges found the evidence insufficient",
-          "judge_disagreement": "The judges disagreed",
-          "judge_retry_exhausted": "The judges returned no verdict",
-          "withheld_unpublished": "This kind of forecast is no longer published",
-          "resolver_envelope_bug": "Scored against a data feed we could not read correctly",
-          "market_price_not_outcome": "The feed showed the market price, not how the market resolved",
-          "judged_evidence_unreliable": "Held out of scoring while the judges' evidence is being fixed",
-          "judged_old_selection": "Judged with an evidence method later found unreliable",
-          "late_read": "The feed was not read close enough to the deadline",
-          "feed_unavailable": "The data feed was unavailable after the deadline",
-          "resolver_could_not_read_feed": "Our resolver could not read this feed correctly",
-          "base_rate_placeholder": "Opened on a base-rate placeholder, not a model forecast",
-          "other": "Could not be resolved"
+          "no_establishable_metric": "במקור הנתונים לא הייתה קריאה לשאלה זו",
+          "value_source_never_settled": "מקור הנתונים לא פרסם ערך סופי",
+          "count_source_window_not_retained": "מקור הנתונים כבר לא שמר את חלון השאלה",
+          "unsupported_window": "לא ניתן היה לבדוק את השאלה מול מקור הנתונים שלה",
+          "unsupported_metric_key": "לא ניתן היה לבדוק את השאלה מול מקור הנתונים שלה",
+          "not_hard_spec": "לא ניתן היה לבדוק את השאלה מול מקור הנתונים שלה",
+          "missing_threshold": "בשאלה חסר סף",
+          "missing_deadline": "בשאלה חסר מועד יעד",
+          "missing_generated_at": "בתחזית חסר תאריך ההתחלה",
+          "beyond_archive_horizon": "ארכיון החדשות כבר לא כיסה את חלון השאלה",
+          "no_archive_evidence": "בארכיון החדשות לא היה דבר בנושא",
+          "all_judges_void": "שני השופטים מצאו שהראיות אינן מספיקות",
+          "judge_disagreement": "השופטים לא הסכימו",
+          "judge_retry_exhausted": "השופטים לא החזירו הכרעה",
+          "withheld_unpublished": "סוג תחזית זה כבר אינו מתפרסם",
+          "resolver_envelope_bug": "נוקד מול מקור נתונים שלא הצלחנו לקרוא נכון",
+          "market_price_not_outcome": "מקור הנתונים הציג את מחיר השוק ולא את הכרעת השוק",
+          "judged_evidence_unreliable": "הוצא מהניקוד בזמן שראיות השופטים מתוקנות",
+          "judged_old_selection": "הוכרע בשיטת ראיות שהתבררה מאוחר יותר כלא אמינה",
+          "late_read": "מקור הנתונים לא נקרא קרוב מספיק למועד היעד",
+          "feed_unavailable": "מקור הנתונים לא היה זמין אחרי מועד היעד",
+          "resolver_could_not_read_feed": "מנגנון ההכרעה שלנו לא הצליח לקרוא נכון את מקור הנתונים",
+          "base_rate_placeholder": "נפתח על בסיס ממלא מקום של שיעור בסיס, לא תחזית מודל",
+          "other": "לא ניתן היה להכריע"
         }
       },
       "horizons": {

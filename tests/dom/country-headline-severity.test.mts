@@ -1,5 +1,13 @@
 import { readFileSync } from 'node:fs';
-import { afterAll, expect, it, vi } from 'vitest';
+import { afterAll, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "carries coverage through managed boot and the actual parent bridge to real panel severity and ordering": 'pro',
+  "closing the view cancels in-flight section reads without logging them as failures": 'pro',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 const now = Date.now();
 const classification = (level: string, extra = {}) => ({ level, category: 'economic', confidence: 0.7, source: 'keyword', ...extra });

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
@@ -10,6 +11,11 @@ function optionalPositiveInteger(name: string): number | undefined {
   }
   return value;
 }
+
+// C-LAB Geo Desk: DOM test files retired whole, listed with their reasons.
+const clabRetiredDomFiles = Object.keys(
+  JSON.parse(readFileSync(new URL('./tests/_lib/clab-retired-files.json', import.meta.url), 'utf8')).files,
+).filter((file) => file.startsWith('tests/dom/'));
 
 const prepushMaxWorkers = optionalPositiveInteger('VITEST_MAX_THREADS');
 
@@ -51,6 +57,7 @@ export default defineConfig({
     // contributor named after the repo's more common convention — the exact
     // never-reported-test failure this directory exists to prevent.
     include: ['tests/dom/**/*.test.{mts,mjs}'],
+    exclude: ['**/node_modules/**', ...clabRetiredDomFiles],
     // #6984: vitest's 5000ms default is not a budget anyone chose. Several
     // DOM files pay a large module-graph transform to the first test
     // (`@/app/data-loader`, story-data, economic), and under load that lands
