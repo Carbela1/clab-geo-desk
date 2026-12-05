@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { VARIANT_FEEDS } from '../server/worldmonitor/news/v1/_feeds';
 import { selectSourcesUnderCap } from '../src/services/source-cap';
 import { bundleFeedsModule } from './_lib/bundle-feeds-module.mts';
+import { isFeedSwitchedOff } from '../shared/clab-source-policy.ts';
 
 interface FeedEntry { name: string; url: string | Record<string, string>; lang?: string }
 interface FeedsModule {
@@ -56,6 +57,12 @@ describe('major publisher feeds', () => {
     for (const [name, { category, url }] of Object.entries(EXPECTED)) {
       const server = VARIANT_FEEDS.full![category]!.find((feed) => feed.name === name);
       const client = feeds.FULL_FEEDS[category]!.find((feed) => feed.name === name);
+      if (isFeedSwitchedOff(name, url)) {
+        // C-LAB Geo Desk: publisher switched off in feature-flags.json; both catalogs drop it.
+        assert.equal(server, undefined, `${name}: server still carries a switched-off publisher`);
+        assert.equal(client, undefined, `${name}: client still carries a switched-off publisher`);
+        continue;
+      }
       assert.equal(server?.url, url, `${name}: server URL`);
       assert.equal(client?.url, url, `${name}: client URL`);
       assert.equal(server?.lang, undefined, `${name}: reachable from every digest language`);
