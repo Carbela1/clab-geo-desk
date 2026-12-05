@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test';
 import { createServer, type RequestListener } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { checkStatusPage, monitorStatusPage } from '../scripts/status-page-smoke.mjs';
-import { evidenceScreenshot } from './evidence-screenshot';
 
 const markup = `<section id="overall-uptime">${['Last 24 hours', 'Last 7 days', 'Last 30 days', 'Last 90 days'].map((label) => `<div><h3>99.123%</h3><div>${label}</div></div>`).join('')}</section>`;
 
