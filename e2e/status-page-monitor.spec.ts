@@ -29,18 +29,8 @@ test('status probe rejects a successful HTTP response with an empty shell', asyn
   await expect(checkStatusPage(page, { timeout: 200 })).rejects.toThrow();
 });
 
-for (const width of [1280, 390]) {
-  test(`security page links status and disclosure at ${width}px`, async ({ page }, testInfo) => {
-    await page.setViewportSize({ width, height: 900 });
-    // Vite serves public directory indexes by filename; Vercel resolves /security/.
-    await page.goto('/security/index.html');
-    await expect(page.getByRole('heading', { name: 'Security and service status', exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'World Monitor status page', exact: true })).toHaveAttribute('href', 'https://status.worldmonitor.app/');
-    await expect(page.getByRole('link', { name: 'GitHub private vulnerability reporting', exact: true })).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    await evidenceScreenshot(page, { path: testInfo.outputPath(`security-${width}.png`), fullPage: true });
-  });
-}
+// C-LAB Geo Desk: the upstream /security page (World Monitor status page and
+// disclosure links) is not shipped in this fork, so its page test was removed.
 
 test('status probe rejects hidden uptime windows', async ({ page }) => {
   await page.setContent(markup.replace('<h3>99.123%</h3><div>Last 90 days', '<h3 hidden>99.123%</h3><div>Last 90 days'));
