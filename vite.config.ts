@@ -1464,7 +1464,13 @@ export default defineConfig(({ mode, command }) => {
             // fetched the stylesheet for import('./App'), and a failed download
             // aborted the dashboard boot (WORLDMONITOR-XT). Guarded by
             // tests/dashboard-critical-css.test.mjs.
-            if (id.endsWith('/src/styles/base-layer.css')) {
+            // C-LAB Geo Desk: the brand theme and layout CSS ride in the same
+            // deferred dashboard stylesheet, so they never render-block.
+            if (
+              id.endsWith('/src/styles/base-layer.css')
+              || id === '\0virtual:clab-theme.css'
+              || id.endsWith('/src/theme/clab.css')
+            ) {
               return 'dashboard-styles';
             }
             if (id.includes('node_modules')) {

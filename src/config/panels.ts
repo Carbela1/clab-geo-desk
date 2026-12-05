@@ -1229,6 +1229,20 @@ export function isPanelNativeToVariant(panelId: string, variant: string): boolea
   return Boolean(configs && Object.prototype.hasOwnProperty.call(configs, panelId));
 }
 
+/**
+ * C-LAB Geo Desk: every upstream panel id, including panels switched off in
+ * /feature-flags.json. Kept so orphan guards (written descriptions) can tell a
+ * dormant panel from a renamed or deleted one.
+ */
+export const UPSTREAM_PANEL_IDS: ReadonlySet<string> = new Set([
+  ...Object.keys(HAPPY_PANELS),
+  ...Object.keys(COMMODITY_PANELS),
+  ...Object.keys(ENERGY_PANELS),
+  ...Object.keys(TECH_PANELS),
+  ...Object.keys(FINANCE_PANELS),
+  ...Object.keys(FULL_PANELS),
+]);
+
 /** All panels from all variants — canonical cross-variant registry. */
 export const ALL_PANELS: Record<string, PanelConfig> = {
   ...VARIANT_PANEL_CONFIGS.happy,

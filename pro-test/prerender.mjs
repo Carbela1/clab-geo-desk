@@ -3,7 +3,7 @@
  * Postbuild prerender script — injects critical CSS and the user-visible
  * server-rendered welcome app into the built HTML.
  */
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
@@ -489,7 +489,12 @@ for (const page of welcomeDocuments) {
 // Both homepage markdown selectors use the rendered HTML's content. Keep the
 // curated authentication and discovery guidance as a supplement, not a second
 // independently maintained copy of the homepage's measured statistics.
-const agentContext = readFileSync(resolve(__dirname, '../public/home.md'), 'utf8');
+// C-LAB Geo Desk: the upstream curated public/home.md (World Monitor marketing
+// copy) is removed in this fork, so the supplement is optional.
+const agentContextPath = resolve(__dirname, '../public/home.md');
+const agentContext = existsSync(agentContextPath)
+  ? readFileSync(agentContextPath, 'utf8')
+  : '---\ntitle: C-LAB Geo Desk\n---\n';
 const metadata = agentContext.match(/^---\n[\s\S]*?\n---\n/);
 if (!metadata) throw new Error('Homepage agent context must have document metadata');
 // The curated file repeats hero lines (slogan, audience) so it reads on its
