@@ -1,4 +1,5 @@
-import { PRODUCT_NAME } from './brand';
+// C-LAB Geo Desk: describes the upstream World Monitor MCP service as-is; the
+// Settings pages that render it are hidden while upstreamAccounts is off.
 /**
  * AI agents a user can connect to the World Monitor MCP server, and the
  * fastest verified path into each one. Rendered by Settings → AI Agents and
@@ -17,7 +18,7 @@ import { PRODUCT_NAME } from './brand';
 
 export const MCP_SERVER_URL = 'https://worldmonitor.app/mcp';
 export const MCP_SERVER_NAME = 'worldmonitor';
-const DISPLAY_NAME = '' + PRODUCT_NAME + '';
+const DISPLAY_NAME = 'World Monitor';
 
 export type McpAgentClientId =
   | 'claude'
@@ -62,19 +63,19 @@ export const MCP_AGENT_CLIENTS: readonly McpAgentClient[] = [
   {
     id: 'claude',
     name: 'Claude',
-    hint: 'Opens Claude with ' + PRODUCT_NAME + ' filled in. Click Continue, then Add, and sign in. Works in the desktop, web and mobile apps.',
+    hint: 'Opens Claude with World Monitor filled in. Click Continue, then Add, and sign in. Works in the desktop, web and mobile apps.',
     action: { kind: 'link', label: 'Add to Claude', href: CLAUDE_CONNECTOR_URL },
   },
   {
     id: 'chatgpt',
     name: 'ChatGPT',
-    hint: 'Opens ' + PRODUCT_NAME + ' in ChatGPT. Add it and sign in. Without the plugin, open Plugins, click +, choose Add custom MCP server, paste the server URL and pick OAuth.',
+    hint: 'Opens World Monitor in ChatGPT. Add it and sign in. Without the plugin, open Plugins, click +, choose Add custom MCP server, paste the server URL and pick OAuth.',
     action: { kind: 'link', label: 'Add to ChatGPT', href: CHATGPT_PLUGIN_URL },
   },
   {
     id: 'cursor',
     name: 'Cursor',
-    hint: 'Opens Cursor to install. Click Needs login next to ' + PRODUCT_NAME + ' to sign in.',
+    hint: 'Opens Cursor to install. Click Needs login next to World Monitor to sign in.',
     action: { kind: 'link', label: 'Add to Cursor', href: CURSOR_INSTALL_URL },
   },
   {
