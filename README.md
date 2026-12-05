@@ -38,6 +38,5 @@ Upstream copyright notice, kept as published:
 
 > Copyright (C) 2026 Elie Habib. All rights reserved.
 
-
 AGPL-3.0-only, same as upstream ([LICENSE](LICENSE)). If you run a modified copy as a
 network service, you must offer its source to users, as this site does in its footer.

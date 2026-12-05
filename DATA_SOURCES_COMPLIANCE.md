@@ -30,6 +30,7 @@ only, and personal / non-commercial API tiers are **OFF**. Rows are sorted OFF f
 ## Switched OFF
 
 ### Product features
+
 - `proUpsell`: off
 - `proPanels`: off
 - `desktopDownload`: off
@@ -38,6 +39,7 @@ only, and personal / non-commercial API tiers are **OFF**. Rows are sorted OFF f
 - `analytics`: off
 
 ### Panels
+
 - `latest-brief`
 - `stock-analysis`
 - `stock-backtest`
@@ -49,6 +51,7 @@ only, and personal / non-commercial API tiers are **OFF**. Rows are sorted OFF f
 - `windy-webcams`
 
 ### Structured sources (feature-flags.json `sources.blockedHosts`)
+
 - `opensky-network.org`: OpenSky: free data for research and non-commercial use only
 - `finnhub.io`: Finnhub free tier: personal use
 - `alphavantage.co`: Alpha Vantage free key: commercial use needs a premium plan
@@ -85,6 +88,7 @@ only, and personal / non-commercial API tiers are **OFF**. Rows are sorted OFF f
 - `www.toronto.ca`: Auto (compliance table): permission granted to the upstream project only.
 
 ### News publishers (feature-flags.json `news.disabledPublisherDomains`)
+
 `reuters.com`, `bloomberg.com`, `cnbc.com`, `ft.com`, `nikkei.com`, `asia.nikkei.com`, `wsj.com`, `dowjones.io`, `marketwatch.com`, `barrons.com`, `apnews.com`, `afp.com`, `nytimes.com`, `washingtonpost.com`, `economist.com`, `businessinsider.com`, `finance.yahoo.com`, `seekingalpha.com`, `investing.com`, `fortune.com`, `forbes.com`, `theinformation.com`, `spglobal.com`, `binance.com`, `chainwire.org`, `coinbase.com`, `businesswire.com`, `interfax.com`, `interfax.ru`, `jin10.com`, `foxbusiness.com`, `timesofindia.indiatimes.com`, `globenewswire.com`, `handelsblatt.com`, `prnewswire.com`, `telegraph.co.uk`, `welt.de`, `wired.com`
 
 ## News feeds

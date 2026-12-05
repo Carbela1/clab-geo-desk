@@ -25,5 +25,5 @@ for s, ks in bysec.items():
     out.append(f'<details><summary><code>{s}</code> ({len(ks)})</summary>\n')
     out += [f'- `{k}`' for k in ks]
     out.append('\n</details>\n')
-(root / 'TODO_TRANSLATIONS.md').write_text('\n'.join(out) + '\n')
+(root / 'TODO_TRANSLATIONS.md').write_text('\n'.join(out).rstrip('\n') + '\n')
 print(f'translated={len(he)} missing={len(missing)}')

@@ -189,15 +189,19 @@ only, and personal / non-commercial API tiers are **OFF**. Rows are sorted OFF f
 ## Switched OFF
 
 ### Product features
+
 ${Object.entries(flags.product).filter(([k]) => !k.startsWith('_')).map(([k, v]) => `- \`${k}\`: ${v ? 'on' : 'off'}`).join('\n')}
 
 ### Panels
+
 ${flags.panelsOff.map((p: string) => `- \`${p}\``).join('\n')}
 
 ### Structured sources (feature-flags.json \`sources.blockedHosts\`)
+
 ${Object.entries({ ...flags.sources.blockedHosts, ...(APPLY ? {} : toBlock) }).map(([h, why]) => `- \`${h}\`: ${why}`).join('\n')}
 
 ### News publishers (feature-flags.json \`news.disabledPublisherDomains\`)
+
 ${flags.news.disabledPublisherDomains.map((d: string) => `\`${d}\``).join(', ')}
 
 ## News feeds
