@@ -1,4 +1,3 @@
-import { PRODUCT_NAME } from '@/config/brand';
 import './bootstrap/zod-csp';
 import './bootstrap/abort-signal-fallbacks';
 import './bootstrap/dom-fallbacks';
@@ -435,7 +434,7 @@ function mountPlugin(): void {
     const coverage = Object.fromEntries(Object.entries(hazardSnapshot?.coverage ?? {}).filter(([key]) => activeSources.includes(key)));
     mapStatus.textContent = effectiveLayers.some(layer => layer === 'natural' || layer === 'fires')
       ? `Global hazard snapshot (up to ${hazardSnapshot?.limitPerSource ?? 100}/source): ${Object.entries(coverage).map(([key, value]) => `${key}: ${value.accepted} valid, ${value.skipped} skipped`).join('; ')}. Country filters apply to news; time controls apply to the map.`
-      : effectiveLayers.length ? 'Landmarks from ' + PRODUCT_NAME + ' reference data; these do not show live activity.' : '';
+      : effectiveLayers.length ? 'Landmarks from C-LAB Geo Desk reference data; these do not show live activity.' : '';
     if (reset && !next.country) map.clearCountryHighlight();
     if (clearCategoryNotice) { categoryNotice.hidden = true; categoryNotice.textContent = ''; }
     renderDigest();
@@ -587,7 +586,7 @@ function mountPlugin(): void {
     const channel = loaderHostChannel();
     if (!channel) window.addEventListener('message', onHostMessage);
     // Handshake before the map: Claude drops views that report initialized late.
-    const initialized = await (channel?.initialized ?? request('ui/initialize', { appInfo: { name: '' + PRODUCT_NAME + '', version: '1.0.0' }, appCapabilities: { tools: {}, availableDisplayModes: ['inline', 'fullscreen'] }, protocolVersion: '2026-01-26' })) as { hostCapabilities?: { serverTools?: object; openLinks?: object; updateModelContext?: object } };
+    const initialized = await (channel?.initialized ?? request('ui/initialize', { appInfo: { name: 'C-LAB Geo Desk', version: '1.0.0' }, appCapabilities: { tools: {}, availableDisplayModes: ['inline', 'fullscreen'] }, protocolVersion: '2026-01-26' })) as { hostCapabilities?: { serverTools?: object; openLinks?: object; updateModelContext?: object } };
     serverTools = Boolean(initialized.hostCapabilities?.serverTools);
     modelContext = Boolean(initialized.hostCapabilities?.updateModelContext);
     openLinks = Boolean(initialized.hostCapabilities?.openLinks);
@@ -701,7 +700,7 @@ function mountPlugin(): void {
     countryBriefButton.textContent = 'Select a country for its brief';
     countryBriefButton.addEventListener('click', () => {
       if (!view.country) return;
-      void request('ui/message', { content: [{ type: 'text', text: `Open the ${PRODUCT_NAME} country brief for ${view.country}.` }] }).catch(() => { status.textContent = 'This host cannot open the country brief. Ask for this country’s brief in the conversation.'; });
+      void request('ui/message', { content: [{ type: 'text', text: `Open the C-LAB Geo Desk country brief for ${view.country}.` }] }).catch(() => { status.textContent = 'This host cannot open the country brief. Ask for this country’s brief in the conversation.'; });
     });
     document.getElementById('pluginActions')!.appendChild(countryBriefButton);
     const clear = document.createElement('button');
@@ -759,7 +758,7 @@ function mountPlugin(): void {
       mapClosed = true;
       viewportObservation++;
       observer.disconnect();
-      for (const call of pending.values()) { clearTimeout(call.timer); call.reject(new Error('' + PRODUCT_NAME + ' view closed.')); }
+      for (const call of pending.values()) { clearTimeout(call.timer); call.reject(new Error('C-LAB Geo Desk view closed.')); }
       pending.clear();
       search.close();
       for (const panel of panels.values()) panel.destroy();
@@ -776,7 +775,7 @@ function mountPlugin(): void {
 
   void start().catch(error => {
     rejectMounted(error);
-    status.textContent = `${PRODUCT_NAME} could not start: ${error instanceof Error ? error.message : 'unknown error'}`;
+    status.textContent = `C-LAB Geo Desk could not start: ${error instanceof Error ? error.message : 'unknown error'}`;
   });
 }
 

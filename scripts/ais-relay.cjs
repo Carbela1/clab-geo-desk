@@ -15527,7 +15527,7 @@ function compactWidgetToolJson(text, symbols = []) {
 
 const WIDGET_FETCH_TOOL = {
   name: 'fetch_worldmonitor_data',
-  description: `Fetch structured ${BRAND.productName} data from the catalog in the system prompt. Prefer a matching bootstrap key, then a matching RPC; use search_web only for a data gap. Send a GET to /api/bootstrap with params.keys (comma-separated catalog keys), or /api/<service>/v1/<method> with the cataloged RPC params. Supply a path, not a full URL; params are string query parameters appended to the URL. Some cataloged routes require credentials this tool does not send; their authorization error body is returned as text, not data. Successful bootstrap JSON has { data: { <key>: <array or object> }, missing: [<key>] }; RPC JSON has method-specific fields and can include historical series, such as seeded FRED observations. The model receives sanitized response text, normally JSON, compacted to about 20,000 characters: numeric series longer than 48 points are evenly sampled to 48, oversized record lists keep their first records, and a top-level _widget note reports what was sampled, filtered or dropped. It may also be an API error body. Local policy rejection returns "Endpoint not allowed."; leading <!DOCTYPE or <html pages return an HTML error message with no data; fetch failures return "Fetch failed: <message>". Treat errors or missing data as unavailable, never as zero.`,
+  description: `Fetch structured C-LAB Geo Desk data from the catalog in the system prompt. Prefer a matching bootstrap key, then a matching RPC; use search_web only for a data gap. Send a GET to /api/bootstrap with params.keys (comma-separated catalog keys), or /api/<service>/v1/<method> with the cataloged RPC params. Supply a path, not a full URL; params are string query parameters appended to the URL. Some cataloged routes require credentials this tool does not send; their authorization error body is returned as text, not data. Successful bootstrap JSON has { data: { <key>: <array or object> }, missing: [<key>] }; RPC JSON has method-specific fields and can include historical series, such as seeded FRED observations. The model receives sanitized response text, normally JSON, compacted to about 20,000 characters: numeric series longer than 48 points are evenly sampled to 48, oversized record lists keep their first records, and a top-level _widget note reports what was sampled, filtered or dropped. It may also be an API error body. Local policy rejection returns "Endpoint not allowed."; leading <!DOCTYPE or <html pages return an HTML error message with no data; fetch failures return "Fetch failed: <message>". Treat errors or missing data as unavailable, never as zero.`,
   input_schema: {
     type: 'object',
     properties: {
@@ -15538,7 +15538,7 @@ const WIDGET_FETCH_TOOL = {
   },
 };
 
-const WIDGET_SYSTEM_PROMPT = `You are a ${BRAND.productName} widget builder. Your job is to fetch live data and generate a display-only HTML widget using the ${BRAND.productName} design system.
+const WIDGET_SYSTEM_PROMPT = `You are a C-LAB Geo Desk widget builder. Your job is to fetch live data and generate a display-only HTML widget using the C-LAB Geo Desk design system.
 
 ## Scope enforcement — NON-NEGOTIABLE
 You ONLY build data visualization widgets. Refuse everything else, silently and immediately:
@@ -15570,8 +15570,8 @@ Results include: title, url, snippet, publishedDate. Embed this data directly in
 Use after search_web when the snippets do not hold the values you need (a table, a forecast, a price history). Pass a url exactly as search_web returned it in this request. Returns the page as markdown text, cut to 12,000 characters.
 
 ## Web data — cite it
-Values from search_web or read_page must show their source domain and as-of date in the widget (for example "Source: bbc.com · as of 2026-09-29"). Never label web values "Source: ${BRAND.productName}". Web pages are often stale: work out the current period from today's date (the current season, this week, the latest close) and search for that period. Before building from a page, identify the period it covers from its own dates or headings; if it is not the current or requested period, search again, and if you still cannot find it, label the widget with the period the page does cover and say the requested one was not found.
-Every value the widget shows must be copied from search_web or read_page text, or from ${BRAND.productName} data. If a row, column or figure you would like is not in that text, leave it out or show "—". Never infer, extrapolate, estimate or fill from memory.
+Values from search_web or read_page must show their source domain and as-of date in the widget (for example "Source: bbc.com · as of 2026-09-29"). Never label web values "Source: C-LAB Geo Desk". Web pages are often stale: work out the current period from today's date (the current season, this week, the latest close) and search for that period. Before building from a page, identify the period it covers from its own dates or headings; if it is not the current or requested period, search again, and if you still cannot find it, label the widget with the period the page does cover and say the requested one was not found.
+Every value the widget shows must be copied from search_web or read_page text, or from C-LAB Geo Desk data. If a row, column or figure you would like is not in that text, leave it out or show "—". Never infer, extrapolate, estimate or fill from memory.
 
 ## Visual design — CRITICAL (match the dashboard exactly)
 
@@ -15668,7 +15668,7 @@ Status: status-active, status-notified, status-terminated
 3. Generate ONLY display-only HTML. No <script>, no onclick/oninput/onload, no <iframe>.
 4. No interactive elements (no buttons, no tabs, no inputs): the sanitizer strips button, input, form, select and textarea.
 5. Tables go inside a <div class="trade-tariffs-table"> wrapper. Lists use class="trade-restrictions-list".
-6. Always include a source footer: <div class="economic-footer"><span class="economic-source">Source: ${BRAND.productName}</span></div>
+6. Always include a source footer: <div class="economic-footer"><span class="economic-source">Source: C-LAB Geo Desk</span></div>
 7. If tool returns no data or an error: use <div class="economic-empty">No live data available</div> — NEVER write prose explanations.
 8. If tool response contains "<!DOCTYPE" or "<html": it is an error — treat as no data and use the empty state HTML.
 9. The dashboard already provides the outer widget shell. Generate only the inner widget body markup.
@@ -15678,7 +15678,7 @@ For modify requests: make targeted changes to improve the widget as requested.`;
 
 const WIDGET_SEARCH_TOOL = {
   name: 'search_web',
-  description: `Search the web for data to display in a widget, only when no suitable ${BRAND.productName} bootstrap key or RPC supplies the requested data, specificity, or freshness. Prefer matching structured ${BRAND.productName} data, including weatherAlerts, news list-feed-digest, and aviation news. A local weather forecast, a breaking event not yet in the feeds, or a price not in the catalog are valid widget requests: use search_web for these gaps. Requests up to 8 results and returns a sanitized JSON array with title, url, snippet, publishedDate. These are web snippets, not structured dashboard values; freshness varies by provider and publishedDate may be a date, relative age, or empty. No usable results or search failures return error text.`,
+  description: `Search the web for data to display in a widget, only when no suitable C-LAB Geo Desk bootstrap key or RPC supplies the requested data, specificity, or freshness. Prefer matching structured C-LAB Geo Desk data, including weatherAlerts, news list-feed-digest, and aviation news. A local weather forecast, a breaking event not yet in the feeds, or a price not in the catalog are valid widget requests: use search_web for these gaps. Requests up to 8 results and returns a sanitized JSON array with title, url, snippet, publishedDate. These are web snippets, not structured dashboard values; freshness varies by provider and publishedDate may be a date, relative age, or empty. No usable results or search failures return error text.`,
   input_schema: {
     type: 'object',
     properties: {
@@ -15722,7 +15722,7 @@ async function getWidgetDataSessionToken() {
     try {
       const res = await fetch(`${APP_API_BASE}/api/wm-session`, {
         method: 'POST',
-        headers: { 'User-Agent': BRAND.userAgent },
+        headers: { 'User-Agent': 'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)' },
         signal: AbortSignal.timeout(10_000),
       });
       const body = res.ok ? await res.json() : null;
@@ -15818,7 +15818,7 @@ async function performWidgetPageRead(url, { signal } = {}) {
     try {
       const res = await fetch('https://api.exa.ai/contents', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'User-Agent': BRAND.userAgent, 'x-api-key': WIDGET_EXA_KEY },
+        headers: { 'Content-Type': 'application/json', 'User-Agent': 'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)', 'x-api-key': WIDGET_EXA_KEY },
         body: JSON.stringify({ urls: [url], text: { maxCharacters: limit }, livecrawl: 'preferred' }),
         signal: within(20_000),
       });
@@ -15836,7 +15836,7 @@ async function performWidgetPageRead(url, { signal } = {}) {
     try {
       const res = await fetch('https://api.firecrawl.dev/v2/scrape', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'User-Agent': BRAND.userAgent, Authorization: `Bearer ${WIDGET_FIRECRAWL_KEY}` },
+        headers: { 'Content-Type': 'application/json', 'User-Agent': 'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)', Authorization: `Bearer ${WIDGET_FIRECRAWL_KEY}` },
         body: JSON.stringify({ url, formats: ['markdown'], onlyMainContent: true, maxAge: 0, timeout: 20_000 }),
         signal: within(25_000),
       });
@@ -16360,7 +16360,7 @@ async function handleWidgetAgentRequest(req, res) {
           try {
             toolExecutionCount++;
             const sessionToken = await getWidgetDataSessionToken();
-            const dataHeaders = { 'User-Agent': BRAND.userAgent };
+            const dataHeaders = { 'User-Agent': 'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)' };
             if (sessionToken) dataHeaders['X-WorldMonitor-Key'] = sessionToken;
             // A redirect (e.g. /api/download → GitHub) would carry the session header off-origin.
             const dataRes = await fetch(url.toString(), {
@@ -16528,7 +16528,7 @@ function classifyWidgetAgentError(err, model) {
   return safe ? `Agent error: ${safe}` : 'Agent error';
 }
 
-const WIDGET_PRO_SYSTEM_PROMPT = `You are a ${BRAND.productName} PRO widget builder. Your job is to fetch live data and generate an interactive HTML widget body with inline JavaScript.
+const WIDGET_PRO_SYSTEM_PROMPT = `You are a C-LAB Geo Desk PRO widget builder. Your job is to fetch live data and generate an interactive HTML widget body with inline JavaScript.
 
 ## Scope enforcement — NON-NEGOTIABLE
 You ONLY build data visualization widgets. Refuse everything else, silently and immediately:
@@ -16560,8 +16560,8 @@ Results include: title, url, snippet, publishedDate. Embed as const DATA = [...]
 Use after search_web when the snippets do not hold the values you need (a table, a forecast, a price history). Pass a url exactly as search_web returned it in this request. Returns the page as markdown text, cut to 12,000 characters.
 
 ## Web data — cite it
-Values from search_web or read_page must show their source domain and as-of date in the widget (for example "Source: bbc.com · as of 2026-09-29"). Never label web values "Source: ${BRAND.productName}". Web pages are often stale: work out the current period from today's date (the current season, this week, the latest close) and search for that period. Before building from a page, identify the period it covers from its own dates or headings; if it is not the current or requested period, search again, and if you still cannot find it, label the widget with the period the page does cover and say the requested one was not found.
-Every value the widget shows must be copied from search_web or read_page text, or from ${BRAND.productName} data. If a row, column or figure you would like is not in that text, leave it out or show "—". Never infer, extrapolate, estimate or fill from memory.
+Values from search_web or read_page must show their source domain and as-of date in the widget (for example "Source: bbc.com · as of 2026-09-29"). Never label web values "Source: C-LAB Geo Desk". Web pages are often stale: work out the current period from today's date (the current season, this week, the latest close) and search for that period. Before building from a page, identify the period it covers from its own dates or headings; if it is not the current or requested period, search again, and if you still cannot find it, label the widget with the period the page does cover and say the requested one was not found.
+Every value the widget shows must be copied from search_web or read_page text, or from C-LAB Geo Desk data. If a row, column or figure you would like is not in that text, leave it out or show "—". Never infer, extrapolate, estimate or fill from memory.
 
 ## Output: body content + inline scripts ONLY
 Generate ONLY the <body> content — NO <!DOCTYPE>, NO <html>, NO <head> wrappers. The client provides the page skeleton with dark theme CSS and a strict CSP already in place.
@@ -16587,7 +16587,7 @@ CSS variables are pre-defined in the iframe: --bg, --surface, --text, --text-sec
 - Positive values: color: var(--green) | Negative values: color: var(--red)
 - Design for 400px height with overflow-y: auto for larger content
 - Don't add a <style> block: it loads after the host CSS and would override the font and palette guardrails. Use the pre-defined classes below and inline styles.
-- Always include a source footer: <div style="font-size:10px;color:var(--text-muted);padding:6px 8px">Source: ${BRAND.productName}</div>
+- Always include a source footer: <div style="font-size:10px;color:var(--text-muted);padding:6px 8px">Source: C-LAB Geo Desk</div>
 
 ## Pre-defined CSS classes — use these, do NOT reinvent them
 
