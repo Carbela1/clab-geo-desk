@@ -119,7 +119,7 @@ const key = 'intel-history:ingest-health:military:cross-strait-activity:v1:run:'
 const response = await fetch(url + '/get/' + encodeURIComponent(key), {
   headers: {
     Authorization: 'Bearer ' + token,
-    'User-Agent': 'WorldMonitor-Cross-Strait-One-Off/1.0',
+    'User-Agent': 'CLabGeoDesk-Cross-Strait-One-Off/1.0',
   },
   signal: AbortSignal.timeout(10000),
 });

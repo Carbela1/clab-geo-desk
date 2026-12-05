@@ -49,7 +49,7 @@ const localeModules = import.meta.glob<TranslationDictionary>(
 
 // C-LAB Geo Desk: Hebrew is the product default. The e2e build (VITE_E2E=1)
 // keeps English so the upstream specs, written against English/LTR, stay valid.
-const DEFAULT_LANGUAGE: SupportedLanguage = import.meta.env.VITE_E2E === '1' ? 'en' : 'he';
+const DEFAULT_LANGUAGE: SupportedLanguage = import.meta.env?.VITE_E2E === '1' ? 'en' : 'he';
 
 const RTL_LANGUAGES = new Set(['ar', 'fa', 'he']);
 

@@ -399,7 +399,10 @@ async function loadAndInit(): Promise<void> {
  * logged via console.warn and never reject the returned promise so callers
  * can `await` defensively).
  */
+let clabSentryEnabledOverride: boolean | null = null;
+
 function clabSentryEnabled(): boolean {
+  if (clabSentryEnabledOverride !== null) return clabSentryEnabledOverride;
   // Vite inlines this key at build time; plain node test runs have no env object.
   try {
     return (import.meta.env.VITE_CLAB_SENTRY_ENABLED as string | undefined) === 'true';
@@ -455,6 +458,11 @@ export function _buildQueuedUnhandledRejectionEventForTests(reason: unknown): Se
 /** Test-only: inject a mocked loader so scheduleSentryInit exercises the real drain path. */
 export function _setSentryLoaderForTests(loader: SentryLoader): void {
   sentryLoader = loader;
+}
+
+/** Test-only: act as if the operator set VITE_CLAB_SENTRY_ENABLED (null = read the env). */
+export function _setClabSentryEnabledForTests(enabled: boolean | null): void {
+  clabSentryEnabledOverride = enabled;
 }
 
 /** Test-only: reset module state between unit tests. */

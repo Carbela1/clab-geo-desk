@@ -16,7 +16,7 @@ import { describe, it, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { enqueuePanelCall, invokePanelMethod, replayPendingCalls } from '../src/app/pending-panel-data';
-import { _resetSentryDeferStateForTests, _setSentryLoaderForTests, scheduleSentryInit } from '../src/bootstrap/sentry-defer';
+import { _resetSentryDeferStateForTests, _setClabSentryEnabledForTests, _setSentryLoaderForTests, scheduleSentryInit } from '../src/bootstrap/sentry-defer';
 
 /** Let queued microtasks and one macrotask turn so a leak would be flagged. */
 function settle(): Promise<void> {
@@ -134,6 +134,8 @@ it('sends distinct dispatch tags through the default Sentry sink', async (t) => 
   t.mock.method(console, 'error', () => {});
   t.mock.timers.enable({ apis: ['setTimeout'] });
   Object.defineProperty(globalThis, 'window', { configurable: true, value: { removeEventListener() {} } });
+  // C-LAB Geo Desk: Sentry is opt-in (VITE_CLAB_SENTRY_ENABLED); this checks the opted-in path.
+  _setClabSentryEnabledForTests(true);
   _setSentryLoaderForTests(async () => ({
     captureException(error: unknown, context: { tags: Record<string, string> }) {
       captured.push({ error, tags: context.tags });
@@ -153,6 +155,7 @@ it('sends distinct dispatch tags through the default Sentry sink', async (t) => 
       tags: { kind: 'panel_call_rejected', panel: 'insights', method: 'updateInsights', dispatch },
     })));
   } finally {
+    _setClabSentryEnabledForTests(null);
     _resetSentryDeferStateForTests();
     if (previousWindow) Object.defineProperty(globalThis, 'window', previousWindow);
     else Reflect.deleteProperty(globalThis, 'window');
