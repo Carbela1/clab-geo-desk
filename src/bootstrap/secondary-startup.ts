@@ -1,5 +1,4 @@
 import { scheduleAfterFirstPaint } from '@/utils/after-paint';
-import { isAnalyticsOptedOut } from '@/utils/analytics-opt-out';
 import type { BeforeSendEvent } from '@vercel/analytics';
 import {
   STRIPPABLE_AT_BOOT_RE,
@@ -7,9 +6,7 @@ import {
   scrubUrl,
 } from '../../shared/sensitive-url-params';
 
-let vercelAnalyticsScheduled = false;
 let dashboardFontsScheduled = false;
-let analyticsInitPromise: Promise<typeof import('@/services/analytics') | null> | null = null;
 
 export interface DashboardFontContext {
   variant?: string | null;
@@ -77,11 +74,8 @@ export function initDeferredDashboardFonts(): void {
 }
 
 export function initAnalytics(options?: { waitForAccountRestore?: boolean }): void {
-  analyticsInitPromise = import('@/services/analytics')
-    .then((m) => {
-      m.initAnalytics(options);
-      return m;
-    })
+  void import('@/services/analytics')
+    .then((m) => { m.initAnalytics(options); })
     .catch(() => null);
 }
 
@@ -94,34 +88,7 @@ export function trackContentHandoff(): void {
 }
 
 export function initVercelAnalytics(): void {
-  return; // C-LAB Geo Desk: Vercel analytics removed
-  if (vercelAnalyticsScheduled || typeof window === 'undefined') return;
-  vercelAnalyticsScheduled = true;
-  scheduleAfterFirstPaint(() => {
-    // Wait for the same account restore as Umami, so a signed-in account's
-    // stored opt-out is in place before the first pageview can leave.
-    // Await analyticsInitPromise first so initAnalytics({ waitForAccountRestore: true })
-    // has armed the gate before whenAccountRestoreSettled() checks it.
-    void (analyticsInitPromise ?? import('@/services/analytics').catch(() => null))
-      .then(async (analytics) => {
-        if (!analytics) return;
-        const { whenAccountRestoreSettled, isAnalyticsHeldForAccountRestore } = analytics;
-        await whenAccountRestoreSettled();
-        const { inject } = await import('@vercel/analytics');
-        inject({
-          beforeSend: (event) => {
-            if (isAnalyticsOptedOut() || isAnalyticsHeldForAccountRestore()) return null;
-            const redacted = redactAnalyticsUrl(event);
-            // Sampling is a cost control, not a privacy control: redaction
-            // must hold for every event that is kept.
-            return Math.random() > 0.1 ? null : redacted;
-          },
-        });
-      })
-      .catch(() => {
-        // Analytics is best-effort. Ad blockers/offline users should not affect boot.
-      });
-  }, 3000);
+  // C-LAB Geo Desk: Vercel analytics removed (no third-party telemetry).
 }
 
 /** Vercel's beforeSend exists to redact event.url before ingest. */
