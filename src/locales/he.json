@@ -1107,28 +1107,28 @@
     },
     "chokepointStrip": {
       "title": "מצב נקודות חנק",
-      "infoTooltip": "Live status for the seven global oil & gas shipping chokepoints. Flow estimates calibrated from Portwatch vessel carrying capacity + ship tracking observations. See /docs/methodology/chokepoints for methodology.",
-      "unknown": "unknown",
+      "infoTooltip": "מצב חי של שבעת צווארי הבקבוק העולמיים לשינוע נפט וגז. הערכות הזרימה מכוילות לפי קיבולת הנשיאה של כלי שיט ב-Portwatch ותצפיות מעקב אוניות. המתודולוגיה: /docs/methodology/chokepoints.",
+      "unknown": "לא ידוע",
       "shortName": {
-        "hormuzStrait": "Hormuz",
-        "malaccaStrait": "Malacca",
-        "suez": "Suez",
-        "babElMandeb": "Bab el-Mandeb",
-        "bosphorus": "Turkish Straits",
-        "panama": "Panama",
-        "doverStrait": "Dover Strait"
+        "hormuzStrait": "הורמוז",
+        "malaccaStrait": "מלאקה",
+        "suez": "סואץ",
+        "babElMandeb": "באב אל-מנדב",
+        "bosphorus": "מצרי טורקיה",
+        "panama": "פנמה",
+        "doverStrait": "מצר דובר"
       },
       "flow": {
         "mbd": "{{value}} mb/d",
-        "pctOfBaseline": "{{pct}}% of baseline"
+        "pctOfBaseline": "{{pct}}% מקו הבסיס"
       },
       "errors": {
-        "unavailable": "Chokepoint status unavailable",
-        "noData": "No chokepoint data yet"
+        "unavailable": "מצב צווארי הבקבוק אינו זמין",
+        "noData": "אין עדיין נתוני צווארי בקבוק"
       },
       "attribution": {
-        "method": "Portwatch vessel carrying capacity + ship tracking calibration",
-        "sampleLabel": "ship tracking disruption signals",
+        "method": "כיול לפי קיבולת נשיאה של כלי שיט ב-Portwatch ומעקב אוניות",
+        "sampleLabel": "אותות שיבוש ממעקב אוניות",
         "creditName": "US Energy Information Administration World Oil Transit Chokepoints"
       }
     },

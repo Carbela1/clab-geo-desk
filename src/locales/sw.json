@@ -864,7 +864,7 @@
       "getPro": "Pata {{appName}} Pro"
     },
     "settingsWindow": {
-      "shellTitle": "Mipangilio ya Ufuatiliaji Ulimwenguni",
+      "shellTitle": "Mipangilio ya {{appName}}",
       "shellSearchPlaceholder": "Tafuta mipangilio...",
       "shellCancel": "Ghairi",
       "shellSaveClose": "Hifadhi na Ufunge",
@@ -2710,7 +2710,7 @@
       "translate": "Tafsiri"
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>Mchambuzi wa WM</strong> Mchambuzi wa AI aliye na muktadha wa moja kwa moja katika nyanja za jiografia, soko, kijeshi na kiuchumi. Inaendeshwa na Claude na data ya wakati halisi iliyoingizwa kutoka kwa milisho inayotumika ya {{appName}}."
+      "infoTooltip": "<strong>Mchambuzi wa {{appShortName}}</strong> Mchambuzi wa AI aliye na muktadha wa moja kwa moja katika nyanja za jiografia, soko, kijeshi na kiuchumi. Inaendeshwa na Claude na data ya wakati halisi iliyoingizwa kutoka kwa milisho inayotumika ya {{appName}}."
     },
     "cotPositioning": {
       "infoTooltip": "<strong>Futures positioning</strong> Maamuzi ya sehemu halisi kwa wiki kwa wafanyabiashara wa biashara, wanamvua mikakati kubwa na wanamvua mikakati wadogo katika soko la bidhaa na soko la fedha. Chanzo ni ripoti ya Commodity Futures Trading Commission Commitments of Traders, inayochapishwa Ijumaa."
@@ -4960,7 +4960,7 @@
   },
   "premium": {
     "pro": "PRO",
-    "lockedDesc": "Inahitaji ufunguo wa leseni ya Monitor Duniani",
+    "lockedDesc": "Inahitaji ufunguo wa leseni ya {{appName}}",
     "signInToUnlock": "Ingia katika akaunti ili ufungue vipengele vinavyolipiwa",
     "signIn": "Ingia ili Kufungua",
     "upgradeDesc": "Pata toleo jipya la Pro ili upate ufikiaji kamili wa uchanganuzi unaolipishwa",
