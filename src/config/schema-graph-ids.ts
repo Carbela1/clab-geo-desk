@@ -1,4 +1,8 @@
-import { PRODUCT_NAME } from './brand';
+// C-LAB Geo Desk: plain-node generators load this module with type stripping,
+// so read the brand JSON directly (an extensionless './brand' does not resolve there).
+import brand from '../../brand.config.json' with { type: 'json' };
+
+const PRODUCT_NAME: string = brand.productName;
 /**
  * Canonical JSON-LD entity identifiers and the property values that travel
  * with them (#7459, #7611).
