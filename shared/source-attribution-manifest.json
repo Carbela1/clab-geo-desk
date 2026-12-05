@@ -6567,6 +6567,9 @@
           "path": "scripts/_upstash-rest.mjs"
         },
         {
+          "path": "scripts/ais-relay.cjs"
+        },
+        {
           "path": "scripts/build-un-m49-regions.mjs"
         },
         {
