@@ -1268,10 +1268,16 @@ export default defineConfig(({ mode, command }) => {
               icons: [{ src: clabTheme.logo.icon192, sizes: '192x192', type: 'image/png' }],
             },
           ],
+          // Rendered by scripts/clab/gen-pwa-icons.mjs from the brand mark.
           icons: [
-            { src: clabTheme.logo.icon192, sizes: '192x192', type: 'image/png' },
-            { src: clabTheme.logo.icon512, sizes: '512x512', type: 'image/png' },
-            { src: clabTheme.logo.maskable512, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+            { src: '/brand/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: '/brand/maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+            { src: '/brand/icon-384.png', sizes: '384x384', type: 'image/png', purpose: 'any' },
+            { src: '/brand/maskable-384.png', sizes: '384x384', type: 'image/png', purpose: 'maskable' },
+            { src: '/brand/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: '/brand/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+            { src: '/brand/icon-1024.png', sizes: '1024x1024', type: 'image/png', purpose: 'any' },
+            { src: '/brand/maskable-1024.png', sizes: '1024x1024', type: 'image/png', purpose: 'maskable' },
           ],
         },
 

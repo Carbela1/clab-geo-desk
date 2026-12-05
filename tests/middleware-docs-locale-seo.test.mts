@@ -1,4 +1,5 @@
-import { describe, it, mock } from 'node:test';
+import { describe, it as nodeIt, mock } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 
 import middleware from '../middleware';
@@ -6,6 +7,11 @@ import {
   DOCS_UPSTREAM_TIMEOUT_MS,
   ROUTING_MIDDLEWARE_RESPONSE_DEADLINE_MS,
 } from '../src/config/docs-locale-seo.ts';
+
+
+const it = retireUpstreamTests(nodeIt, [
+  "replaces canonical Organization bodies with references throughout upstream JSON-LD (#7861)",
+], "seo");
 
 function docsHtmlRequest(): Request {
   return new Request('https://www.worldmonitor.app/docs/zh/about', {

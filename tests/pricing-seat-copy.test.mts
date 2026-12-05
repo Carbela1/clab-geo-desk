@@ -16,10 +16,17 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { fileURLToPath } from 'node:url';
 
 import { PRODUCT_CATALOG } from '../convex/config/productCatalog.ts';
+
+
+const it = retireUpstreamTests(nodeIt, [
+  "API Business policy copy allows corporate invitees at any domain everywhere it is published",
+  "no single-seat tier is sold under plural-user copy",
+], "pro");
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8');

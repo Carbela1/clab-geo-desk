@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { afterEach, describe, it } from 'node:test';
+import { afterEach, describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 
 import { createDomainGateway } from '../server/gateway.ts';
 import {
@@ -10,6 +11,12 @@ import {
   DEPRECATION_POLICY_URL,
 } from '../server/_shared/deprecation-policy.ts';
 import handler from '../api/not-found.ts';
+
+
+const it = retireUpstreamTests(nodeIt, [
+  "publishes an actionable lifecycle contract for agents",
+  "links the policy from agent-facing API discovery surfaces",
+], "seo");
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const DEPRECATION_TEST_KEY = 'deprecation-policy-test-operator-key';

@@ -21,10 +21,17 @@
  * fact that `trackBriefThreadOpen` itself is the only side-effect.
  */
 
-import { describe, it, before, beforeEach, after } from 'node:test';
+import { describe, it as nodeIt, before, beforeEach, after } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { renderBriefMagazine } from '../server/_shared/brief-render.js';
 import { BRIEF_ENVELOPE_VERSION } from '../shared/brief-envelope.js';
+
+
+const it = retireUpstreamTests(nodeIt, [
+  "emits the inline brief-thread-open tracker script in the magazine HTML",
+  "tells the umami loader to drop the query string",
+], "analytics");
 
 // ---------------------------------------------------------------------------
 // Envelope fixture (mirrors brief-magazine-render.test.mjs)

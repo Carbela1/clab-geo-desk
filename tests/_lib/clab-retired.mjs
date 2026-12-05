@@ -3,9 +3,16 @@
 // graph, sitemaps, pricing/agent markdown, llms briefs, hreflang landings) are
 // reported as skipped instead of deleted. A rebase onto upstream then shows
 // exactly which guards were retired, and why.
-const REASON = 'C-LAB Geo Desk: upstream SEO/marketing surface removed';
+const REASONS = {
+  seo: 'C-LAB Geo Desk: upstream SEO/marketing surface removed',
+  analytics: 'C-LAB Geo Desk: upstream analytics/telemetry removed (no third-party tracking)',
+  pro: 'C-LAB Geo Desk: upstream Pro/checkout/hosted-account surface removed',
+  brand: 'C-LAB Geo Desk: upstream World Monitor hosting/brand identity removed',
+  switchedOff: 'C-LAB Geo Desk: feed or panel switched off in feature-flags.json',
+};
 
-export function retireUpstreamTests(nodeIt, names) {
+export function retireUpstreamTests(nodeIt, names, reasonKey = 'seo') {
+  const REASON = REASONS[reasonKey] ?? reasonKey;
   const retired = new Set(names);
   const it = (name, ...rest) => {
     if (!retired.has(name)) return nodeIt(name, ...rest);
