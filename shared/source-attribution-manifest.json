@@ -8982,6 +8982,9 @@
           "path": "scripts/ais-relay.cjs"
         },
         {
+          "path": "scripts/clab/feed-policy.mjs"
+        },
+        {
           "path": "scripts/seed-china-decision-signals.mjs"
         },
         {

@@ -13,7 +13,7 @@ export function isFeedSwitchedOff(name: string, url: string | undefined): boolea
   if (PUBLISHER_PREFIXES.some((p) => lower.startsWith(p))) return true;
   if (!url) return false;
   try {
-    const u = new URL(url, 'https://example.invalid');
+    const u = new URL(url, 'http://localhost');
     const host = u.hostname.toLowerCase();
     if (PUBLISHER_DOMAINS.some((d) => hostMatches(host, d))) return true;
     const inner = u.searchParams.get('url');
