@@ -45,14 +45,14 @@ export interface ProviderCredentials {
   extraBody?: Record<string, unknown>;
 }
 
-// C-LAB Geo Desk: the operator's OpenAI-compatible endpoint (AI_BASE_URL /
-// AI_API_KEY / AI_MODEL) is tried first, then a local Ollama as the fallback.
+// C-LAB Geo Desk: upstream order kept. Unconfigured providers are skipped, so
+// with only AI_BASE_URL / AI_API_KEY / AI_MODEL set, 'generic' is the one used.
 const PROVIDER_CHAIN = [
-  'generic',
   'ollama',
   'openrouter',
   'openrouter-free',
   'openrouter-free-backup',
+  'generic',
 ] as const;
 
 // Providers that are never in the default chain. A caller reaches them only by
@@ -207,7 +207,7 @@ export function getProviderCredentials(
     if (!model) {
       if (!warnedGenericModelMissing) {
         warnedGenericModelMissing = true;
-        console.warn('[llm:generic] AI_BASE_URL (or LLM_API_URL) is set but AI_MODEL is empty; skipping the generic provider until AI_MODEL names the model to call');
+        console.warn('[llm:generic] AI_BASE_URL (or LLM_API_URL) is set but AI_MODEL (or LLM_MODEL) is empty; skipping the generic provider until one names the model to call');
       }
       return null;
     }

@@ -2,7 +2,7 @@
    Colours, fonts and radii come from theme.json via virtual:clab-theme.css. */
 
 .clab-brand { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; }
-.clab-logo-mark { width: 20px; height: 20px; border-radius: var(--clab-radius-sm); flex-shrink: 0; }
+.clab-logo-mark { width: 20px; height: 20px; border-radius: var(--radius-sm); flex-shrink: 0; }
 
 /* Legal footer: AGPL source link + HE/EN disclaimer, visible on every viewport. */
 .site-footer.clab-footer {
@@ -50,5 +50,5 @@ html.wm-pro-banner-reserved #app::before { content: none !important; display: no
 html.wm-pro-banner-reserved .pro-banner-slot,
 .pro-banner-slot:empty { min-height: 0 !important; height: 0 !important; display: none !important; }
 html.wm-pro-banner-reserved .skeleton-shell { height: 100vh !important; }
-.clab-lang-toggle { font: inherit; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: var(--clab-radius-sm); border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
+.clab-lang-toggle { font: inherit; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
 .clab-lang-toggle:hover { background: var(--surface-hover); }
