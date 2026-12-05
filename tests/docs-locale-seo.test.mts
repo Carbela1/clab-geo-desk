@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -16,6 +17,20 @@ import {
   rewriteDocsLocaleHtml,
   shouldTransformDocsUpstreamHtml,
 } from '../src/config/docs-locale-seo.ts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "attributes a singular TechArticle and never overwrites an existing author",
+  "attributes an INJECTED methodology Article to the Person (#7980)",
+  "attributes the docs Article to the canonical Organization",
+  "attributes the methodology family to the canonical Person (#7980)",
+  "backfills both dates onto an upstream Article that drops them",
+  "does not inject a second Article when another JSON-LD script already has one",
+  "injects an Article node with manifest date, publisher, and author",
+  "keeps a self-describing Organization author across a second rewrite (#8073)",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'seo');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'seo');
 
 const repoRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ORGANIZATION_AUTHOR = {

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 
 import {
   applySetPanelEnabled,
@@ -21,6 +22,28 @@ import type { PanelConfig } from '../src/types/index.ts';
 import {
   buildWebMcpTools as buildProductionWebMcpTools,
 } from '../src/services/webmcp.ts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "denies enable when stored premium metadata is stripped but the catalog marks the panel premium",
+  "does not count locked Pro teaser panels against the free-tier cap",
+  "does not persist entitlement, cap, or unknown refusals",
+  "does not run beforeApply when persistence fails",
+  "enables a native disabled panel",
+  "fails closed before changing live state when persistence fails",
+  "lets a Pro session enable past the free-tier cap",
+  "passes catalog config to the entitlement callback, not the stored entry",
+  "persists an enable through the same user-set path and skips persist on no-op",
+  "refuses a free-tier enable that would exceed the panel cap",
+  "refuses unentitled enable but still allows disable of a live panel",
+  "runs beforeApply only after a changed enable persists",
+  "shows the free-tier cap toast only when the cap blocks an enable",
+  "still returns applied when fetchData throws or rejects after persist",
+  "treats a catalog panel missing from settings as currently disabled",
+  "treats repeats as success with no change",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'switchedOff');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'switchedOff');
 
 function cloneSettings(variant: string): Record<string, PanelConfig> {
   return structuredClone(getInitialPanelSettingsForVariant(variant));

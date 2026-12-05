@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { after, before, describe, it } from 'node:test';
+import { after, before, describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { readFileSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,6 +31,14 @@ import { buildEconomicCalendarResponse } from '../server/worldmonitor/economic/v
 import { buildEarningsCalendarResponse } from '../server/worldmonitor/market/v1/list-earnings-calendar.ts';
 import { bundleFeedsModule } from './_lib/bundle-feeds-module.mts';
 import type { Feed } from '../src/types/index.ts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "registers five curated nq-news feeds in the canonical registry only",
+  "resolves nq-news only while that panel is enabled",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'switchedOff');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'switchedOff');
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const tempDir = join(root, 'tmp-nq-catalysts-feeds-test');

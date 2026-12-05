@@ -1,7 +1,17 @@
 import assert from 'node:assert/strict';
-import { it } from 'node:test';
+import { it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { __testing__, looksLikeRssXml } from '../server/worldmonitor/news/v1/list-feed-digest';
 import { VARIANT_FEEDS } from '../server/worldmonitor/news/v1/_feeds';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "keeps the Google News search as claim depth for publishers whose own feeds are shallow",
+  "ranks Atom entries by <published> before the per-feed cap",
+  "ranks every feed newest first before the per-feed cap (#10978)",
+  "ranks future-dated and unparseable items with the undated ones, so a bad feed clock cannot pin an item on top",
+];
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'switchedOff');
 
 const gn = (q: string) => `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en`;
 const serverFeed = (name: string) => Object.values(VARIANT_FEEDS.full!).flat().find(f => f.name === name)!;

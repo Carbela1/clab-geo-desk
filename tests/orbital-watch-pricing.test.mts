@@ -1,4 +1,5 @@
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
@@ -9,6 +10,13 @@ import {
 } from '../shared/orbital-watch-pricing.ts';
 import tiers from '../pro-test/src/generated/tiers.json' with { type: 'json' };
 import { CHANGE_SHADOW } from '../scripts/_orbital-change.mjs';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "is published at launch (#10768) on every pricing surface",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'pro');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'pro');
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 

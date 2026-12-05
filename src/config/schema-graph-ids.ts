@@ -1,8 +1,8 @@
-// C-LAB Geo Desk: plain-node generators load this module with type stripping,
-// so read the brand JSON directly (an extensionless './brand' does not resolve there).
-import brand from '../../brand.config.json' with { type: 'json' };
-
-const PRODUCT_NAME: string = brand.productName;
+// C-LAB Geo Desk: kept as a literal because this module is in the middleware
+// import graph, whose bundler rejects JSON import attributes, and plain-node
+// generators load it with type stripping (no extensionless './brand').
+// tests/clab-brand-literals.test.mjs keeps it equal to brand.config.json.
+const PRODUCT_NAME: string = 'C-LAB Geo Desk';
 /**
  * Canonical JSON-LD entity identifiers and the property values that travel
  * with them (#7459, #7611).

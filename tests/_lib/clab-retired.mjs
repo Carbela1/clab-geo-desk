@@ -16,8 +16,9 @@ export function retireUpstreamTests(nodeIt, names, reasonKey = 'seo') {
   const retired = new Set(names);
   const it = (name, ...rest) => {
     if (!retired.has(name)) return nodeIt(name, ...rest);
-    const fn = rest.find((arg) => typeof arg === 'function');
-    return nodeIt(name, { skip: REASON }, fn ?? (() => {}));
+    // Never pass the real body: node:test still runs a skipped describe's body
+    // to collect its children, and a retired suite may read removed files.
+    return nodeIt(name, { skip: REASON }, () => {});
   };
   it.skip = nodeIt.skip;
   it.todo = nodeIt.todo;

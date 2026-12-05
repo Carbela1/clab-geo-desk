@@ -3,7 +3,8 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadUnifiedOpenApiSpec } from './_lib/openapi-spec-cache.mjs';
 
@@ -21,6 +22,13 @@ import {
   unreferencedComponentSchemas,
 } from '../scripts/openapi-capacity-report.mjs';
 import { createTempDir } from './helpers/temp-dir.mjs';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "writes public/openapi.json when run directly, at the byte count the report publishes",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'seo');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'seo');
 
 // The <= 950,000-byte guard in tests/openapi-json-dedup.test.mjs only speaks the
 // moment it breaks. #4852, the food-stocks operation and the

@@ -1,12 +1,20 @@
 // Static discovery surfaces must advertise the same credential-free tool
 // roster that the runtime registry authorizes. This catches server-card drift
 // without creating a second hand-maintained list.
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { TOOL_REGISTRY } from '../api/mcp/registry/index.ts';
 import { PRODUCT_CATALOG, SHARED_API_BUDGET } from '../convex/config/productCatalog.ts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "does not advertise describe_tool as anonymous",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'seo');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'seo');
 
 describe('MCP free-tier discovery parity', () => {
   it('keeps the static server-card free-access marker in parity with the registry', () => {
