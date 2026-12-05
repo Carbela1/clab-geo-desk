@@ -104,6 +104,9 @@ log "Build and start (first build ~5-10 min)"
 docker compose up -d --build
 docker image prune -f >/dev/null
 
+log "Seeder dependencies (host-side Node)"
+npm ci --no-audit --no-fund --loglevel=error
+
 log "Seeders: cron every 30 min (first run in background)"
 CRON_LINE="*/30 * * * * cd $APP_DIR && ./scripts/run-seeders.sh >> /var/log/clab-seeders.log 2>&1"
 ( crontab -l 2>/dev/null | grep -v 'run-seeders.sh'; echo "PATH=/usr/local/bin:/usr/bin:/bin"; echo "$CRON_LINE" ) | awk '!seen[$0]++' | crontab -
