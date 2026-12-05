@@ -1,5 +1,12 @@
 import { writeFile } from 'node:fs/promises';
-import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { expect, test as upstreamTest, type Page, type TestInfo } from '@playwright/test';
+import { retireUpstreamTests } from './_lib/clab-retired';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+// switch_monitor moves between World Monitor's variant sites, which this fork does not run.
+const test = retireUpstreamTests(upstreamTest, {
+  'validates monitor switches and opens settings and alerts through existing UI': 'brand',
+});
 
 import { runWebMcpCancellationScenario } from './helpers/webmcp-cancellation';
 import { installWebMcpExecuteTool } from './helpers/webmcp-execute';
@@ -1362,8 +1369,10 @@ test.describe('top-level WebMCP dashboard contract', () => {
             };
           }
         };
+        // C-LAB Geo Desk: Live Webcams is switched off (feature-flags.json
+        // panelsOff), so the allowed-path probe opens Live News instead.
         const panelSearch = await execute(searchTool, {
-          query: 'live webcams',
+          query: 'live news',
           scope: 'panels',
           limit: 8,
         });
@@ -1388,7 +1397,7 @@ test.describe('top-level WebMCP dashboard contract', () => {
           allowed: {
             ...allowedOpen,
             executable: allowedResult?.executable,
-            query: 'live webcams',
+            query: 'live news',
           },
         };
         if (targetCancellationSupported === true) return probe;
