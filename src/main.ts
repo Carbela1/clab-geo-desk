@@ -1,10 +1,11 @@
-import './bootstrap/clab-egress-guard';
 import './styles/base-layer.css';
 import 'virtual:clab-theme.css';
 import './theme/clab.css';
 import './bootstrap/zod-csp';
 import './bootstrap/abort-signal-fallbacks';
 import './bootstrap/dom-fallbacks';
+// C-LAB: block upstream hosts before any app module can fetch.
+import './bootstrap/clab-egress-guard';
 import { initPwaInstall } from '@/services/pwa-install-init';
 import { SITE_VARIANT } from '@/config/variant';
 import { installLcpAttributionDebug } from '@/bootstrap/lcp-attribution';

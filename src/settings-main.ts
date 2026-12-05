@@ -1,6 +1,7 @@
-import './bootstrap/clab-egress-guard';
 import './bootstrap/abort-signal-fallbacks';
 import './bootstrap/dom-fallbacks';
+// C-LAB: block upstream hosts before any app module can fetch.
+import './bootstrap/clab-egress-guard';
 import './styles/main.css';
 import './styles/settings-window.css';
 import { SettingsManager } from '@/services/settings-manager';

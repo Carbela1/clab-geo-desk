@@ -1,7 +1,8 @@
-import { PRODUCT_NAME } from '@/config/brand';
-import './bootstrap/clab-egress-guard';
 import './bootstrap/abort-signal-fallbacks';
 import './bootstrap/dom-fallbacks';
+// C-LAB: block upstream hosts before any app module can fetch.
+import './bootstrap/clab-egress-guard';
+import { PRODUCT_NAME } from '@/config/brand';
 import './styles/base-layer.css';
 import './styles/happy-theme.css';
 import './styles/embed.css';
