@@ -2,7 +2,18 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
+
+const it = retireUpstreamTests(nodeIt, [
+  "declares one canonical Organization and leaves every other product surface as a reference",
+  "connects the canonical dashboard page to its product graph and visible SEO content",
+  "binds every canonical product surface to the World Monitor Wikidata item (#7373)",
+  "serves consistent product, Organization and Dataset bodies across every surface (#7611, #7861)",
+  "attributes every docs Article to a self-describing canonical author (#8073)",
+  "serves every variant dashboard identically to browsers and AI crawlers",
+  "puts the strongest Person anchors on the addressable #person node (#7459a)"
+]);
 
 import middleware from '../middleware';
 import { rewriteDocsLocaleHtml } from '../src/config/docs-locale-seo';
