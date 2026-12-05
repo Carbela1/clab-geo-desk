@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" role="img" aria-label="Placeholder wordmark">
+  <!-- Neutral placeholder. Replace with the C-LAB wordmark (path set in src/theme/theme.json). -->
+  <rect width="64" height="64" rx="12" fill="#2f6fed"/>
+  <circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-width="4"/>
+  <text x="80" y="42" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="currentColor">GEO DESK</text>
+</svg>

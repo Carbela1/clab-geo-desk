@@ -399,7 +399,11 @@ async function loadAndInit(): Promise<void> {
  * logged via console.warn and never reject the returned promise so callers
  * can `await` defensively).
  */
+const CLAB_SENTRY_ENABLED = (import.meta.env.VITE_CLAB_SENTRY_ENABLED as string | undefined) === 'true';
+
 export function scheduleSentryInit(): Promise<void> {
+  // C-LAB Geo Desk: upstream error telemetry (Sentry) is never loaded.
+  if (!CLAB_SENTRY_ENABLED) return Promise.resolve();
   if (initPromise) return initPromise;
   if (typeof window === 'undefined') return Promise.resolve();
 

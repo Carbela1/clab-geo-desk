@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 // WebMCP — in-page agent tool surface.
 //
 // Registers a small set of tools via `document.modelContext.registerTool`
@@ -596,7 +597,7 @@ export const DASHBOARD_SEARCH_TITLE_MAX_CHARS = 160;
 export const DASHBOARD_SEARCH_SUBTITLE_MAX_CHARS = 180;
 
 export const WEBMCP_UNSUPPORTED_CANCELLATION_MESSAGE =
-  'This browser cannot cancel work already running in the page, so World Monitor '
+  'This browser cannot cancel work already running in the page, so ' + PRODUCT_NAME + ' '
   + 'will not run tools whose effects can outlive cancellation. Read-only and '
   + 'reversible view-state dashboard tools still work.';
 
@@ -833,43 +834,43 @@ export function createWebMcpBindingsGate(
 }
 
 export const TOOL_FAILURE_MESSAGES: Record<WebMcpSpaToolName, string> = {
-  openCountryBrief: 'World Monitor could not open that country brief.',
-  openSearch: 'World Monitor could not open search.',
-  get_dashboard_context: 'World Monitor could not read dashboard context.',
-  list_map_layers: 'World Monitor could not list map layers.',
-  list_dashboard_panels: 'World Monitor could not list dashboard panels.',
-  switch_monitor: 'World Monitor could not switch monitors.',
-  open_settings: 'World Monitor could not open settings.',
-  open_alerts: 'World Monitor could not open alerts.',
-  open_dashboard_panel: 'World Monitor could not open that dashboard panel.',
-  set_panel_enabled: 'World Monitor could not update that dashboard panel.',
-  get_panel_layout: 'World Monitor could not read the panel layout.',
-  set_panel_collapsed: 'World Monitor could not update that panel collapse state.',
-  move_panel: 'World Monitor could not move that panel.',
-  set_panel_fullscreen: 'World Monitor could not update that panel fullscreen state.',
-  set_map_view: 'World Monitor could not move the map.',
-  set_map_layers: 'World Monitor could not update map layers.',
-  set_time_range: 'World Monitor could not set the map time range.',
-  focus_country: 'World Monitor could not focus that country.',
-  set_map_mode: 'World Monitor could not switch the map mode.',
-  search_dashboard: 'World Monitor could not search the dashboard.',
-  open_search_result: 'World Monitor could not open that search result.',
-  list_dashboard_tabs: 'World Monitor could not list dashboard tabs.',
-  select_dashboard_tab: 'World Monitor could not select that dashboard tab.',
-  create_dashboard_tab: 'World Monitor could not create that dashboard tab.',
-  rename_dashboard_tab: 'World Monitor could not rename that dashboard tab.',
-  delete_dashboard_tab: 'World Monitor could not delete that dashboard tab.',
-  list_mission_presets: 'World Monitor could not list mission presets.',
-  apply_mission_preset: 'World Monitor could not apply that mission preset.',
-  open_mission_picker: 'World Monitor could not open the mission picker.',
-  list_followed_countries: 'World Monitor could not list followed countries.',
-  set_country_followed: 'World Monitor could not update that followed country.',
-  get_access_context: 'World Monitor could not read access context.',
-  open_sign_in: 'World Monitor could not open sign-in.',
-  open_investigation: 'World Monitor could not open that investigation War Room.',
-  pin_investigation_panel: 'World Monitor could not update that pinned investigation.',
-  set_investigation_tripwire: 'World Monitor could not update that tripwire subscription.',
-  vote_investigation: 'World Monitor could not submit that investigation vote.',
+  openCountryBrief: '' + PRODUCT_NAME + ' could not open that country brief.',
+  openSearch: '' + PRODUCT_NAME + ' could not open search.',
+  get_dashboard_context: '' + PRODUCT_NAME + ' could not read dashboard context.',
+  list_map_layers: '' + PRODUCT_NAME + ' could not list map layers.',
+  list_dashboard_panels: '' + PRODUCT_NAME + ' could not list dashboard panels.',
+  switch_monitor: '' + PRODUCT_NAME + ' could not switch monitors.',
+  open_settings: '' + PRODUCT_NAME + ' could not open settings.',
+  open_alerts: '' + PRODUCT_NAME + ' could not open alerts.',
+  open_dashboard_panel: '' + PRODUCT_NAME + ' could not open that dashboard panel.',
+  set_panel_enabled: '' + PRODUCT_NAME + ' could not update that dashboard panel.',
+  get_panel_layout: '' + PRODUCT_NAME + ' could not read the panel layout.',
+  set_panel_collapsed: '' + PRODUCT_NAME + ' could not update that panel collapse state.',
+  move_panel: '' + PRODUCT_NAME + ' could not move that panel.',
+  set_panel_fullscreen: '' + PRODUCT_NAME + ' could not update that panel fullscreen state.',
+  set_map_view: '' + PRODUCT_NAME + ' could not move the map.',
+  set_map_layers: '' + PRODUCT_NAME + ' could not update map layers.',
+  set_time_range: '' + PRODUCT_NAME + ' could not set the map time range.',
+  focus_country: '' + PRODUCT_NAME + ' could not focus that country.',
+  set_map_mode: '' + PRODUCT_NAME + ' could not switch the map mode.',
+  search_dashboard: '' + PRODUCT_NAME + ' could not search the dashboard.',
+  open_search_result: '' + PRODUCT_NAME + ' could not open that search result.',
+  list_dashboard_tabs: '' + PRODUCT_NAME + ' could not list dashboard tabs.',
+  select_dashboard_tab: '' + PRODUCT_NAME + ' could not select that dashboard tab.',
+  create_dashboard_tab: '' + PRODUCT_NAME + ' could not create that dashboard tab.',
+  rename_dashboard_tab: '' + PRODUCT_NAME + ' could not rename that dashboard tab.',
+  delete_dashboard_tab: '' + PRODUCT_NAME + ' could not delete that dashboard tab.',
+  list_mission_presets: '' + PRODUCT_NAME + ' could not list mission presets.',
+  apply_mission_preset: '' + PRODUCT_NAME + ' could not apply that mission preset.',
+  open_mission_picker: '' + PRODUCT_NAME + ' could not open the mission picker.',
+  list_followed_countries: '' + PRODUCT_NAME + ' could not list followed countries.',
+  set_country_followed: '' + PRODUCT_NAME + ' could not update that followed country.',
+  get_access_context: '' + PRODUCT_NAME + ' could not read access context.',
+  open_sign_in: '' + PRODUCT_NAME + ' could not open sign-in.',
+  open_investigation: '' + PRODUCT_NAME + ' could not open that investigation War Room.',
+  pin_investigation_panel: '' + PRODUCT_NAME + ' could not update that pinned investigation.',
+  set_investigation_tripwire: '' + PRODUCT_NAME + ' could not update that tripwire subscription.',
+  vote_investigation: '' + PRODUCT_NAME + ' could not submit that investigation vote.',
 };
 
 export class SafeWebMcpError extends Error {
@@ -1032,7 +1033,7 @@ export function buildWebMcpTools(
       name: WEBMCP_SPA_TOOL.openSearch,
       title: 'Open Search',
       description:
-        'Open the global search command palette so the user can find countries, signals, alerts, and other entities tracked by World Monitor.',
+        'Open the global search command palette so the user can find countries, signals, alerts, and other entities tracked by ' + PRODUCT_NAME + '.',
       inputSchema: {
         type: 'object',
         properties: {},
@@ -1193,7 +1194,7 @@ export function buildWebMcpTools(
       name: WEBMCP_SPA_TOOL.openDashboardPanel,
       title: 'Open Dashboard Panel',
       description:
-        'Open and scroll to an already-live, currently enabled dashboard panel through the same entitlement-aware control path used by World Monitor. For the commodities panel, tab can also select commodities, physical, fx, or xau through the same tab path used by a person. Disabled panels return panel_disabled. Use set_panel_enabled to change whether a catalog panel is enabled; this tool does not enable panels itself.',
+        'Open and scroll to an already-live, currently enabled dashboard panel through the same entitlement-aware control path used by ' + PRODUCT_NAME + '. For the commodities panel, tab can also select commodities, physical, fx, or xau through the same tab path used by a person. Disabled panels return panel_disabled. Use set_panel_enabled to change whether a catalog panel is enabled; this tool does not enable panels itself.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -1406,7 +1407,7 @@ export function buildWebMcpTools(
       name: WEBMCP_SPA_TOOL.setMapLayers,
       title: 'Set Map Layers',
       description:
-        'Enable or disable explicit visible map layers through World Monitor’s variant, renderer, and entitlement-aware control path.',
+        'Enable or disable explicit visible map layers through ' + PRODUCT_NAME + '’s variant, renderer, and entitlement-aware control path.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -1494,7 +1495,7 @@ export function buildWebMcpTools(
       name: WEBMCP_SPA_TOOL.searchDashboard,
       title: 'Search Dashboard',
       description:
-        'Search the current World Monitor country, signal, map, panel, finance, and action indexes without opening the command palette or changing the dashboard. executable is true only when live dashboard state and this host’s cancellation support both allow the bound effect.',
+        'Search the current ' + PRODUCT_NAME + ' country, signal, map, panel, finance, and action indexes without opening the command palette or changing the dashboard. executable is true only when live dashboard state and this host’s cancellation support both allow the bound effect.',
       inputSchema: {
         type: 'object',
         properties: {

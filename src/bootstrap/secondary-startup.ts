@@ -94,6 +94,7 @@ export function trackContentHandoff(): void {
 }
 
 export function initVercelAnalytics(): void {
+  return; // C-LAB Geo Desk: Vercel analytics removed
   if (vercelAnalyticsScheduled || typeof window === 'undefined') return;
   vercelAnalyticsScheduled = true;
   scheduleAfterFirstPaint(() => {

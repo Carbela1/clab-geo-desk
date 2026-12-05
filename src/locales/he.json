@@ -1,0 +1,669 @@
+{
+  "shell": {
+    "documentTitle": "{{appName}} — לוח מודיעין גלובלי בזמן אמת",
+    "metaDescription": "{{appName}}: אירועים גאופוליטיים ואירועים המזיזים שווקים, על מפה אחת ובזמן אמת. המידע לצורכי מידע בלבד ואינו מהווה ייעוץ השקעות או המלצה.",
+    "offlineTitle": "אין חיבור לאינטרנט",
+    "offlineMessage": "{{appName}} דורש חיבור לאינטרנט כדי להציג נתונים בזמן אמת.",
+    "offlineRetry": "נסה שוב"
+  },
+  "header": {
+    "world": "עולם",
+    "tech": "טכנולוגיה",
+    "live": "חי",
+    "cached": "שמור",
+    "unavailable": "לא זמין",
+    "search": "חיפוש",
+    "searchPlaceholder": "חיפוש מדינה, נושא, טיקר, פאנל…",
+    "searchMobilePlaceholder": "חיפוש מדינה, נושא…",
+    "settings": "הגדרות",
+    "sources": "מקורות",
+    "copyLink": "קישור",
+    "embed": "הטמעה",
+    "downloadApp": "הורדת האפליקציה",
+    "fullscreen": "מסך מלא",
+    "pinMap": "הצמד מפה למעלה",
+    "selectRegion": "בחירת אזור",
+    "viewOnGitHub": "קוד מקור ב-GitHub",
+    "filterSources": "סינון מקורות...",
+    "sourcesEnabled": "{{enabled}}/{{total}} פעילים",
+    "finance": "פיננסים",
+    "commodity": "סחורות",
+    "energy": "אנרגיה",
+    "panelDisplayCaption": "בחרו אילו פאנלים יוצגו בלוח",
+    "tabSettings": "הגדרות",
+    "tabPanels": "פאנלים",
+    "tabSources": "מקורות",
+    "tabNotifications": "התראות",
+    "languageLabel": "שפה",
+    "sourceRegionAll": "הכול",
+    "sourceRegionWorldwide": "עולמי",
+    "sourceRegionUS": "ארצות הברית",
+    "sourceRegionMiddleEast": "המזרח התיכון",
+    "sourceRegionAfrica": "אפריקה",
+    "sourceRegionLatAm": "אמריקה הלטינית",
+    "sourceRegionAsiaPacific": "אסיה-פסיפיק",
+    "sourceRegionEurope": "אירופה",
+    "sourceRegionTopical": "נושאי",
+    "sourceRegionIntel": "מודיעין",
+    "sourceRegionTechNews": "חדשות טכנולוגיה",
+    "sourceRegionAiMl": "בינה מלאכותית ולמידת מכונה",
+    "sourceRegionStartupsVc": "סטארט-אפים והון סיכון",
+    "sourceRegionRegionalTech": "אקוסיסטמים אזוריים",
+    "sourceRegionDeveloper": "מפתחים",
+    "sourceRegionCybersecurity": "סייבר",
+    "sourceRegionTechPolicy": "מדיניות ומחקר",
+    "sourceRegionTechMedia": "מדיה ופודקאסטים",
+    "sourceRegionMarkets": "שווקים וניתוח",
+    "sourceRegionFixedIncomeFx": "אג\"ח ומט\"ח",
+    "sourceRegionCommodities": "סחורות",
+    "sourceRegionCryptoDigital": "קריפטו ונכסים דיגיטליים",
+    "sourceRegionCentralBanks": "בנקים מרכזיים וכלכלה",
+    "sourceRegionDeals": "עסקאות ותאגידים",
+    "sourceRegionFinRegulation": "רגולציה פיננסית",
+    "sourceRegionGulfMena": "המפרץ, המזרח התיכון וצפון אפריקה",
+    "filterPanels": "סינון פאנלים...",
+    "resetLayout": "איפוס פריסה",
+    "resetLayoutTooltip": "החזרת סידור הפאנלים לברירת המחדל",
+    "unsavedChanges": "יש שינויים בפאנלים שלא נשמרו. לבטל אותם?",
+    "panelCatCore": "ליבה",
+    "panelCatIntelligence": "מודיעין",
+    "panelCatCorrelation": "מתאמים",
+    "panelCatRegionalNews": "חדשות אזוריות",
+    "panelCatMarketsFinance": "שווקים ופיננסים",
+    "panelCatTopical": "נושאי",
+    "panelCatDataTracking": "נתונים ומעקב",
+    "panelCatTechAi": "טכנולוגיה ובינה מלאכותית",
+    "panelCatStartupsVc": "סטארט-אפים והון סיכון",
+    "panelCatSecurityPolicy": "ביטחון ומדיניות",
+    "panelCatMarkets": "שווקים",
+    "panelCatFixedIncomeFx": "אג\"ח ומט\"ח",
+    "panelCatCommodities": "סחורות",
+    "panelCatCryptoDigital": "קריפטו ונכסים דיגיטליים",
+    "panelCatCentralBanks": "בנקים מרכזיים וכלכלה",
+    "panelCatDeals": "עסקאות ומוסדיים",
+    "panelCatGulfMena": "המפרץ, המזרח התיכון וצפון אפריקה",
+    "panelCatCommodityPrices": "מחירים ושווקים",
+    "panelCatMining": "כרייה ושרשרת אספקה",
+    "panelCatCommodityEcon": "כלכלה וסחר",
+    "panelCatHappyNews": "חדשות טובות",
+    "panelCatHappyPlanet": "כדור הארץ ותרומות"
+  },
+  "panels": {
+    "liveNews": "חדשות בשידור חי",
+    "markets": "שווקים",
+    "marketImplications": "השלכות שוק (AI)",
+    "map": "תמונת מצב גלובלית",
+    "techHubs": "מוקדי טכנולוגיה חמים",
+    "status": "מצב המערכת",
+    "insights": "תובנות AI",
+    "strategicPosture": "מצב אסטרטגי (AI)",
+    "cii": "חוסר יציבות במדינות",
+    "strategicRisk": "סקירת סיכון אסטרטגי",
+    "intel": "פיד מודיעין",
+    "gdeltIntel": "מודיעין חי",
+    "cascade": "קריסת תשתיות בשרשרת",
+    "politics": "חדשות העולם",
+    "us": "ארצות הברית",
+    "europe": "אירופה",
+    "middleeast": "המזרח התיכון",
+    "africa": "אפריקה",
+    "latam": "אמריקה הלטינית",
+    "asia": "אסיה-פסיפיק",
+    "energy": "אנרגיה ומשאבים",
+    "energyComplex": "מתחם האנרגיה",
+    "oilInventories": "מלאי נפט",
+    "energyCrisis": "מעקב משבר אנרגיה",
+    "goldIntelligence": "מודיעין זהב",
+    "gov": "ממשלה",
+    "thinktanks": "מכוני מחקר",
+    "science": "מדע",
+    "polymarket": "תחזיות",
+    "commodities": "מתכות וחומרי גלם",
+    "economic": "לחץ מאקרו",
+    "tradePolicy": "מדיניות סחר",
+    "supplyChain": "שרשרת אספקה",
+    "finance": "פיננסים",
+    "tech": "טכנולוגיה",
+    "crypto": "קריפטו",
+    "heatmap": "מפת חום סקטוריאלית",
+    "ai": "בינה מלאכותית ולמידת מכונה",
+    "layoffs": "מעקב פיטורים",
+    "monitors": "המוניטורים שלי",
+    "satelliteFires": "שריפות",
+    "macroSignals": "תנאי שוק הביטקוין",
+    "etfFlows": "תזרימי קרנות ביטקוין",
+    "stablecoins": "מטבעות יציבים",
+    "deduction": "ניתוח מצב",
+    "mediaPerspective": "נקודת מבט תקשורתית",
+    "wsbTickerScanner": "סורק טיקרים WallStreetBets",
+    "ucdpEvents": "אירועי עימות מזוין",
+    "giving": "תרומות גלובליות",
+    "displacement": "פליטים ועקורים",
+    "climate": "חריגות אקלים",
+    "populationExposure": "חשיפת אוכלוסייה",
+    "securityAdvisories": "אזהרות מסע וביטחון",
+    "orefSirens": "אזעקות בישראל",
+    "telegramIntel": "מודיעין טלגרם",
+    "xIntel": "חשבונות חדשות ב-X",
+    "startups": "סטארט-אפים והון סיכון",
+    "vcblogs": "תובנות ומאמרי הון סיכון",
+    "regionalStartups": "חדשות סטארט-אפים מהעולם",
+    "unicorns": "מעקב יוניקורנים",
+    "accelerators": "מאיצים וימי דמו",
+    "security": "סייבר",
+    "policy": "מדיניות ורגולציית AI",
+    "regulation": "לוח רגולציית AI",
+    "finRegulation": "רגולציה פיננסית",
+    "hardware": "שבבים וחומרה",
+    "cloud": "ענן ותשתיות",
+    "dev": "קהילת המפתחים",
+    "github": "טרנדים ב-GitHub",
+    "ipo": "הנפקות ומיזוגי SPAC",
+    "funding": "גיוסים והון סיכון",
+    "producthunt": "Product Hunt",
+    "events": "אירועי טכנולוגיה",
+    "serviceStatus": "מצב שירותים",
+    "internetDisruptions": "שיבושי אינטרנט",
+    "internetDisruptionsTabs": {
+      "outages": "השבתות",
+      "ddos": "DDoS",
+      "anomalies": "חריגות"
+    },
+    "techReadiness": "מדד מוכנות טכנולוגית",
+    "gccInvestments": "השקעות מדינות המפרץ",
+    "geoHubs": "מוקדים גאופוליטיים",
+    "liveWebcams": "מצלמות רשת חיות",
+    "windyWebcams": "מצלמות Windy חיות",
+    "gulfEconomies": "כלכלות המפרץ",
+    "groceryBasket": "מדד סל המזון",
+    "groceryItem": "פריט",
+    "bigmac": "מדד ביג מק",
+    "fx": "שערי מט\"ח",
+    "bigmacDesc": "מחירי ביג מק במדינות המזרח התיכון (מדד ביג מק)",
+    "bigmacWow": "שבוע מול שבוע",
+    "bigmacCountry": "מדינה",
+    "faoFoodPriceIndex": "מחירי מזון",
+    "fuelPrices": "מחירי דלק",
+    "fuelPricesDesc": "מחירי בנזין וסולר לצרכן ביותר מ-30 מדינות",
+    "fuelPricesCountry": "מדינה",
+    "fuelPricesGasoline": "בנזין",
+    "fuelPricesDiesel": "סולר",
+    "fuelPricesSource": "מקור",
+    "groceryBasketDesc": "השוואת מחירי סל מזון ב-24 מדינות",
+    "gulfIndices": "מדדי המפרץ",
+    "gulfCurrencies": "מטבעות המפרץ",
+    "gulfOil": "נפט המפרץ",
+    "airlineIntel": "✈️ מודיעין תעופה",
+    "consumerPrices": "מחירים לצרכן",
+    "fearGreed": "פחד וחמדנות",
+    "marketBreadth": "רוחב שוק",
+    "climateNews": "חדשות אקלים",
+    "ukmtoIncidents": "אירועי UKMTO",
+    "reservoirLevels": "מפלסי מים אסטרטגיים",
+    "gridDisruptionClock": "שעון שיבושי רשת החשמל בארה\"ב"
+  },
+  "common": {
+    "dismiss": "סגירה",
+    "loading": "טוען...",
+    "error": "שגיאה",
+    "noData": "אין נתונים זמינים",
+    "noDataAvailable": "אין נתונים זמינים",
+    "retrying": "מנסה שוב...",
+    "failedToLoad": "לא זמין כרגע — מנסה שוב",
+    "noDataShort": "אין נתונים",
+    "upstreamUnavailable": "מקור הנתונים לא זמין — ניסיון חוזר אוטומטי",
+    "loadingUcdpEvents": "טוען אירועי עימות מזוין",
+    "loadingStablecoins": "טוען מטבעות יציבים...",
+    "scanningThermalData": "סורק נתונים תרמיים",
+    "calculatingExposure": "מחשב חשיפה",
+    "computingSignals": "מחשב אותות...",
+    "loadingEtfData": "טוען נתוני קרנות סל...",
+    "loadingGiving": "טוען נתוני תרומות גלובליות",
+    "loadingDisplacement": "טוען נתוני עקורים",
+    "loadingClimateData": "טוען נתוני אקלים",
+    "failedTechReadiness": "נתוני מוכנות טכנולוגית לא זמינים כרגע",
+    "failedRiskOverview": "סקירת הסיכונים לא זמינה כרגע",
+    "failedPredictions": "התחזיות לא זמינות כרגע",
+    "failedCII": "נתוני מדד חוסר היציבות לא זמינים כרגע",
+    "failedDependencyGraph": "גרף התלויות לא זמין כרגע",
+    "failedIntelFeed": "פיד המודיעין לא זמין כרגע",
+    "failedMarketData": "נתוני השוק לא זמינים כרגע",
+    "failedSectorData": "נתוני הסקטורים לא זמינים כרגע",
+    "failedCommodities": "נתוני הסחורות לא זמינים כרגע",
+    "failedCryptoData": "נתוני הקריפטו לא זמינים כרגע",
+    "rateLimitedMarket": "נתוני השוק לא זמינים כרגע (הגבלת קצב) — ניסיון חוזר בקרוב",
+    "noNewsAvailable": "אין חדשות זמינות",
+    "noActiveTechHubs": "אין מוקדי טכנולוגיה פעילים",
+    "noActiveGeoHubs": "אין מוקדים גאופוליטיים פעילים",
+    "allSourcesDisabled": "כל המקורות מושבתים",
+    "allIntelSourcesDisabled": "כל מקורות המודיעין מושבתים",
+    "noEventsInCategory": "אין אירועים בקטגוריה זו",
+    "exportCsv": "ייצוא CSV",
+    "exportJson": "ייצוא JSON",
+    "exportData": "ייצוא נתונים",
+    "selectAll": "בחר הכול",
+    "selectNone": "נקה בחירה",
+    "unrest": "מהומות",
+    "conflict": "עימות",
+    "security": "פעילות צבאית",
+    "information": "מידע",
+    "shareStory": "שיתוף",
+    "exportImage": "ייצוא תמונה",
+    "exportPdf": "ייצוא PDF",
+    "new": "חדש",
+    "live": "חי",
+    "cached": "שמור",
+    "unavailable": "לא זמין",
+    "close": "סגירה",
+    "cancel": "ביטול",
+    "currentVariant": "(נוכחי)",
+    "retry": "נסה שוב",
+    "refresh": "רענון",
+    "all": "הכול"
+  },
+  "connectivity": {
+    "offlineCached": "אין חיבור — מוצגים נתונים שמורים מ-{{freshness}}.",
+    "offlineUnavailable": "אין חיבור — נתונים חיים אינם זמינים כרגע.",
+    "cachedFallback": "נתונים חיים אינם זמינים — מוצגים נתונים שמורים מ-{{freshness}}."
+  },
+  "widgets": {
+    "confirmDelete": "להסיר את הווידג'ט לצמיתות?",
+    "chatTitle": "בונה ווידג'טים",
+    "modifyTitle": "עריכת ווידג'ט",
+    "inputPlaceholder": "תארו את הווידג'ט...",
+    "addToDashboard": "הוספה ללוח",
+    "applyChanges": "החלת שינויים",
+    "send": "שליחה",
+    "modifyWithAi": "עריכת הווידג'ט עם AI",
+    "ready": "הווידג'ט מוכן: {{title}}",
+    "fetching": "מביא {{target}}...",
+    "requestTimedOut": "הבקשה חרגה מהזמן. נסו שוב.",
+    "serverError": "שגיאת שרת: {{status}}",
+    "unknownError": "שגיאה לא ידועה",
+    "generatedWidget": "ווידג'ט שנוצר: {{title}}",
+    "saveFailed": "לא ניתן היה לשמור את הווידג'ט. נסו שוב.",
+    "checkingConnection": "בודק גישה לווידג'טים…",
+    "preflightConnected": "מחובר לסוכן הווידג'טים",
+    "preflightInvalidKey": "מפתח הווידג'ט נדחה. עדכנו את wm-widget-key וטענו מחדש.",
+    "preflightUnavailable": "סוכן הווידג'טים אינו זמין כרגע.",
+    "preflightAiUnavailable": "שירות ה-AI אינו זמין. נסו מאוחר יותר.",
+    "readyToGenerate": "מוכן ליצירה. בחרו דוגמה או תארו את הווידג'ט.",
+    "readyToApply": "התצוגה המקדימה של {{title}} מוכנה. בדקו אותה והוסיפו ללוח.",
+    "modifyHint": "מוצגת תצוגה מקדימה של הווידג'ט הנוכחי. שלחו בקשת שינוי כדי לעדכן אותו.",
+    "generating": "יוצר…",
+    "examplesTitle": "רעיונות לבקשות",
+    "previewTitle": "תצוגה מקדימה חיה",
+    "phaseChecking": "בדיקה",
+    "phaseReadyToPrompt": "מוכן",
+    "phaseFetching": "הבאת נתונים",
+    "phaseComposing": "בנייה",
+    "phaseComplete": "מוכן",
+    "phaseError": "שגיאה",
+    "previewCheckingHeading": "מחבר את בונה הווידג'טים",
+    "previewReadyHeading": "תארו את הווידג'ט הרצוי",
+    "previewFetchingHeading": "מביא נתונים חיים מ-{{appName}}",
+    "previewComposingHeading": "בונה את פריסת הווידג'ט",
+    "previewErrorHeading": "התצוגה המקדימה דורשת טיפול",
+    "previewCheckingCopy": "בודקים את מפתח הווידג'ט ואת זמינות השרת לפני הפעלת היצירה.",
+    "previewReadyCopy": "בחרו דוגמה או תארו בדיוק את התצוגה החיה הרצויה. התצוגה המקדימה תתעדכן כאן לפני השמירה.",
+    "previewFetchingCopy": "הסוכן פונה לנקודות קצה מאושרות של {{appName}} ומעבד את הנתונים לווידג'ט.",
+    "previewComposingCopy": "התצוגה המקדימה נבנית עם הנתונים החיים העדכניים ועיצוב הלוח.",
+    "previewErrorCopy": "תקנו את הבעיה ונסו שוב. הווידג'טים הקיימים לא הושפעו.",
+    "createInteractive": "יצירת ווידג'ט אינטראקטיבי",
+    "proBadge": "PRO",
+    "examples": {
+      "oilGold": "הצג את מחיר הנפט הגולמי היום מול הזהב",
+      "cryptoMovers": "צור ווידג'ט למטבעות הקריפטו עם התנועה הגדולה ב-24 השעות האחרונות",
+      "flightDelays": "סכם את עיכובי הטיסות הבינלאומיות החמורים ביותר כרגע",
+      "conflictHotspots": "מפה את מוקדי העימות האחרונים של UCDP עם תוויות קצרות"
+    },
+    "proExamples": {
+      "interactiveChart": "גרף Chart.js אינטראקטיבי שמשווה מחירי נפט וזהב",
+      "sortableTable": "טבלת מחירי קריפטו ממוינת עם חיפוש",
+      "animatedCounters": "מונים מונפשים למדדים כלכליים מרכזיים",
+      "tabbedComparison": "השוואה בלשוניות של אירועי עימות לפי אזור"
+    }
+  },
+  "countryBrief": {
+    "levels": {
+      "critical": "קריטי",
+      "high": "גבוה",
+      "elevated": "מוגבר",
+      "moderate": "בינוני",
+      "normal": "רגיל",
+      "low": "נמוך"
+    },
+    "trends": {
+      "rising": "בעלייה",
+      "falling": "בירידה",
+      "stable": "יציב"
+    },
+    "intelMemory": {
+      "title": "זיכרון מודיעין היסטורי"
+    },
+    "demographicsCapability": {
+      "title": "דמוגרפיה וכוח עבודה"
+    },
+    "fiveFactorScorecard": {
+      "title": "כרטיס חוסן בחמישה גורמים"
+    },
+    "defenseIndustrial": {
+      "title": "בסיס התעשייה הביטחונית",
+      "expenditure": "הוצאה צבאית",
+      "personnel": "כוח אדם",
+      "armsImports": "יבוא נשק",
+      "concentration": "מדד ריכוזיות ספקים",
+      "coverage": "כיסוי ממופה",
+      "suppliers": "ספקי נשק ({{start}}–{{end}})",
+      "supplierRetained": "נתוני הספקים נשמרו מהרענון המוצלח האחרון.",
+      "source": "מקורות: הבנק העולמי ומאגר העברות הנשק של SIPRI. מדד נפח ההעברות מודד העברות נשק יחסיות, לא ערך כספי.",
+      "sourceWorldBank": "מקור: הבנק העולמי.",
+      "unavailable": "לא זמין"
+    },
+    "fallback": {
+      "instabilityIndex": "**מדד חוסר יציבות: {{score}}/100** ({{level}}, {{trend}})",
+      "protestsDetected": "הפגנות פעילות: {{count}}",
+      "aircraftTracked": "מטוסים צבאיים במעקב: {{count}}",
+      "vesselsTracked": "כלי שיט צבאיים במעקב: {{count}}",
+      "internetOutages": "שיבושי אינטרנט: {{count}}",
+      "recentEarthquakes": "רעידות אדמה אחרונות: {{count}}",
+      "stockIndex": "מדד מניות: {{value}}",
+      "activeStrikes": "תקיפות ויירוטים: {{count}}"
+    },
+    "china": {
+      "title": "תמונת מצב: סין",
+      "description": "נתוני מאקרו, שווקים, סחר, אנרגיה וזמינות תפעולית ממקורות ציבוריים קיימים.",
+      "policyEvents": "מדיניות ואכיפה",
+      "energy": "אנרגיה",
+      "availability": "סיכונים ותעופה",
+      "observed": "נכון ל:",
+      "published": "פורסם:",
+      "effective": "בתוקף מ:",
+      "sectors": "סקטורים:",
+      "entities": "גופים:",
+      "translation": "תרגום:",
+      "source": "מקור:",
+      "imfGrowth": "תחזית צמיחה של קרן המטבע הבינלאומית",
+      "creditGdp": "אשראי ביחס לתוצר",
+      "strategicTrade": "חשיפת סחר אסטרטגית",
+      "crudeImports": "יבוא נפט גולמי",
+      "gasDemand": "ביקוש לגז",
+      "energyMix": "תמהיל ייצור החשמל",
+      "coal": "פחם",
+      "noMajorDisruptions": "לא דווחו שיבושים משמעותיים",
+      "activeDisruptions_one": "שיבוש פעיל אחד",
+      "activeDisruptions_other": "{{count}} שיבושים פעילים",
+      "activeSignals_one": "אות פעיל אחד",
+      "activeSignals_other": "{{count}} אותות פעילים",
+      "aviationSource": "ניטור תעופה",
+      "hazardSource": "אותות מודיעין מדינתי",
+      "marketSource": "מדד השוק המקומי",
+      "ccfiSource": "בורסת הספנות של שנגחאי",
+      "comtradeSource": "UN Comtrade, מדווח 156",
+      "sourceUnavailable": "המקור לא זמין",
+      "policyUnavailable": "לא זמין",
+      "policyPartial": "חלקי: {{count}}",
+      "status": {
+        "loading": "טוען",
+        "available": "זמין",
+        "partial": "חלקי",
+        "stale": "לא עדכני",
+        "unavailable": "לא זמין"
+      }
+    }
+  },
+  "contextMenu": {
+    "openCountryBrief": "פתיחת סקירת מדינה",
+    "copyCoordinates": "העתקת קואורדינטות",
+    "satellitePasses": "מעברי לוויינים כאן",
+    "imageryEvidenceHere": "צילומי לוויין כאן"
+  },
+  "components": {
+    "breakingNews": {
+      "critical": "קריטי",
+      "high": "גבוה",
+      "dismiss": "סגירה",
+      "alertsRegion": "התראות מבזקים",
+      "viewPanel": "לפאנל הקשור"
+    },
+    "deckgl": {
+      "tooltip": {
+        "sinceDate": "מאז {{date}}"
+      },
+      "views": {
+        "global": "עולם",
+        "americas": "אמריקה",
+        "mena": "המזרח התיכון וצפון אפריקה",
+        "europe": "אירופה",
+        "asia": "אסיה",
+        "latam": "אמריקה הלטינית",
+        "africa": "אפריקה",
+        "oceania": "אוקיאניה"
+      },
+      "layerHelp": {
+        "title": "מדריך שכבות המפה"
+      },
+      "legend": {
+        "title": "מקרא"
+      }
+    },
+    "map": {
+      "hideMap": "הסתרת המפה",
+      "showMap": "הצגת המפה",
+      "clearTrails": "ניקוי מסלולים",
+      "locate": "הצג את המיקום שלי"
+    },
+    "panel": {
+      "addPanel": "הוספת פאנל",
+      "addPanelsMore": "הוספת פאנלים (עוד {{count}})",
+      "closePanel": "סגירת פאנל",
+      "collapsePanel": "כיווץ פאנל",
+      "dragToResize": "גררו לשינוי גודל (לחיצה כפולה לאיפוס)",
+      "expandPanel": "הרחבת פאנל",
+      "openSettings": "פתיחת הגדרות",
+      "showMethodologyInfo": "הצגת מתודולוגיה"
+    },
+    "settings": {
+      "exportSettings": "ייצוא הגדרות",
+      "importSettings": "ייבוא הגדרות",
+      "importSuccess": "יובאו {{count}} הגדרות",
+      "importFailed": "ייבוא ההגדרות נכשל"
+    },
+    "chokepointStrip": {
+      "title": "מצב נקודות חנק"
+    },
+    "defensePatents": {
+      "title": "אותות מחקר ופיתוח"
+    },
+    "diseaseOutbreaks": {
+      "title": "התפרצויות מחלות"
+    },
+    "earningsCalendar": {
+      "title": "לוח דוחות רבעוניים"
+    },
+    "energyComplex": {
+      "marketTape": "ציטוטי שוק",
+      "futures": "חוזים עתידיים",
+      "dailySpot": "ספוט יומי",
+      "eiaWeeklySpot": "ספוט EIA · ממוצע שבועי",
+      "weekEnding": "שבוע שהסתיים ב-{{date}}",
+      "unknownPriceDate": "מועד התצפית לא זמין",
+      "unknownQuoteSource": "מקור הציטוט לא זמין",
+      "stalePrice": "לא עדכני",
+      "liveTapeSource": "ציטוטי שוק"
+    },
+    "etfFlows": {
+      "netNeutral": "נטו ניטרלי"
+    },
+    "fsi": {
+      "title": "מדד לחץ פיננסי"
+    },
+    "giving": {
+      "benchmarkTitle": "מדדי תרומות גלובליים"
+    },
+    "hormuzTracker": {
+      "title": "מעקב סחר במצר הורמוז"
+    },
+    "intelligenceFindings": {
+      "title": "ממצאי מודיעין"
+    },
+    "liquidityShifts": {
+      "title": "שינויי נזילות"
+    },
+    "marketImplications": {
+      "title": "השלכות שוק (AI)"
+    },
+    "markets": {
+      "chart": {
+        "title": "גרף מחיר {{symbol}}",
+        "close": "סגירת הגרף"
+      }
+    },
+    "pizzint": {
+      "title": "מדד הפיצה של הפנטגון"
+    },
+    "positioning247": {
+      "title": "פוזיציות 24/7"
+    },
+    "radiationWatch": {
+      "title": "ניטור קרינה"
+    },
+    "sanctionsPressure": {
+      "title": "סנקציות והגדרות"
+    },
+    "thermalEscalation": {
+      "title": "הסלמה תרמית"
+    },
+    "verification": {
+      "title": "רשימת אימות מידע"
+    },
+    "liveNews": {
+      "readyStatus": "מוכן לניגון",
+      "playLiveFeed": "ניגון שידור חי"
+    },
+    "newsPanel": {
+      "sortBy": "מיון לפי",
+      "sortNewest": "החדש ביותר",
+      "sortRelevance": "רלוונטיות"
+    },
+    "webcams": {
+      "play": "צפייה בשידור חי",
+      "previewStatus": "מוכן לניגון"
+    },
+    "supplyVulnerability": {
+      "title": "פגיעות סחורות"
+    },
+    "decisionBrief": {
+      "title": "תקציר להחלטה"
+    }
+  },
+  "modals": {
+    "mobileWarning": {
+      "title": "תצוגת מובייל"
+    },
+    "signal": {
+      "title": "ממצא מודיעיני"
+    }
+  },
+  "popups": {
+    "cyberThreat": {
+      "title": "איום סייבר"
+    },
+    "datacenter": {
+      "cluster": {
+        "title": "{{count}} מרכזי נתונים"
+      }
+    },
+    "gpsJamming": {
+      "title": "שיבוש ניווט לווייני"
+    },
+    "pipeline": {
+      "title": "צינור"
+    },
+    "militaryFlight": {
+      "climbRate": "קצב טיפוס",
+      "manufacturer": "יצרן",
+      "owner": "בעלים",
+      "builtYear": "שנת ייצור"
+    },
+    "militaryCluster": {
+      "showLess": "הצג פחות"
+    }
+  },
+  "dashboardTabs": {
+    "ariaLabel": "לשוניות הלוח",
+    "defaultName": "ראשי",
+    "newTabName": "לשונית חדשה",
+    "newTabCreated": "נוצרה לשונית חדשה",
+    "tabDeleted": "הלשונית \"{{name}}\" נמחקה",
+    "addTab": "הוספת לשונית",
+    "addTabTitle": "לשונית חדשה (עם פאנלי ברירת המחדל)",
+    "addTabTitleSaved": "לשונית חדשה (עם הפאנלים ששמרתם)",
+    "newTabOptions": "אפשרויות ללשונית חדשה",
+    "newTabStartsDefault": "לשוניות חדשות נפתחות עם פאנלי ברירת המחדל.",
+    "newTabStartsSaved": "לשוניות חדשות נפתחות עם הפאנלים ששמרתם.",
+    "newTabOptionsHint": "הלשוניות הקיימות לא משתנות.",
+    "useThisTabPanels": "השתמש בפאנלים של לשונית זו",
+    "useDefaultPanels": "השתמש בפאנלי ברירת המחדל",
+    "renameHint": "{{name}} — לחיצה כפולה לשינוי שם",
+    "deleteTab": "מחיקת לשונית",
+    "deleteTabAria": "מחיקת הלשונית {{name}}",
+    "tabNameAria": "שם הלשונית",
+    "newTabPanelsNotSaved": "לא ניתן לשמור. הדפדפן חוסם אחסון אתרים."
+  },
+  "preferences": {
+    "panelFontScale": "גודל טקסט",
+    "followGlobalFontScale": "לפי ההגדרה הכללית",
+    "display": "תצוגה",
+    "intelligence": "מודיעין",
+    "media": "מדיה",
+    "panels": "פאנלים",
+    "dataAndCommunity": "נתונים וקהילה",
+    "theme": "ערכת נושא",
+    "themeDesc": "\"אוטומטי\" לפי הגדרות המערכת.",
+    "themeDark": "כהה",
+    "themeLight": "בהיר",
+    "mapProvider": "ספק אריחי מפה",
+    "mapProviderDesc": "מאיפה נטענים אריחי המפה. \"אוטומטי\" משתמש ב-PMTiles מקומי עם גיבוי OpenFreeMap.",
+    "mapTheme": "סגנון מפה",
+    "mapThemeDesc": "הסגנון החזותי של אריחי המפה. האפשרויות משתנות לפי הספק.",
+    "globePreset": "סגנון חזותי",
+    "globePresetDesc": "מעבר בין תצוגת גלובוס קלאסית למשופרת.",
+    "fontFamily": "גופן",
+    "fontFamilyDesc": "גופן מונוספייס למראה טכני, גופן המערכת לקריאה נוחה.",
+    "fontMono": "מונוספייס",
+    "fontSystem": "ברירת מחדל של המערכת"
+  },
+  "countryHistory": {
+    "title": "היסטוריה יומית של המדינה"
+  },
+  "alerts": {
+    "instabilityRising": "חוסר היציבות ב{{country}} עולה",
+    "instabilityFalling": "חוסר היציבות ב{{country}} יורד",
+    "indexRose": "מדד חוסר היציבות עלה מ-{{from}} ל-{{to}} ({{change}}). גורם: {{driver}}",
+    "indexFell": "מדד חוסר היציבות ירד מ-{{from}} ל-{{to}} ({{change}}). גורם: {{driver}}",
+    "geoAlert": "התראה גאוגרפית: {{location}}",
+    "cascadeAlert": "התראת קריסת תשתיות בשרשרת",
+    "infraAlert": "התראת תשתית: {{name}}",
+    "countriesAffected": "{{count}} מדינות מושפעות, ההשפעה הגבוהה ביותר: {{impact}}",
+    "alert": "התראה: {{location}}",
+    "multipleRegions": "מספר אזורים",
+    "trending": "\"{{term}}\" במגמה - {{count}} אזכורים ב-{{hours}} שעות",
+    "eventsDetected": "זוהו {{count}} אירועים: {{types}} ({{lat}}°, {{lon}}°)",
+    "eventTypes": {
+      "protest": "הפגנות",
+      "military_flight": "טיסות צבאיות",
+      "military_vessel": "כלי שיט צבאיים",
+      "earthquake": "פעילות סייסמית"
+    }
+  },
+  "pwaInstall": {
+    "title": "התקנת האפליקציה",
+    "share": "בספארי, הקישו על \"שיתוף\" (הריבוע עם החץ למעלה). ייתכן שתצטרכו לפתוח קודם את תפריט \"עוד\".",
+    "add": "בחרו \"הוספה למסך הבית\".",
+    "confirm": "הקישו \"הוסף\", ואז פתחו את {{appName}} ממסך הבית.",
+    "close": "סגירה",
+    "alertsHint": "התקינו את {{appName}} במסך הבית כדי לקבל התראות באייפון או באייפד.",
+    "how": "איך מתקינים"
+  }
+}

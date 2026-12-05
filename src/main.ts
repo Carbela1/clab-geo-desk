@@ -1,4 +1,7 @@
+import './bootstrap/clab-egress-guard';
 import './styles/base-layer.css';
+import 'virtual:clab-theme.css';
+import './theme/clab.css';
 import './bootstrap/zod-csp';
 import './bootstrap/abort-signal-fallbacks';
 import './bootstrap/dom-fallbacks';

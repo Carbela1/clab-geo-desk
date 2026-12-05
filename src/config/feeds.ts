@@ -2,6 +2,7 @@ import type { Feed } from '@/types';
 import { SITE_VARIANT } from './variant';
 import { rssProxyUrl } from '@/utils';
 import { mergeCanonicalFeeds } from './feed-resolution';
+import { isFeedSwitchedOff } from './clab-features';
 import {
   browserCategoryFeeds,
   browserIntelSources,
@@ -29,7 +30,10 @@ function proxied(feed: BrowserCatalogFeed): Feed {
 
 function browserFeeds(edition: string): Record<string, Feed[]> {
   return Object.fromEntries(
-    Object.entries(browserCategoryFeeds(BROWSER_CATALOG, edition)).map(([category, feeds]) => [category, feeds.map(proxied)]),
+    Object.entries(browserCategoryFeeds(BROWSER_CATALOG, edition)).map(([category, feeds]) => [
+      category,
+      feeds.filter((f) => !isFeedSwitchedOff(f.name, typeof f.url === 'string' ? f.url : Object.values(f.url)[0])).map(proxied),
+    ]),
   );
 }
 

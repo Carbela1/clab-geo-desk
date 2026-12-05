@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 import { WEB_APP_ORIGIN } from '@/config/web-origin';
 import { isWebPushConfigured } from '@/config/push';
 import { needsIosInstall, openIosInstallSheet } from '@/services/pwa-install';
@@ -281,9 +282,9 @@ function showWebPushUnsupportedState(rowEl: HTMLElement): void {
 
 function getTelegramBotUsername(): string {
   try {
-    return import.meta.env.VITE_TELEGRAM_BOT_USERNAME || 'WorldMonitorBot';
+    return import.meta.env.VITE_TELEGRAM_BOT_USERNAME || '' + PRODUCT_NAME + 'Bot';
   } catch {
-    return 'WorldMonitorBot';
+    return '' + PRODUCT_NAME + 'Bot';
   }
 }
 

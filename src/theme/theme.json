@@ -1,0 +1,62 @@
+{
+  "$comment": "C-LAB Geo Desk theme tokens. Neutral placeholders: replace with the C-LAB brand tokens. Every colour, font, radius and logo path lives here. The brand-theme Vite plugin turns this file into CSS custom properties that override the upstream palette (light and dark).",
+  "logo": {
+    "mark": "/brand/logo-mark.svg",
+    "wordmark": "/brand/logo-wordmark.svg",
+    "favicon": "/favicon.ico",
+    "appleTouchIcon": "/brand/apple-touch-icon.png",
+    "icon192": "/brand/icon-192.png",
+    "icon512": "/brand/icon-512.png",
+    "maskable512": "/brand/maskable-512.png",
+    "ogImage": "/brand/og-image.png"
+  },
+  "fonts": {
+    "body": "system-ui, -apple-system, 'Segoe UI', 'Noto Sans Hebrew', 'Rubik', Arial, sans-serif",
+    "mono": "'SF Mono', 'Cascadia Code', 'Fira Code', 'DejaVu Sans Mono', monospace",
+    "hebrew": "'Noto Sans Hebrew', 'Rubik', 'Assistant', Arial, sans-serif"
+  },
+  "radius": {
+    "sm": "4px",
+    "md": "8px",
+    "lg": "12px"
+  },
+  "colors": {
+    "brandPrimary": "#2f6fed",
+    "brandPrimaryContrast": "#ffffff",
+    "brandSecondary": "#14b8a6",
+    "dark": {
+      "bg": "#0b0d10",
+      "bgSecondary": "#111418",
+      "surface": "#15191e",
+      "surfaceHover": "#1d2228",
+      "border": "#2a3038",
+      "borderStrong": "#46505c",
+      "text": "#e6e8eb",
+      "textSecondary": "#c4c8ce",
+      "textDim": "#8a919b",
+      "accent": "#ffffff",
+      "inputBg": "#171b20",
+      "panelBg": "#15191e",
+      "panelBorder": "#2a3038",
+      "mapBg": "#05080b",
+      "themeColor": "#0b0d10"
+    },
+    "light": {
+      "bg": "#f7f8fa",
+      "bgSecondary": "#eef0f3",
+      "surface": "#ffffff",
+      "surfaceHover": "#f0f2f5",
+      "border": "#d5d9df",
+      "borderStrong": "#b1b8c2",
+      "text": "#14171a",
+      "textSecondary": "#30363d",
+      "textDim": "#66707b",
+      "accent": "#111111",
+      "inputBg": "#f0f2f5",
+      "panelBg": "#ffffff",
+      "panelBorder": "#d5d9df",
+      "mapBg": "#e8eef5",
+      "themeColor": "#f7f8fa"
+    }
+  }
+}

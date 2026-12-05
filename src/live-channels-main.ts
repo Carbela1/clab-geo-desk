@@ -1,3 +1,4 @@
+import './bootstrap/clab-egress-guard';
 /**
  * Entry point for the standalone channel management window (Tauri desktop).
  * Web version uses index.html?live-channels=1 and main.ts instead.

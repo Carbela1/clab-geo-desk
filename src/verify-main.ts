@@ -1,3 +1,4 @@
+import './bootstrap/clab-egress-guard';
 /**
  * `/verify` page bootstrap (#9092): paste a claim, see who is reporting it.
  *

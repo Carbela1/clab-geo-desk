@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 import {
   CANONICAL_FEEDS_META as CANONICAL_FEEDS,
   INTEL_SOURCES_META as INTEL_SOURCES,
@@ -3509,7 +3510,7 @@ export class UnifiedSettings {
         <p class="mcp-agents-plan-note">
           ${signedIn
             ? 'Your free account includes source listings and a few cached datasets: up to 5 calls a day, in up to 3 sessions.'
-            : 'Your agent asks you to sign in with your World Monitor account. A free account includes a few cached datasets: up to 5 calls a day, in up to 3 sessions.'}
+            : 'Your agent asks you to sign in with your ' + PRODUCT_NAME + ' account. A free account includes a few cached datasets: up to 5 calls a day, in up to 3 sessions.'}
           Pro unlocks every tool.
           <a ${LEGAL_LINK_ATTR} href="${escapeHtml(`${WEB_APP_ORIGIN}/pro`)}" target="_blank" rel="noopener noreferrer">Compare plans</a>
         </p>`;

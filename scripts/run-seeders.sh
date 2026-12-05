@@ -110,11 +110,14 @@ run_seed() {
     node_file="$(cygpath -w "$node_file")"
   fi
 
+  # C-LAB Geo Desk: every seeder runs behind the outbound source guard
+  # (blocks worldmonitor.app and sources switched off in feature-flags.json).
+  guard="$SCRIPT_DIR/clab/source-guard.mjs"
   if caps_seed "$1"; then
     # -k: if it ignores SIGTERM, SIGKILL it 30s later so the run can move on.
-    timeout -k 30 "$SEED_TIMEOUT" node "$node_file" 2>&1
+    timeout -k 30 "$SEED_TIMEOUT" node --import "$guard" "$node_file" 2>&1
   else
-    node "$node_file" 2>&1
+    node --import "$guard" "$node_file" 2>&1
   fi
 }
 

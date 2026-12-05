@@ -1,3 +1,4 @@
+import './bootstrap/clab-egress-guard';
 import './bootstrap/abort-signal-fallbacks';
 import './bootstrap/dom-fallbacks';
 import './styles/main.css';

@@ -1,6 +1,5 @@
 import {
   createI18nEngine,
-  detectNavigatorLanguage,
   pickSupportedLanguage,
   type I18nTranslateOptions,
   type TranslationDictionary,
@@ -22,7 +21,7 @@ import enShellTranslation from '../locales/en.shell.json';
 // automatically; the moment they pick another language explicitly, that choice
 // persists here.
 
-const SUPPORTED_LANGUAGES = ['en', 'bg', 'cs', 'fr', 'de', 'el', 'es', 'hr', 'hu', 'it', 'pl', 'pt', 'nl', 'sv', 'ru', 'uk', 'ar', 'fa', 'zh', 'zh-TW', 'ja', 'ko', 'ro', 'tr', 'th', 'vi', 'hi', 'sw'] as const;
+const SUPPORTED_LANGUAGES = ['he', 'en', 'bg', 'cs', 'fr', 'de', 'el', 'es', 'hr', 'hu', 'it', 'pl', 'pt', 'nl', 'sv', 'ru', 'uk', 'ar', 'fa', 'zh', 'zh-TW', 'ja', 'ko', 'ro', 'tr', 'th', 'vi', 'hi', 'sw'] as const;
 type SupportedLanguage = typeof SUPPORTED_LANGUAGES[number];
 
 // Window event fired once the full (non-shell) dictionary for the active
@@ -48,7 +47,9 @@ const localeModules = import.meta.glob<TranslationDictionary>(
   { import: 'default' },
 );
 
-const RTL_LANGUAGES = new Set(['ar', 'fa']);
+const DEFAULT_LANGUAGE: SupportedLanguage = 'he';
+
+const RTL_LANGUAGES = new Set(['ar', 'fa', 'he']);
 
 function normalizeLanguage(lng: string): SupportedLanguage {
   return resolveLanguageTag(lng, SUPPORTED_LANGUAGE_SET) as SupportedLanguage;
@@ -151,7 +152,8 @@ function detectInitialLanguage(): SupportedLanguage {
     explicit = localStorage.getItem(EXPLICIT_LOCALE_KEY);
   } catch { /* private mode */ }
   const preferred = pickSupportedLanguage([queryLang, explicit], SUPPORTED_LANGUAGE_SET, normalizeLanguage);
-  return (preferred ?? detectNavigatorLanguage(SUPPORTED_LANGUAGE_SET, normalizeLanguage)) as SupportedLanguage;
+  // C-LAB Geo Desk: Hebrew is the default; the browser language is not used.
+  return (preferred ?? DEFAULT_LANGUAGE) as SupportedLanguage;
 }
 
 // Initialize i18n
@@ -259,6 +261,7 @@ export function getLocale(): string {
 }
 
 export const LANGUAGES = [
+  { code: 'he', label: 'עברית', flag: '🇮🇱' },
   { code: 'en', label: 'English', flag: '🇬🇧' },
   { code: 'bg', label: 'Български', flag: '🇧🇬' },
   { code: 'ar', label: 'العربية', flag: '🇸🇦' },

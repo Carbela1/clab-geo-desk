@@ -1,18 +1,17 @@
 # =============================================================================
-# World Monitor — Docker / Podman Compose
+# C-LAB Geo Desk — Docker Compose
+# Modified version of World Monitor (AGPL-3.0-only). See NOTICE.md.
 # =============================================================================
-# Self-contained stack: app + Redis + AIS relay.
+# Self-contained stack: app + Redis + AIS relay (+ optional Ollama).
 #
 # Quick start:
-#   cp .env.example .env        # add your API keys
-#   docker compose pull && docker compose up -d   # pull published images (recommended)
-#   docker compose up -d --build                  # or build the three images from source
+#   cp .env.example .env        # fill the 4 required secrets; AI_* optional
+#   docker compose up -d --build                  # build from source
+#   docker compose --profile ollama up -d --build # also run a local Ollama
 #
-# The app will be available at http://localhost:3000
+# The app will be available at http://localhost:3000 (DEPLOY.md puts Caddy in front).
 #
-# Images default to the `main` tag, built from the same tree as this file.
-# Pin a release instead (image tags have no leading "v"):
-#   echo "WM_IMAGE_TAG=2.11.0" >> .env && docker compose pull && docker compose up -d
+# CLAB_IMAGE_PREFIX/CLAB_IMAGE_TAG select prebuilt images (e.g. from your GHCR).
 # =============================================================================
 
 services:
@@ -23,11 +22,10 @@ services:
       dockerfile: Dockerfile
       # Build-time privacy switches; they apply only with --build (SELF_HOSTING.md).
       args:
-        VITE_ANALYTICS_ENABLED: "${VITE_ANALYTICS_ENABLED:-true}"
         VITE_LIVE_MEDIA_PANELS_ENABLED: "${VITE_LIVE_MEDIA_PANELS_ENABLED:-true}"
         VITE_COUNTRY_OVERRIDES_URL: "${VITE_COUNTRY_OVERRIDES_URL:-}"
         VITE_PMTILES_URL: "${VITE_PMTILES_URL:-}"
-    image: ghcr.io/koala73/worldmonitor-selfhosted:${WM_IMAGE_TAG:-main}
+    image: ${CLAB_IMAGE_PREFIX:-ghcr.io/carbela1/clab-geo-desk}:${CLAB_IMAGE_TAG:-main}
     container_name: worldmonitor
     ports:
       - "${WM_PORT:-3000}:8080"
@@ -44,17 +42,20 @@ services:
       WORLDMONITOR_VALID_KEYS: "${WORLDMONITOR_VALID_KEYS:-}"
       RELAY_SHARED_SECRET: "${RELAY_SHARED_SECRET:?RELAY_SHARED_SECRET required — generate with: openssl rand -hex 32}"
       WORLDMONITOR_RELAY_KEY: "${WORLDMONITOR_RELAY_KEY:-}"
-      # Desktop-key relay. A browser user who enters their own paid desktop key
-      # in Settings gets Pro panels: this server forwards their Pro requests to
-      # the World Monitor cloud with that key, metered on their account's
-      # desktop allocation. Nothing leaves the install until a user enters a
-      # key. Set to "off" to disable the relay and the Settings entry.
-      WORLDMONITOR_SELFHOST_RELAY: "${WORLDMONITOR_SELFHOST_RELAY:-}"
+      # Upstream desktop-key relay to the World Monitor cloud: always off in C-LAB Geo Desk.
+      WORLDMONITOR_SELFHOST_RELAY: "off"
       # Set to 1 when users reach this install over HTTPS through an outer
       # TLS proxy (nginx inside the container then sees plain http), so the
       # desktop-key cookie is marked Secure.
       WORLDMONITOR_PUBLIC_HTTPS: "${WORLDMONITOR_PUBLIC_HTTPS:-}"
-      # LLM provider (any OpenAI-compatible endpoint)
+      # AI (any OpenAI-compatible endpoint). Base URL without /chat/completions.
+      AI_BASE_URL: "${AI_BASE_URL:-}"
+      AI_API_KEY: "${AI_API_KEY:-}"
+      AI_MODEL: "${AI_MODEL:-}"
+      # Fallback when AI_* is unset or fails: Ollama (compose profile "ollama").
+      OLLAMA_API_URL: "${OLLAMA_API_URL:-}"
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-llama3.1:8b}"
+      # Legacy upstream names, still honoured.
       LLM_API_URL: "${LLM_API_URL:-}"
       LLM_API_KEY: "${LLM_API_KEY:-}"
       LLM_MODEL: "${LLM_MODEL:-}"
@@ -93,7 +94,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.relay
-    image: ghcr.io/koala73/worldmonitor-ais-relay:${WM_IMAGE_TAG:-main}
+    image: ${CLAB_IMAGE_PREFIX:-ghcr.io/carbela1/clab-geo-desk}-ais-relay:${CLAB_IMAGE_TAG:-main}
     container_name: worldmonitor-ais-relay
     environment:
       RELAY_SHARED_SECRET: "${RELAY_SHARED_SECRET:?RELAY_SHARED_SECRET required — generate with: openssl rand -hex 32}"
@@ -111,6 +112,11 @@ services:
       # Do not depends_on worldmonitor here — the app already depends_on ais-relay.
       # Transient connection retries cover the compose boot race instead.
       API_BASE_URL: "${API_BASE_URL:-http://worldmonitor:8080}"
+      AI_BASE_URL: "${AI_BASE_URL:-}"
+      AI_API_KEY: "${AI_API_KEY:-}"
+      AI_MODEL: "${AI_MODEL:-}"
+      OLLAMA_API_URL: "${OLLAMA_API_URL:-}"
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-llama3.1:8b}"
       WORLDMONITOR_RELAY_KEY: "${WORLDMONITOR_RELAY_KEY:-}"
       PORT: "3004"
     depends_on:
@@ -137,7 +143,7 @@ services:
     build:
       context: docker
       dockerfile: Dockerfile.redis-rest
-    image: ghcr.io/koala73/worldmonitor-redis-rest:${WM_IMAGE_TAG:-main}
+    image: ${CLAB_IMAGE_PREFIX:-ghcr.io/carbela1/clab-geo-desk}-redis-rest:${CLAB_IMAGE_TAG:-main}
     container_name: worldmonitor-redis-rest
     # The proxy buffers each accepted request body in full (SRH_MAX_BODY_BYTES,
     # 16MB default), so concurrent large publishes multiply. Measured: 64
@@ -175,5 +181,17 @@ services:
 #   LLM_API_KEY:
 #     file: ./secrets/llm_api_key.txt
 
+  # Optional local LLM. Enable with: docker compose --profile ollama up -d
+  # then set OLLAMA_API_URL=http://ollama:11434 in .env and pull a model:
+  #   docker exec clab-ollama ollama pull llama3.1:8b
+  ollama:
+    image: docker.io/ollama/ollama:latest
+    container_name: clab-ollama
+    profiles: ["ollama"]
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
+
 volumes:
   redis-data:
+  ollama-data:
