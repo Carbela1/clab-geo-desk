@@ -32,8 +32,8 @@ const standardPhrase = {
  * copy that drifts away from the pattern fails loudly rather than going stale.
  */
 export const RESILIENCE_COVERAGE_SURFACES = [
-  { path: 'index.html', occurrences: 3, ...standardPhrase },
-  { path: 'src/config/variant-meta.ts', occurrences: 1, ...standardPhrase },
+  // C-LAB Geo Desk: index.html and variant-meta.ts carry brand.config.json
+  // copy instead of the upstream marketing coverage sentence.
   { path: 'docs/about.mdx', occurrences: 2, ...standardPhrase },
   {
     path: 'docs/methodology/country-resilience-index.mdx',

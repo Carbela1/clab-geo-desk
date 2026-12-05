@@ -7,7 +7,7 @@
   "totalTolerancePct": 0.25,
   "totalToleranceBytes": 16384,
   "total": {
-    "raw": 150521
+    "raw": 152638
   },
   "chunks": {
     "agent-ref": {
@@ -16,6 +16,10 @@
     },
     "brand": {
       "raw": 243,
+      "files": 1
+    },
+    "clab-features": {
+      "raw": 1960,
       "files": 1
     },
     "dashboard-tab-sync": {
@@ -43,11 +47,11 @@
       "files": 1
     },
     "main": {
-      "raw": 95825,
+      "raw": 95958,
       "files": 1
     },
     "safe-storage": {
-      "raw": 6512,
+      "raw": 6536,
       "files": 1
     },
     "sensitive-url-params": {
@@ -65,11 +69,11 @@
   },
   "deferred": {
     "total": {
-      "raw": 1207683
+      "raw": 1206521
     },
     "chunks": {
       "App": {
-        "raw": 738644,
+        "raw": 739259,
         "files": 1
       },
       "ai-flow-settings": {
@@ -181,7 +185,7 @@
         "files": 1
       },
       "panels": {
-        "raw": 41830,
+        "raw": 40012,
         "files": 1
       },
       "persistent-cache": {
@@ -205,7 +209,7 @@
         "files": 1
       },
       "settings-persistence": {
-        "raw": 8623,
+        "raw": 8664,
         "files": 1
       },
       "tab-store": {
