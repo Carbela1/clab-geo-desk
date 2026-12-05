@@ -93,7 +93,7 @@ test('real seeder publishes only Reddit permalinks and the reader accepts its ou
   const region = source.slice(source.indexOf('const SOCIAL_VELOCITY_REDIS_KEY ='), source.indexOf('async function startSocialVelocitySeedLoop()'));
   let payload: unknown;
   const seed = runInNewContext(region + '\nseedSocialVelocity', {
-    URL, Date, console: { log() {}, warn() {}, error() {} },
+    BRAND: JSON.parse(readFileSync(new URL('../brand.config.json', import.meta.url), 'utf8')), URL, Date, console: { log() {}, warn() {}, error() {} },
     setTimeout: (fn: () => void, ms: number) => { if (ms === 500) fn(); return 1; }, clearTimeout() {},
     fetchRedditHotListing: async () => ({ ok: true, posts: [
       { id: 'abc123', title: 'A report', permalink: '/r/worldnews/comments/abc123/a_report/', score: 10, upvote_ratio: 0.9, num_comments: 2, created_utc: 1700000000 },

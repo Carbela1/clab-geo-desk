@@ -281,9 +281,9 @@ function showWebPushUnsupportedState(rowEl: HTMLElement): void {
 
 function getTelegramBotUsername(): string {
   try {
-    return import.meta.env.VITE_TELEGRAM_BOT_USERNAME || 'WorldMonitorBot';
+    return import.meta.env.VITE_TELEGRAM_BOT_USERNAME || 'ClabGeoDeskBot';
   } catch {
-    return 'WorldMonitorBot';
+    return 'ClabGeoDeskBot';
   }
 }
 

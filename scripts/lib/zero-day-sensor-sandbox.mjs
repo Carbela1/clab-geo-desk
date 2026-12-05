@@ -113,7 +113,7 @@ function requestOnce({ url, remainingMs, maxBytes, lookup, requestImpl }) {
         path: `${url.pathname}${url.search}`,
         method: 'GET',
         headers: {
-          'User-Agent': 'WorldMonitor-ZeroDaySensor/1.0 (+https://www.worldmonitor.app)',
+          'User-Agent': 'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)',
           Accept: 'application/json, text/csv, application/rss+xml, application/xml, text/xml;q=0.9',
         },
         lookup,

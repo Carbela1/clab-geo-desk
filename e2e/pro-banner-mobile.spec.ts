@@ -1,7 +1,11 @@
 import { readFileSync, readdirSync } from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test as upstreamTest, type Page } from '@playwright/test';
+import { retireUpstreamTests } from './_lib/clab-retired';
 
 import { activePromo } from '../shared/promo-campaign';
+
+// C-LAB Geo Desk: the upstream Pro/promotion strip is switched off (feature-flags.json product.proUpsell), so every test here is retired ('*' matches every title).
+const test = retireUpstreamTests(upstreamTest, { '*': 'pro' });
 
 // Conversion audit item 10 (2026-11-06): on phones the free-user Pro strip
 // read "Pro is launched — More Signal, Less Nois…", which names nothing a

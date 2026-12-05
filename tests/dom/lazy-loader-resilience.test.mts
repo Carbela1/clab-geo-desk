@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
 
 const mocks = vi.hoisted(() => ({
   bannerReady: null as { resolve: () => void; reject: (err: Error) => void; promise: Promise<void> } | null,
@@ -121,6 +122,12 @@ vi.mock('@/services/geo-convergence', () => {
 
 import type { AppContext } from '@/app/app-context';
 import { EventHandlerManager } from '@/app/event-handlers';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "cancels a pending wm:open-analyst presentation when the dashboard tab changes mid-import": 'switchedOff',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 beforeEach(() => {
   mocks.bannerReady = null;

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { fileURLToPath } from 'node:url';
 
 import middleware from '../middleware';
@@ -15,6 +16,17 @@ import {
   renderVariantDashboardHtml,
 } from '../src/config/variant-dashboard-html';
 import { INDEXABLE_ROBOTS_CONTENT as SHARED_ROBOTS } from '../shared/seo-robots.mjs';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "declares our large square favicons, Open Graph, and X cards across static templates",
+  "embeds the full-dashboard SEO summary outside #app so hydration cannot wipe it",
+  "keeps every speakable cssSelector target in the accessibility tree (#7607)",
+  "keeps one visible dashboard no-JavaScript fallback that links the reference pages",
+  "ships uncapped snippet directives on homepage, /pro, and dashboard shells",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'seo');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'seo');
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (relativePath: string) => readFileSync(resolve(root, relativePath), 'utf8');

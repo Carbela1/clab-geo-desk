@@ -99,7 +99,7 @@ export async function fetchJapanXOutcome({
         requestCount++;
         const response = await fetchFn(url.href, { redirect: 'error',
           headers: { Authorization: `Bearer ${token.trim()}`, Accept: 'application/json',
-            'User-Agent': 'WorldMonitor/2.10 (+https://worldmonitor.app)' },
+            'User-Agent': 'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)' },
           signal: AbortSignal.timeout(20000) });
         const reader = response.body.getReader();
         const chunks = [];

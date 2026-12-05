@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { describe, it } from 'node:test';
@@ -7,11 +6,6 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-
-function browserInlineScriptHash(scriptText) {
-  const browserText = scriptText.replace(/\r\n?/g, '\n');
-  return `'sha256-${createHash('sha256').update(browserText).digest('base64')}'`;
-}
 
 const navigationSource = readFileSync(resolve(ROOT, 'public/sw-navigation.js'), 'utf8');
 
@@ -154,52 +148,22 @@ describe('PWA navigation recovery', () => {
   });
 });
 
-describe('offline Retry CSP', () => {
+// C-LAB Geo Desk: the offline page is JS-free. Retry is a plain link back to
+// the dashboard, so no inline script exists that the CSP would need to hash.
+// These checks keep it that way: adding a script or an inline handler would
+// be blocked by the strict CSP and silently break Retry.
+describe('offline Retry without script', () => {
   const offlineHtml = readFileSync(resolve(ROOT, 'public/offline.html'), 'utf8');
-  const inlineScripts = [...offlineHtml.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
-  const retryButton = offlineHtml.match(/<button\b[^>]*\bid=["']t-retry["'][^>]*>/i)?.[0] ?? '';
-  const scriptHash = browserInlineScriptHash(inlineScripts[0]?.[1] ?? '');
 
-  it('hashes LF, CRLF, and CR script text the same and rejects a script edit', () => {
-    const script = inlineScripts[0][1];
-    const lf = script.replace(/\r\n?/g, '\n');
-    const crlf = lf.replace(/\n/g, '\r\n');
-    const cr = lf.replace(/\n/g, '\r');
-    const expected = browserInlineScriptHash(lf);
-    assert.equal(browserInlineScriptHash(crlf), expected);
-    assert.equal(browserInlineScriptHash(cr), expected);
-    const edited = lf.replace('location.reload()', 'location.assign("/")');
-    assert.notEqual(edited, lf);
-    assert.notEqual(browserInlineScriptHash(edited), expected);
+  it('ships no inline or external script', () => {
+    assert.equal([...offlineHtml.matchAll(/<script\b/gi)].length, 0);
   });
 
-  it('binds Retry from the trusted inline script instead of an inline event attribute', () => {
-    assert.equal(inlineScripts.length, 1, 'offline page should contain one CSP-hashed inline script');
-    assert.doesNotMatch(retryButton, /\son\w+\s*=/i);
-    assert.match(inlineScripts[0][1], /getElementById\('t-retry'\)\.addEventListener\('click'/);
+  it('carries no inline event handler attributes', () => {
+    assert.doesNotMatch(offlineHtml, /<[^>]+\son[a-z]+\s*=/i);
   });
 
-  it('ships the Retry script hash on Vercel and both nginx dashboard CSP surfaces', () => {
-    const vercel = JSON.parse(readFileSync(resolve(ROOT, 'vercel.json'), 'utf8'));
-    const vercelCsp = vercel.headers
-      .find((entry) => entry.headers?.some(
-        (header) => header.key === 'X-Frame-Options' && header.value === 'SAMEORIGIN',
-      ))
-      ?.headers.find((header) => header.key === 'Content-Security-Policy')?.value;
-    const nginxSources = [
-      readFileSync(resolve(ROOT, 'docker/nginx-security-headers.conf'), 'utf8'),
-      readFileSync(resolve(ROOT, 'docker/nginx.conf'), 'utf8'),
-    ];
-    const nginxCsps = nginxSources.flatMap((source) =>
-      [...source.matchAll(/add_header Content-Security-Policy "([^"]+)"/g)]
-        .map((match) => match[1])
-        .filter((csp) => csp.includes("'strict-dynamic'")),
-    );
-
-    assert.ok(vercelCsp?.includes(scriptHash), `Vercel CSP is missing ${scriptHash}`);
-    assert.equal(nginxCsps.length, 2, 'expected both nginx dashboard CSP surfaces');
-    for (const csp of nginxCsps) {
-      assert.ok(csp.includes(scriptHash), `nginx CSP is missing ${scriptHash}`);
-    }
+  it('offers Retry as a same-origin link to the dashboard', () => {
+    assert.match(offlineHtml, /<a\b[^>]*\bhref="\/"[^>]*>Retry<\/a>/);
   });
 });

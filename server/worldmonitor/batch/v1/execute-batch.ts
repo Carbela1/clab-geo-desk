@@ -59,7 +59,7 @@ const V2_PATH_RE = /^\/api\/v2\/[a-z][a-z0-9-]*\/[a-z][a-z0-9-]*$/;
 // The Cloudflare WAF in front of api.worldmonitor.app rejects generic
 // user agents, so sub-requests always carry a descriptive one.
 const DEFAULT_SUB_REQUEST_USER_AGENT =
-  'WorldMonitor-Batch/1.0 (+https://www.worldmonitor.app/openapi.json)';
+  'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)';
 
 export type FetchLike = ServerSubRequestFetch;
 

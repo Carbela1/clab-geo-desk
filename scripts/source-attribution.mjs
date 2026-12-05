@@ -1255,6 +1255,19 @@ const PROVIDER_OVERRIDES = {
     attribution: 'Excluded from the provider count: placeholder URL.',
     status: 'excluded',
   },
+  // C-LAB Geo Desk: this install's own origin and its Docker service name.
+  'geo.clabdesk.com': {
+    provider: 'C-LAB Geo Desk web app',
+    license: 'Excluded: this install\'s own web application',
+    attribution: 'Excluded from the external-provider count: first-party web origin.',
+    status: 'excluded',
+  },
+  'worldmonitor': {
+    provider: 'Docker Compose app service',
+    license: 'Excluded: internal container hostname',
+    attribution: 'Excluded from the provider count: in-cluster service URL.',
+    status: 'excluded',
+  },
   'localhost': {
     provider: 'Local development transport',
     license: 'Excluded: local development/test transport',
@@ -1376,7 +1389,9 @@ export const PROVIDER_IDENTITY_REVIEW = Object.freeze({
   // Newsroom, CP24, CTV News, Haaretz, Jakarta Post and Kathimerini (terms
   // review unchanged).
   // PR #10998: identify the restricted-party feed on its release asset host.
-  sha256: 'e9487370d77918e4fcb17948ffd5c54afdf7fb0bbf324e4c2a3b47da417f45fd',
+  // 2026-12-05 (C-LAB Geo Desk): exclude this install's own origin
+  // (geo.clabdesk.com) and its Docker service hostname (worldmonitor).
+  sha256: '9a199a02ee5c346130478af6deff9c22644050b0bacb86904bbfb965c63e51a2',
   // 2026-11-30 (#11558): add GASTAT (www.stats.gov.sa) as the Saudi food-price
   // publisher; its Use Policy allows reuse with attribution.
   // 2026-11-26 (#10837): group the IBGE SIDRA table page and its API host as

@@ -36,7 +36,7 @@
 // are deliberately absent: tech/finance/etc. are distinct surfaces with their
 // own installs, so rewriting one onto another would land the user on the wrong
 // dashboard. This list does not grow when a vertical is added.
-const GENERIC_FIRST_PARTY_HOSTS = ['worldmonitor.app', 'www.worldmonitor.app'];
+const GENERIC_FIRST_PARTY_HOSTS = ['geo.clabdesk.com'];
 
 // Paths Cloudflare serves on the apex and must NEVER be rewritten to www.
 // Mirrors ARCHITECTURE.md §2 and the APEX_SERVED list in

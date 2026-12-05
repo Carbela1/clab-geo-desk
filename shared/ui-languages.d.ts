@@ -1,7 +1,7 @@
-export const UI_LANGUAGES: readonly ['en', 'bg', 'cs', 'fr', 'de', 'el', 'es', 'hr', 'hu', 'it', 'pl', 'pt', 'nl', 'sv', 'ru', 'uk', 'ar', 'fa', 'zh', 'zh-TW', 'ja', 'ko', 'ro', 'tr', 'th', 'vi', 'hi', 'sw'];
+export const UI_LANGUAGES: readonly ['he', 'en', 'bg', 'cs', 'fr', 'de', 'el', 'es', 'hr', 'hu', 'it', 'pl', 'pt', 'nl', 'sv', 'ru', 'uk', 'ar', 'fa', 'zh', 'zh-TW', 'ja', 'ko', 'ro', 'tr', 'th', 'vi', 'hi', 'sw'];
 export type UiLanguage = typeof UI_LANGUAGES[number];
 export const UI_LANGUAGE_SET: ReadonlySet<string>;
-export const RTL_UI_LANGUAGES: readonly ['ar', 'fa'];
+export const RTL_UI_LANGUAGES: readonly ['ar', 'fa', 'he'];
 /** True for languages written right to left (ar, fa). */
 export function isRtlLanguage(code: string): boolean;
 /** English names, used in LLM prompts. Same content as TRANSLATE_LANGUAGE_NAMES. */

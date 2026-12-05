@@ -116,7 +116,11 @@ async function main() {
     }
   }
   const hasOpenCC = spawnSync('python3', ['-c', 'import opencc'], { stdio: 'ignore' }).status === 0;
-  const steps = STEPS.filter(([name]) => name !== 'zh-TW locales' || hasOpenCC);
+  // C-LAB Geo Desk: these generators only maintain upstream World Monitor
+  // surfaces this fork removed on purpose (llms briefs, the MCP server docs,
+  // the API sandbox fixtures, World Monitor's own DPA/EULA PDFs).
+  const CLAB_RETIRED_STEPS = new Set(['llms.txt', 'MCP discovery documents', 'sandbox fixtures', 'legal PDFs']);
+  const steps = STEPS.filter(([name]) => (name !== 'zh-TW locales' || hasOpenCC) && !CLAB_RETIRED_STEPS.has(name));
   if (!hasOpenCC) console.warn('generate: skipped zh-TW locales (pip install opencc-python-reimplemented==0.1.7)');
 
   const regenerated = new Set();

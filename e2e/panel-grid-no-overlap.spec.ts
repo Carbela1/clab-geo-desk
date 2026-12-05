@@ -1,4 +1,16 @@
-import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { expect, test as upstreamTest } from '@playwright/test';
+import { retireUpstreamTests } from './_lib/clab-retired';
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const test = retireUpstreamTests(upstreamTest, {
+  'Pro-locked panels shrink to one grid row': 'pro',
+});
+
+// C-LAB Geo Desk: panels switched off in feature-flags.json never mount.
+const CLAB_PANELS_OFF = new Set<string>(
+  JSON.parse(readFileSync(resolve(process.cwd(), 'feature-flags.json'), 'utf8')).panelsOff,
+);
 
 // The #5332 CLS pins give these panels a fixed height (380px, or 764px for the
 // two-row defaults). The grid's implicit rows resolve to 200px, so a pin must
@@ -12,7 +24,7 @@ const PINNED_PANELS = [
   'intel',
   'cascade',
   'politics',
-];
+].filter((id) => !CLAB_PANELS_OFF.has(id));
 
 const VIEWPORTS = [
   { width: 1920, height: 1200 },

@@ -345,7 +345,7 @@ describe('docker self-hosting — no default credentials (#3804)', () => {
 printf '%s\n' 'C:\\fixture\\seed-probe.mjs'
 `);
       await writeExecutable(join(binDir, 'node'), `#!/bin/sh
-printf '%s\n' "$1" >> "$NODE_ARG_LOG"
+printf '%s\n' "$*" >> "$NODE_ARG_LOG"
 printf '%s\n' 'probe ok'
 `);
       await writeExecutable(join(binDir, 'timeout'), `#!/bin/sh
@@ -371,10 +371,14 @@ exec "$@"
         );
       }
 
-      assert.deepEqual(
-        (await readFile(nodeArgLog, 'utf8')).trim().split('\n'),
-        ['C:\\fixture\\seed-probe.mjs', 'C:\\fixture\\seed-probe.mjs'],
-      );
+      // C-LAB fork: every seeder runs as `node --import <source-guard> <file>`,
+      // so the converted path is the last argument, after the guard preload.
+      const lines = (await readFile(nodeArgLog, 'utf8')).trim().split('\n');
+      assert.equal(lines.length, 2);
+      for (const line of lines) {
+        assert.match(line, /^--import \S*clab\/source-guard\.mjs /);
+        assert.ok(line.endsWith(' C:\\fixture\\seed-probe.mjs'), line);
+      }
     } finally {
       await rm(fixtureRoot, { recursive: true, force: true });
     }

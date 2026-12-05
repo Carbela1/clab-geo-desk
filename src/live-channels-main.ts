@@ -4,6 +4,8 @@
  */
 import './bootstrap/abort-signal-fallbacks';
 import './bootstrap/dom-fallbacks';
+// C-LAB: block upstream hosts before any app module can fetch.
+import './bootstrap/clab-egress-guard';
 import './styles/main.css';
 import { initI18n } from '@/services/i18n';
 import { initLiveChannelsWindow } from '@/live-channels-window';

@@ -5,13 +5,21 @@
  * configured, the Convex auth wait timed out, the query failed) the slot must
  * release instead of leaving an empty band above the header for the session.
  */
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
 
 import {
   beginEntitlementVerification,
   markEntitlementVerificationUnavailable,
   resetEntitlementVerification,
 } from '@/services/entitlements';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "keeps the slot reserved while the plan is still loading": 'pro',
+  "releases the slot when the plan load gives up after the banner was evaluated": 'pro',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 type Session = import('@/services/auth-state').AuthSession;
 

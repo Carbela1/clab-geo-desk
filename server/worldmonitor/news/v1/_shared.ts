@@ -27,7 +27,7 @@ import { MAX_BODY_LEN } from '../../../../src/utils/summary-cache-key';
 // ========================================================================
 
 export const SUMMARY_OUTPUT_LANGUAGES: ReadonlySet<string> = new Set([
-  'en', 'bg', 'cs', 'fr', 'de', 'el', 'es', 'hr', 'hu', 'it', 'pl', 'pt', 'nl',
+  'he', 'en', 'bg', 'cs', 'fr', 'de', 'el', 'es', 'hr', 'hu', 'it', 'pl', 'pt', 'nl',
   'sv', 'sw', 'ru', 'uk', 'ar', 'fa', 'zh', 'zh-TW', 'ja', 'ko', 'ro', 'tr', 'th', 'vi', 'hi',
 ]);
 
@@ -76,7 +76,7 @@ export const TRANSLATE_TEXT_CLOSE = '<<<END TEXT>>>';
 // TRANSLATE_TARGET_LANGUAGES in summarize-article.ts; any other value is used
 // as given.
 export const TRANSLATE_LANGUAGE_NAMES: Readonly<Record<string, string>> = {
-  en: 'English', bg: 'Bulgarian', cs: 'Czech', fr: 'French', de: 'German', el: 'Greek',
+  he: 'Hebrew', en: 'English', bg: 'Bulgarian', cs: 'Czech', fr: 'French', de: 'German', el: 'Greek',
   es: 'Spanish', hr: 'Croatian', hu: 'Hungarian', it: 'Italian', pl: 'Polish',
   pt: 'Portuguese', nl: 'Dutch', sv: 'Swedish', sw: 'Swahili', ru: 'Russian',
   uk: 'Ukrainian', ar: 'Arabic', fa: 'Persian', zh: 'Simplified Chinese',

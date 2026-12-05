@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 /**
  * Current Route tab — shows the primary lane's chokepoints, transit/freight
  * estimates, disruption score, and war risk tier. Shows a noModeledLane
@@ -52,7 +53,7 @@ export class CurrentRouteTab {
   private renderNoModeledLane(): void {
     setTrustedHtml(this.element, trustedHtml('<div class="re-tab__empty">' +
       '<h3>No modeled lane</h3>' +
-      '<p>WorldMonitor does not have a modeled maritime route between these two countries. ' +
+      '<p>' + PRODUCT_NAME + ' does not have a modeled maritime route between these two countries. ' +
       'This may mean the pair shares no major trade corridor in our dataset, or one country is landlocked.</p>' +
       '</div>', "legacy direct innerHTML migration"));
   }

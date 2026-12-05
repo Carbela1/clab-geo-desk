@@ -21,8 +21,10 @@ const COMPONENTS_DIR = 'src/components';
 // monthly price its saving is measured against adds 23. The Media Perspective
 // panel title adds 45. Desktop and mobile header search placeholders add 125 (#11544).
 // The "+ Add panels (N more)" footer bar label adds 54 (#11543). Extending the
-// Black Friday badge to "Black Friday Extended" adds 9.
-const SHELL_BUDGET_BYTES = 52 * 1024 + 379 + 413 + 61 + 492 + 80 + 49 + 10 + 47 + 36 + 75 + 128 + 381 + 23 + 45 + 125 + 54 + 9;
+// Black Friday badge to "Black Friday Extended" adds 9. C-LAB Geo Desk: the
+// required "Information only. Not investment advice" line in the meta
+// description and the {{appName}} brand placeholders add 100.
+const SHELL_BUDGET_BYTES = 52 * 1024 + 379 + 413 + 61 + 492 + 80 + 49 + 10 + 47 + 36 + 75 + 128 + 381 + 23 + 45 + 125 + 54 + 9 + 100;
 
 function tsFilesUnder(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

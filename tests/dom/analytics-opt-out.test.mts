@@ -4,7 +4,8 @@
  * the tracker script is not loaded on later page loads, and a flag that
  * arrived by cloud sync is honoured even before `umami.disabled` is written.
  */
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
 
 vi.mock('@/utils/after-paint', () => ({
   scheduleAfterFirstPaint: (fn: () => void) => fn(),
@@ -43,6 +44,31 @@ import {
 import { initVercelAnalytics } from '@/bootstrap/secondary-startup';
 import { renderPreferenceSection } from '@/services/preferences-content';
 import { CLOUD_SYNC_KEYS } from '@/utils/sync-keys';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "a choice made on this device ends the wait for the account's restore": 'analytics',
+  "clears a stale umami.disabled on a page load that starts opted in": 'analytics',
+  "does not load the tracker on a page load that starts opted out": 'analytics',
+  "holds Vercel Analytics for the same restore, so a restored opt-out drops its first pageview": 'analytics',
+  "holds an account that signs out before its restore and then signs back in": 'analytics',
+  "holds identity and events for an account that signs in after the page started signed out": 'analytics',
+  "holds the tracker until the signed-in account's preferences are restored": 'analytics',
+  "keeps a sign-in held and drops its queue when the restore fails": 'analytics',
+  "keeps holding a sign-in past the cap while its restore has not reported back": 'analytics',
+  "keeps the tracker off when the signed-in account's restore fails at page load": 'analytics',
+  "loads at once for a signed-out visitor": 'analytics',
+  "loads when cloud sync is off, since no account choice can arrive": 'analytics',
+  "makes the before-send hook cancel pageviews the tracker sends on its own": 'analytics',
+  "never loads the tracker when the restore brings back an opt-out": 'analytics',
+  "never sends an unrestored account's identity when it signs out after switching from a restored one": 'analytics',
+  "opting back in clears both flags and loads the tracker": 'analytics',
+  "sends the held identity once that account's restore reports no opt-out": 'analytics',
+  "stops waiting after the cap when auth never resolves": 'analytics',
+  "tracks the signed-out visitor again after an unrestored account signs out": 'analytics',
+  "turns the tracker back on when a restore brings an opt-in from another device": 'analytics',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 type BeforeSend = (type: string, payload: Record<string, unknown>) => unknown;
 type Umami = { track: ReturnType<typeof vi.fn>; identify: ReturnType<typeof vi.fn> };

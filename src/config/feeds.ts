@@ -2,6 +2,7 @@ import type { Feed } from '@/types';
 import { SITE_VARIANT } from './variant';
 import { rssProxyUrl } from '@/utils';
 import { mergeCanonicalFeeds } from './feed-resolution';
+import { isFeedSwitchedOff } from './clab-features';
 import {
   browserCategoryFeeds,
   browserIntelSources,
@@ -27,9 +28,22 @@ function proxied(feed: BrowserCatalogFeed): Feed {
   return { ...feed, url };
 }
 
+// C-LAB Geo Desk: names of catalog feeds switched off in /feature-flags.json.
+// Their curated metadata (outlet profiles, source geography) stays dormant.
+export const CLAB_SWITCHED_OFF_FEED_NAMES = new Set<string>();
+
+function keepFeed(f: BrowserCatalogFeed): boolean {
+  if (!isFeedSwitchedOff(f.name, typeof f.url === 'string' ? f.url : Object.values(f.url)[0])) return true;
+  CLAB_SWITCHED_OFF_FEED_NAMES.add(f.name);
+  return false;
+}
+
 function browserFeeds(edition: string): Record<string, Feed[]> {
   return Object.fromEntries(
-    Object.entries(browserCategoryFeeds(BROWSER_CATALOG, edition)).map(([category, feeds]) => [category, feeds.map(proxied)]),
+    Object.entries(browserCategoryFeeds(BROWSER_CATALOG, edition)).map(([category, feeds]) => [
+      category,
+      feeds.filter(keepFeed).map(proxied),
+    ]),
   );
 }
 
@@ -78,4 +92,4 @@ export const CANONICAL_FEEDS: Record<string, Feed[]> = mergeCanonicalFeeds([
   ON_DEMAND_FEEDS,
 ]);
 
-export const INTEL_SOURCES: Feed[] = browserIntelSources(BROWSER_CATALOG).map(proxied);
+export const INTEL_SOURCES: Feed[] = browserIntelSources(BROWSER_CATALOG).filter(keepFeed).map(proxied);

@@ -1323,7 +1323,9 @@ describe('marketing beforeSend — wallet JSON-RPC rejection (WORLDMONITOR-107)'
     const nestedSharedImports = marketingFirstPartySources()
       .filter((f) => f.rel.startsWith('shared/'))
       .flatMap((f) => [...f.code.matchAll(/(?:import|export).*from ['"](\.[^'"]+)['"]/g)]
-        .map((match) => `${f.rel}: ${match[1]}`));
+        .map((match) => `${f.rel}: ${match[1]}`))
+      // C-LAB Geo Desk: shared/i18n-engine.ts reads brand.config.json (data, no code).
+      .filter((entry) => !entry.endsWith('.json'));
     assert.deepEqual(nestedSharedImports, [],
       'shared leaves gained relative imports; make the source inventory recursive');
   });

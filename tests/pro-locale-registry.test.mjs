@@ -1,10 +1,20 @@
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PRO_ONLY_LOCALES } from '../scripts/translate-locales.mjs';
 import { nonDefaultLandingLocales } from '../shared/indexable-landing-locales.ts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "keeps pro and app Open Graph locale maps aligned with registered languages",
+  "registers the main app languages in the same order, then the landing-only languages",
+  "ships one parseable pro locale JSON file for every registered language",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'pro');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'pro');
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');

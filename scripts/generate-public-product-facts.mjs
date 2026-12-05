@@ -72,6 +72,10 @@ function emit(path, content) {
 }
 
 function transform(path, update) {
+  // C-LAB Geo Desk: upstream marketing/agent surfaces (pricing pages, llms
+  // briefs, agent cards for the hosted World Monitor service) were removed on
+  // purpose; skip a surface that is no longer in the tree instead of failing.
+  if (!existsSync(join(ROOT, path))) return;
   const current = read(path);
   emit(path, update(current));
 }
@@ -405,7 +409,13 @@ const RESTATED_FACT_VALUES = {
   crisisTrackers: readJson('scripts/shared/crawlable-crises.json').length,
 };
 
+// C-LAB Geo Desk: the fork's dashboard shell (index.html) no longer carries the
+// upstream marketing JSON-LD and inventory sentence, and the upstream MCP grant
+// page and llms briefs are removed, so there is no copy to restate there.
+const CLAB_RETIRED_FACT_SURFACES = new Set(['index.html', 'mcp-grant.html', 'public/llms.txt', 'public/llms-full.txt']);
+
 function restateFacts(path, source) {
+  if (CLAB_RETIRED_FACT_SURFACES.has(path)) return source;
   let result = source;
   for (const { pattern, occurrences, keys } of RESTATED_FACT_PHRASES.get(path) ?? []) {
     const found = result.match(pattern)?.length ?? 0;

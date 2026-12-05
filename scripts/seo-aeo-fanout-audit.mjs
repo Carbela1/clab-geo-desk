@@ -53,7 +53,7 @@ export const DEFAULT_DIR = 'docs/research/seo-ai-visibility/fanout';
 export const DEFAULT_QUERIES_PATH = 'docs/research/seo-ai-visibility/answerrank/inputs/queries.json';
 export const DEFAULT_PROFILE_PATH = 'docs/research/seo-ai-visibility/answerrank/inputs/profile.json';
 export const ANTHROPIC_MESSAGES_URL = 'https://api.anthropic.com/v1/messages';
-export const USER_AGENT = 'worldmonitor-aeo-fanout/1.0 (+https://www.worldmonitor.app)';
+export const USER_AGENT = 'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const BACKENDS = new Set(['anthropic-api', 'claude-cli']);

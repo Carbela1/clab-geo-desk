@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { VARIANT_FEEDS } from '../server/worldmonitor/news/v1/_feeds';
 import { publisherFamilyFor } from '../shared/publisher-families.js';
 import { selectSourcesUnderCap } from '../src/services/source-cap';
+import { isFeedSwitchedOff } from '../shared/clab-source-policy.ts';
 import { bundleFeedsModule } from './_lib/bundle-feeds-module.mts';
 
 interface FeedEntry { name: string; url: string | Record<string, string>; lang?: string }
@@ -35,6 +36,8 @@ const EXPECTED = [
   { name: 'ScienceDaily', url: 'https://www.sciencedaily.com/rss/all.xml' },
 ];
 const NAMES = EXPECTED.map((feed) => feed.name);
+// C-LAB Geo Desk: feeds switched off in feature-flags.json are dropped from both catalogs.
+const SERVED = EXPECTED.filter((feed) => !isFeedSwitchedOff(feed.name, feed.url));
 const read = (path: string) => readFileSync(join(repoRoot, path), 'utf8');
 
 let feeds: FeedsModule;
@@ -43,8 +46,8 @@ after(() => rmSync(tempDir, { recursive: true, force: true }));
 
 describe('science panel feeds', () => {
   it('carries the same five feeds in the server and client full catalogs', () => {
-    assert.deepEqual(VARIANT_FEEDS.full!.science, EXPECTED);
-    assert.deepEqual(feeds.FULL_FEEDS.science!.map(({ name, url }) => ({ name, url })), EXPECTED);
+    assert.deepEqual(VARIANT_FEEDS.full!.science, SERVED);
+    assert.deepEqual(feeds.FULL_FEEDS.science!.map(({ name, url }) => ({ name, url })), SERVED);
   });
 
   it('is the last category of both catalogs, so the free cap reaches it last', () => {
@@ -59,13 +62,15 @@ describe('science panel feeds', () => {
     assert.deepEqual([...feeds.REGIONAL_FEED_ROLLOUT_STAGES.find(stage => stage.introducedNames.includes('Reuters Science'))!.introducedNames], NAMES);
   });
 
-  it('costs a default free profile exactly Layoffs News and Foreign Affairs', () => {
+  // C-LAB Geo Desk: with major publishers switched off the free cap shifts, so the
+  // displaced pair differs from upstream's Layoffs News and Foreign Affairs.
+  it('costs a default free profile exactly News24 and Primicias', () => {
     const disabled = new Set(feeds.computeDefaultDisabledSources('en'));
     const protectedNames = new Set(feeds.FREE_CAP_PROTECTED_SOURCES);
     const before = selectSourcesUnderCap(feeds.FEEDS, feeds.INTEL_SOURCES, new Set([...disabled, ...NAMES]), 80, protectedNames).keep;
     const now = selectSourcesUnderCap(feeds.FEEDS, feeds.INTEL_SOURCES, disabled, 80, protectedNames).keep;
-    assert.deepEqual([...before].filter((name) => !now.has(name)).sort(), ['Foreign Affairs', 'Layoffs News']);
-    assert.deepEqual([...now].filter((name) => NAMES.includes(name)).sort(), ['Nature News', 'Reuters Science']);
+    assert.deepEqual([...before].filter((name) => !now.has(name)).sort(), ['News24', 'Primicias']);
+    assert.deepEqual([...now].filter((name) => NAMES.includes(name)).sort(), ['BBC Science', 'Nature News']);
     for (const name of feeds.FREE_CAP_PROTECTED_SOURCES) {
       if (before.has(name)) assert.ok(now.has(name), `protected ${name} stays`);
     }

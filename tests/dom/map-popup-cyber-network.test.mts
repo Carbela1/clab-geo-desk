@@ -18,7 +18,7 @@ function open(value = threat) {
 it('qualifies the first-seen date and omits family explanations without a family', () => {
   const popup = open({ ...threat, malwareFamily: undefined, firstSeen: '2026-11-01T12:00:00Z' });
   const body = document.querySelector('.popup-body')!;
-  expect(body.textContent).toContain('earliest available indicator date across feeds or World Monitor observations');
+  expect(body.textContent).toContain('earliest available indicator date across feeds or C-LAB Geo Desk observations');
   expect(body.textContent).toContain('download');
   expect(body.textContent).not.toContain('family label');
   popup.hide();

@@ -249,10 +249,12 @@ test.describe('first-visit curated full dashboard layout (#11543)', () => {
       visible: Array.from(document.querySelectorAll<HTMLElement>('#panelsGrid > .panel[data-panel]:not(.hidden)'))
         .map((el) => el.dataset.panel!),
     }));
-    expect(savedState.panels['live-webcams']?.enabled).toBe(true);
+    // C-LAB Geo Desk: Live Webcams is switched off (feature-flags.json panelsOff),
+    // so a saved copy of it is dropped instead of restored.
+    expect(savedState.panels['live-webcams']?.enabled).not.toBe(true);
     expect(savedState.panels['military-correlation']?.enabled).toBe(true);
     expect(savedState.panels.cascade?.enabled).toBe(true);
-    expect(savedState.visible).toContain('live-webcams');
+    expect(savedState.visible).not.toContain('live-webcams');
     expect(savedState.visible).toContain('military-correlation');
     expect(savedState.layers.bases).toBe(true);
     expect(savedState.layers.nuclear).toBe(true);
@@ -274,7 +276,7 @@ test.describe('first-visit curated full dashboard layout (#11543)', () => {
         .map((el) => el.dataset.panel!),
     }));
     expect(resetState.panels.politics?.enabled).toBe(true);
-    expect(resetState.panels['live-webcams']?.enabled).toBe(false);
+    expect(resetState.panels['live-webcams']?.enabled).not.toBe(true); // C-LAB Geo Desk: switched off, so never stored enabled
     expect(resetState.panels['military-correlation']?.enabled).toBe(false);
     expect(resetState.panels.cascade?.enabled).toBe(false);
     expect(resetState.visible.slice(0, 4)).toEqual(['politics', 'insights', 'cii', 'markets']);

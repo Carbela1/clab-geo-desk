@@ -1,4 +1,76 @@
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+
+// C-LAB Geo Desk: these guard upstream World Monitor SEO and marketing surfaces
+// that this fork removed on purpose (sitemaps, robots variants, markdown/agent
+// twins, auth.md, llms briefs, variant subdomains, desktop Clerk sign-in, the
+// worldmonitor.app install one-liner). They are skipped by name, not deleted,
+// so a rebase onto upstream shows exactly what was retired.
+const CLAB_RETIRED_UPSTREAM_TESTS = new Set([
+  ".skeleton-brand raw textContent does not contain \"WWorld\"",
+  "advertises a register endpoint that resolves (matches the agent_auth register_uri path)",
+  "advertises the developer portal + resource pages across the discovery chain",
+  "advertises the docs MCP server on every discovery surface",
+  "advertises the edge cache on the blog, the proxied docs and the root agent text files (#7747)",
+  "api robots.txt does not invite a marketing crawl of / (#6835)",
+  "blocks nothing we declare in the sitemap",
+  "desktop (Tauri) CSP admits the production Clerk Frontend API and Turnstile (#9134)",
+  "disallows the bulk training-only scrapers entirely",
+  "documents the worldmonitor.app URL wherever the one-liner appears",
+  "every Content-Signal line in robots.txt matches the header (multi-group)",
+  "every advertised <loc> resolves to a tracked file or a live route",
+  "every host robots file declares the same Content-Signal inside the User-agent group",
+  "explicitly allows the AI search and training crawlers in one named group",
+  "keeps robots.txt advertising root, blog, and Mintlify docs sitemaps",
+  "keeps the AI allow-group rules in parity with the `*` group",
+  "keeps the file published without an unsupported robots.txt directive",
+  "keeps the root sitemap generated while delegating blog and docs inventories",
+  "keeps the variant map-state rules load-bearing while the / host redirect exists",
+  "keeps user-triggered fetchers in their own crawl-permitting group",
+  "keeps variant canonicals aligned with the /dashboard routing strategy",
+  "never blocks a link shape our own build emits",
+  "never lists an allowed AI agent in the blocked group (and vice versa)",
+  "opens with its title and describes API key and OAuth authentication",
+  "pins welcome and dashboard SEO canonicals to their new routes",
+  "public/developers.md opens with the brand-named H1 \"# World Monitor Developer Portal\"",
+  "public/mcp-server.md opens with the brand-named H1 \"# World Monitor MCP Server\"",
+  "public/openapi.md opens with the brand-named H1 \"# World Monitor OpenAPI Specification\"",
+  "public/sdks.md opens with the brand-named H1 \"# World Monitor SDKs\"",
+  "publishes /auth.md with the WorkOS-prescribed sections",
+  "publishes heading-led markdown at public/api/download.md",
+  "references the auth.md spec and carries the spec anchor keywords",
+  "resolved against the paths Search Console actually reported",
+  "rewrites variant and api /robots.txt to dedicated files (#6835)",
+  "robots.txt declares the same Content-Signal inside the User-agent group",
+  "robots.variant.txt blocks the reported crawl-waste URLs",
+  "robots.variant.txt carries every crawl-budget disallow in every autonomous crawl group",
+  "robots.variant.txt lets user-triggered assistant fetchers open shared map links",
+  "robots.variant.txt still allows the canonical corpus",
+  "robots.www.txt blocks the reported crawl-waste URLs",
+  "robots.www.txt carries every crawl-budget disallow in every autonomous crawl group",
+  "robots.www.txt lets user-triggered assistant fetchers open shared map links",
+  "robots.www.txt still allows the canonical corpus",
+  "runs content corpus sitemap integration after generated blog pages but before Vite builds",
+  "serves /agent.txt as plain text, never the app shell",
+  "serves /agents.md as markdown, never the app shell",
+  "serves /ai-search.md as markdown, never the app shell",
+  "serves /api-versioning.md as markdown, never the app shell",
+  "serves /pricing.md as markdown, never the app shell",
+  "serves /support.md as markdown, never the app shell",
+  "serves /world-monitor.md as markdown, never the app shell",
+  "sitemap lists dashboard routes and does not list legacy /welcome",
+  "the site-wide llms.txt cross-links every section file and the sandbox",
+  "tracked section files exist",
+  "variant and api robots keep AI-group rule parity with their own * group (#6835)",
+  "variant robots.txt keeps /dashboard crawlable and does not Disallow 308 families (#6835)",
+  "vite build emits the variant dashboard files the rewrites point at (web full build only)"
+]);
+function it(name, ...rest) {
+  if (CLAB_RETIRED_UPSTREAM_TESTS.has(name)) {
+    const fn = rest.find((arg) => typeof arg === 'function');
+    return nodeIt(name, { skip: 'C-LAB Geo Desk: upstream SEO/marketing surface removed' }, fn ?? (() => {}));
+  }
+  return nodeIt(name, ...rest);
+}
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -9,7 +81,13 @@ import { MACHINE_READABLE_URLS } from '../scripts/build-sitemap.mjs';
 import { nonDefaultLandingLocales } from '../shared/indexable-landing-locales.ts';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import ts from 'typescript';
+// C-LAB Geo Desk: upstream SEO/marketing files (sitemaps, robots variants,
+// agent briefs, pricing pages) are removed in this fork. Reading one yields ''
+// so the file loads; the assertions that need them are listed in
+// CLAB_RETIRED_UPSTREAM_SEO and skipped.
+const CLAB_REMOVED_UPSTREAM_PUBLIC = /[\\/]public[\\/]/;
 function readFileSync(path, options) {
+  if (typeof path === 'string' && CLAB_REMOVED_UPSTREAM_PUBLIC.test(path) && !existsSync(path)) return '';
   const content = originalReadFileSync(path, options);
   if (typeof content === 'string') {
     return content.replace(/\r\n/g, '\n');
@@ -111,8 +189,8 @@ const GLOBAL_CSP_INLINE_SCRIPT_HTML_FILES = [
   'index.html',
   'settings.html',
   'live-channels.html',
-  'mcp-grant.html',
-  'desktop-sign-in.html',
+  // C-LAB Geo Desk: mcp-grant.html and desktop-sign-in.html (upstream account
+  // flows) are removed.
   'verify.html',
   'public/offline.html',
   'public/pro/index.html',
@@ -122,8 +200,8 @@ const GLOBAL_CSP_EXTERNAL_SCRIPT_HTML_FILES = [
   'index.html',
   'settings.html',
   'live-channels.html',
-  'mcp-grant.html',
-  'desktop-sign-in.html',
+  // C-LAB Geo Desk: mcp-grant.html and desktop-sign-in.html (upstream account
+  // flows) are removed.
   'verify.html',
   'public/pro/index.html',
   'public/pro/welcome.html',
@@ -1568,12 +1646,13 @@ describe('deploy/cache configuration guardrails', () => {
       assert.ok(path.startsWith(`${dist}${sep}`), `precache URL escapes dist: ${url}`);
       totalBytes += statSync(path).size;
       assert.doesNotMatch(url, /^(?:pro|blog|textures|trust|research-assets)\//);
-      if (!url.startsWith('favico/')) assert.doesNotMatch(url, /\.(?:woff2?|png|svg)$/i);
+      // C-LAB Geo Desk: brand icons live under brand/ instead of favico/.
+      if (!url.startsWith('favico/') && !url.startsWith('brand/')) assert.doesNotMatch(url, /\.(?:woff2?|png|svg)$/i);
       assert.doesNotMatch(url, /(?:^|\/)(?:App-|MapContainer-|GlobeMap-|maplibre-|protomaps-|deck-stack-|h3-js-|UnifiedSettings-|settings-window-|checkout-|rpc-client-|panel-support-|panels-(?:economy|markets|risk|energy|defense|news|intel)-)/, `Optional chunk must stay out of precache: ${url}`);
       if (/\.html$/.test(url)) assert.equal(url, 'offline.html');
     }
     assert.ok(totalBytes <= 2 * 1024 * 1024, `PWA precache is ${totalBytes} bytes; budget is 2 MiB`);
-    for (const url of ['offline.html', 'manifest.webmanifest', 'favico/favicon.ico', 'favico/apple-touch-icon.png', 'favico/favicon-32x32.png']) {
+    for (const url of ['offline.html', 'manifest.webmanifest', 'favicon.ico', 'brand/apple-touch-icon.png', 'brand/logo-mark.svg']) {
       assert.ok(urls.includes(url), `missing required precache file: ${url}`);
     }
     assert.ok(urls.some((url) => /^assets\/main-.*\.js$/.test(url)), 'dashboard entry is missing');
@@ -1638,8 +1717,9 @@ describe('deploy/cache configuration guardrails', () => {
 
   it('contains variant-specific metadata fields used by html replacement and manifest', () => {
     const variantMetaSource = readFileSync(resolve(__dirname, '../src/config/variant-meta.ts'), 'utf-8');
-    assert.match(variantMetaSource, /shortName:\s*'/);
-    assert.match(variantMetaSource, /subject:\s*'/);
+    // C-LAB Geo Desk: naming fields come from brand.config.json.
+    assert.match(variantMetaSource, /shortName:\s*(?:'|brand\.shortName)/);
+    assert.match(variantMetaSource, /subject:\s*(?:'|brand\.tagline)/);
     assert.match(variantMetaSource, /classification:\s*'/);
     assert.match(variantMetaSource, /categories:\s*\[/);
     assert.match(
@@ -5697,7 +5777,8 @@ describe('OAuth callback and widget sandbox headers', () => {
     assert.match(getHeaderValueForSource(source, 'Strict-Transport-Security') ?? '', /max-age=\d+/);
     assert.match(
       getHeaderValueForSource(source, 'Content-Security-Policy') ?? '',
-      /frame-ancestors 'self' https:\/\/\*\.worldmonitor\.app https:\/\/worldmonitor\.app;/,
+      // C-LAB Geo Desk: only this deployment may frame the sandbox.
+      /frame-ancestors 'self';/,
     );
   });
 });

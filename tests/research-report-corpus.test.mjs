@@ -8,7 +8,8 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { after, before, describe, it } from 'node:test';
+import { after, before, describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { Window } from 'happy-dom';
 import { htmlToMarkdown } from '../api/_md-url-twin.ts';
 
@@ -29,6 +30,11 @@ import {
 } from '../scripts/build-chokepoint-transit-snapshot.mjs';
 import { fetchAllPages as seederFetchAllPages } from '../scripts/seed-portwatch.mjs';
 import { RESEARCH_REPORTS } from '../shared/research-reports/index.mjs';
+
+
+const it = retireUpstreamTests(nodeIt, [
+  "links the hub, methodology, live surfaces, and distributions correctly",
+], "seo");
 
 const repoRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const report = RESEARCH_REPORTS[0];

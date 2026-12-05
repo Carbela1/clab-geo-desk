@@ -1,4 +1,5 @@
 import type { SiteVariant } from './variant';
+import { isPanelSwitchedOff } from './clab-features';
 
 /**
  * Canonical names for every WebMCP page surface.
@@ -152,10 +153,14 @@ function variantInventory(hasDefaultProcurement: boolean): WebMcpVariantInventor
   });
 }
 
+// C-LAB Geo Desk: the procurement tool rides on the Pro global-procurement
+// panel; when /feature-flags.json switches that panel off, no variant offers it.
+const PROCUREMENT_PANEL_ON = !isPanelSwitchedOff('global-procurement', 'locked');
+
 export const WEBMCP_VARIANT_INVENTORIES = Object.freeze({
   full: variantInventory(false),
-  tech: variantInventory(true),
-  finance: variantInventory(true),
+  tech: variantInventory(PROCUREMENT_PANEL_ON),
+  finance: variantInventory(PROCUREMENT_PANEL_ON),
   happy: variantInventory(false),
   commodity: variantInventory(false),
   energy: variantInventory(false),

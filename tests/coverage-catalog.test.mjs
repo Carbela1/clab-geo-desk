@@ -19,7 +19,7 @@ import {
   PANEL_DESCRIPTIONS_PATH,
   tooltipText,
 } from '../scripts/build-coverage-catalog.mjs';
-import { ALL_PANELS } from '../src/config/panels.ts';
+import { ALL_PANELS, UPSTREAM_PANEL_IDS } from '../src/config/panels.ts';
 import { getCompleteLayerCatalogKeys } from '../src/config/map-layer-definitions.ts';
 import { TOOL_REGISTRY } from '../api/mcp/registry/index.ts';
 
@@ -187,6 +187,6 @@ describe('coverage catalog page', () => {
 
   it('keeps written descriptions for panels that exist', () => {
     const written = JSON.parse(readFileSync(join(repoRoot, PANEL_DESCRIPTIONS_PATH), 'utf8'));
-    assert.doesNotThrow(() => assertWrittenDescriptionsTargetPanels(written, ALL_PANELS));
+    assert.doesNotThrow(() => assertWrittenDescriptionsTargetPanels(written, ALL_PANELS, UPSTREAM_PANEL_IDS));
   });
 });

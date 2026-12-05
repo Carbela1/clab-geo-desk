@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 /**
  * www /desktop-sign-in bootstrap. The flow logic lives in
  * services/desktop-sign-in-page.ts; this file wires it to the DOM and Clerk.
@@ -93,11 +94,11 @@ el('continueButton').addEventListener('click', async () => {
     } else {
       error.textContent = outcome.kind === 'failed' && outcome.status === 429
         ? 'Too many attempts. Wait a few minutes, then try again.'
-        : 'Could not reach World Monitor. Try again in a moment.';
+        : 'Could not reach ' + PRODUCT_NAME + '. Try again in a moment.';
       error.hidden = false;
     }
   } catch {
-    error.textContent = 'Could not reach World Monitor. Try again in a moment.';
+    error.textContent = 'Could not reach ' + PRODUCT_NAME + '. Try again in a moment.';
     error.hidden = false;
   }
   button.disabled = false;

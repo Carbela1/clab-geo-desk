@@ -3,12 +3,23 @@ import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { after, before, describe, it } from 'node:test';
+import { after, before, describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { fileURLToPath } from 'node:url';
 
 import YAML from 'yaml';
 
 import { WEB_DASHBOARD_VARIANTS } from '../src/config/variant-dashboard-html.ts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_FILE_RETIRED = true; // every suite in this file is listed below
+const CLAB_RETIRED = [
+  "IndexNow published inventory (#8071)",
+  "IndexNow root-index indirection",
+  "IndexNow submission",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'seo');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'seo');
 
 /**
  * The web-served variant registry, which is what the app actually deploys — not
@@ -42,6 +53,9 @@ const importFetchCalls = [];
 let indexNow;
 
 before(async () => {
+  // C-LAB Geo Desk: every suite below is retired (no sitemap or IndexNow on
+  // this fork), so do not import the upstream submitter at all.
+  if (CLAB_FILE_RETIRED) return;
   globalThis.fetch = async (url, init) => {
     importFetchCalls.push({ url: String(url), init });
     return new Response(null, { status: 200 });

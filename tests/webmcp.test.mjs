@@ -306,7 +306,7 @@ describe('webmcp.ts: current API contract', () => {
       'embed.html',
       'settings.html',
       'live-channels.html',
-      'mcp-grant.html',
+      // C-LAB Geo Desk: mcp-grant.html (upstream MCP account grant) is removed.
       'pro-test/welcome.html',
     ]) {
       const html = readFileSync(resolve(ROOT, htmlPath), 'utf-8');
@@ -1702,7 +1702,7 @@ describe('webmcp.ts: current API contract', () => {
       ok: false,
       status: 'denied',
       reason: 'target_cancellation_unsupported',
-      message: 'This browser cannot cancel work already running in the page, so World Monitor '
+      message: 'This browser cannot cancel work already running in the page, so C-LAB Geo Desk '
         + 'will not run tools whose effects can outlive cancellation. Read-only and '
         + 'reversible view-state dashboard tools still work.',
     };
@@ -1926,7 +1926,7 @@ describe('webmcp.ts: native tool execution and telemetry', () => {
     await assert.rejects(
       tool.execute({}),
       (error) => error.name === 'WebMcpToolError'
-        && error.message === 'World Monitor could not open search.'
+        && error.message === 'C-LAB Geo Desk could not open search.'
         && !error.message.includes('secret'),
     );
     assert.deepEqual(events, [{

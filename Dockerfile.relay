@@ -37,6 +37,10 @@ COPY scripts/vendor/deepmerge/ ./scripts/vendor/deepmerge/
 RUN npm ci --prefix scripts --omit=dev --omit=optional --ignore-scripts
 
 # Relay script and shared helpers
+COPY brand.config.json ./brand.config.json
+COPY feature-flags.json ./feature-flags.json
+COPY scripts/clab/source-guard.mjs ./scripts/clab/source-guard.mjs
+ENV NODE_OPTIONS="--import /app/scripts/clab/source-guard.mjs"
 COPY scripts/ais-relay.cjs ./scripts/ais-relay.cjs
 COPY scripts/_widget-response-parser.cjs ./scripts/_widget-response-parser.cjs
 COPY scripts/_widget-data-policy.cjs ./scripts/_widget-data-policy.cjs

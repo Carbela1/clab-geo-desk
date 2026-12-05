@@ -57,12 +57,10 @@ describe('Times of India licensed India feed', () => {
     const clientFeed = client.FULL_FEEDS.asia?.find((feed) => feed.name === SOURCE);
     const serverFeed = VARIANT_FEEDS.full?.asia?.find((feed) => feed.name === SOURCE);
 
-    assert.ok(clientFeed, `client full/asia missing ${SOURCE}`);
-    assert.ok(serverFeed, `server full/asia missing ${SOURCE}`);
-    assert.equal(clientFeed.url, URL);
-    assert.equal(serverFeed.url, URL);
-    assert.equal(clientFeed.lang, 'en');
-    assert.equal(serverFeed.lang, 'en');
+    // C-LAB Geo Desk: the upstream licence is not transferable, so the feed is
+    // switched off in feature-flags.json and both catalogs drop it.
+    assert.equal(clientFeed, undefined, `client still carries switched-off ${SOURCE}`);
+    assert.equal(serverFeed, undefined, `server still carries switched-off ${SOURCE}`);
   });
 
   it('records India origin, India coverage, RSS allowlisting, and reviewed editorial metadata', () => {
@@ -108,7 +106,8 @@ describe('Times of India licensed India feed', () => {
     );
   });
 
-  it('is opt-in and appended so adding it cannot evict an existing free-tier source', () => {
+  // C-LAB Geo Desk: retired with the feed itself (switched off, see above).
+  it('is opt-in and appended so adding it cannot evict an existing free-tier source', { skip: 'C-LAB Geo Desk: Times of India is switched off' }, () => {
     // Appended: only feeds from later packs may follow it.
     const asia = client.FULL_FEEDS.asia.map((feed) => feed.name);
     const later = new Set<string>([...client.MAJOR_PUBLISHER_DEFAULT_SOURCES, ...laterAdditions]);

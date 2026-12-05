@@ -9,6 +9,9 @@ const root = new URL('../', import.meta.url);
 const config = readFileSync(new URL('vite.config.ts', root), 'utf8');
 // Shortcuts carry their own one-line `icons: [...]`; the manifest list is the
 // multi-line array.
+// C-LAB Geo Desk: maskable icons sit on the brand theme background.
+const themeBg = JSON.parse(readFileSync(new URL('src/theme/theme.json', root), 'utf8')).colors.dark.bg;
+const [bgR, bgG, bgB] = [1, 3, 5].map((i) => parseInt(themeBg.slice(i, i + 2), 16));
 const icons = vm.runInNewContext(config.match(/icons: (\[\n[\s\S]*?\n\s*\]),/)[1]);
 
 it('advertises real PNGs at every install size with separate maskable assets', async () => {
@@ -38,7 +41,7 @@ it('keeps maskable artwork inside the central 80% circle on an opaque theme back
       for (let x = 0; x < info.width; x++) {
         const offset = (y * info.width + x) * 4;
         assert.equal(data[offset + 3], 255, `${icon.src}: transparent pixel`);
-        const background = data[offset] === 10 && data[offset + 1] === 15 && data[offset + 2] === 10;
+        const background = data[offset] === bgR && data[offset + 1] === bgG && data[offset + 2] === bgB;
         if (!background) artworkPixels++;
         if (Math.hypot(x + 0.5 - info.width / 2, y + 0.5 - info.height / 2) > info.width * 0.4) {
           assert.ok(background, `${icon.src}: artwork outside safe circle at ${x},${y}`);

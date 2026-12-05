@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = 'koala73/worldmonitor';
-const USER_AGENT = 'WorldMonitor-build/1.0 (+https://www.worldmonitor.app)';
+const USER_AGENT = 'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)';
 
 export function snapshotPathFor(outputDir, today) {
   return join(outputDir, `github-stars-${today}.json`);

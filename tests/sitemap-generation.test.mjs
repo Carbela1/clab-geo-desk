@@ -4,7 +4,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { XMLValidator } from 'fast-xml-parser';
 
 import {
@@ -21,6 +22,15 @@ import {
 } from '../scripts/build-sitemap.mjs';
 import { INDEXABLE_LANDING_LOCALES, landingHreflangCluster } from '../shared/indexable-landing-locales.ts';
 import { gitFileLastmod } from '../scripts/build-crawlable-corpus.mjs';
+
+
+const it = retireUpstreamTests(nodeIt, [
+  "generates byte-identical canonical entries from static owners and corpus page metadata",
+  "dates landing routes from the page-declared lastmod, other routes from Git",
+  "requires the exact Country Instability Index route in a complete corpus",
+  "commits a sitemap that names only HTML pages (#8608)",
+  "keeps the committed artifact generated and robots ownership exact",
+], "seo");
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const gitLocalEnvVars = execFileSync('git', ['rev-parse', '--local-env-vars'], {
