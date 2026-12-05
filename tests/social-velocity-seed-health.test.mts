@@ -38,7 +38,7 @@ function harness(options: Options = {}) {
   const calls: Array<{ op: string; key: string; value?: unknown; ttl?: number }> = [];
   const timers: number[] = [];
   const seed = runInNewContext(`${region}\nseedSocialVelocity`, {
-    URL, Date, console: { log() {}, warn() {}, error() {} },
+    BRAND: JSON.parse(readFileSync(new URL('../brand.config.json', import.meta.url), 'utf8')), URL, Date, console: { log() {}, warn() {}, error() {} },
     setTimeout: (fn: () => void, ms: number) => { if (ms === 500) fn(); else timers.push(ms); return 1; },
     clearTimeout() {},
     fetchRedditHotListing: options.listing ?? (async () => ({ ok: true, posts: [goodPost] })),
