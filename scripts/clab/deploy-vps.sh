@@ -109,7 +109,9 @@ npm ci --no-audit --no-fund --loglevel=error
 
 log "Seeders: cron every 30 min (first run in background)"
 CRON_LINE="*/30 * * * * cd $APP_DIR && ./scripts/run-seeders.sh >> /var/log/clab-seeders.log 2>&1"
-( crontab -l 2>/dev/null | grep -v 'run-seeders.sh'; echo "PATH=/usr/local/bin:/usr/bin:/bin"; echo "$CRON_LINE" ) | awk '!seen[$0]++' | crontab -
+# Fresh server: root has no crontab, so `crontab -l` and grep both exit 1; with pipefail that
+# aborted the installer here. Tolerate the empty case.
+( { crontab -l 2>/dev/null || true; } | { grep -v 'run-seeders.sh' || true; }; echo "PATH=/usr/local/bin:/usr/bin:/bin"; echo "$CRON_LINE" ) | awk '!seen[$0]++' | crontab -
 nohup ./scripts/run-seeders.sh >> /var/log/clab-seeders.log 2>&1 &
 
 log "Health"
