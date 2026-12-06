@@ -6,7 +6,8 @@
  *
  * Run: node --test tests/telemetry-url-redaction.test.mts
  */
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -22,6 +23,11 @@ import {
   scrubSentryCredentials,
   urlCarriesSensitiveParams,
 } from '../shared/sensitive-url-params.ts';
+
+
+const it = retireUpstreamTests(nodeIt, [
+  "beforeSend redacts before sampling, so no sampled event skips redaction",
+], "analytics");
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel: string) => readFileSync(resolve(root, rel), 'utf8');

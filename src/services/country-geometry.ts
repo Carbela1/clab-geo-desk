@@ -25,7 +25,7 @@ const COUNTRY_GEOJSON_TIMEOUT_MS = 15_000;
  * `||`, not `??`: an unset Docker build arg arrives as '', which must keep the default.
  */
 const COUNTRY_OVERRIDES_URL = (typeof import.meta.env !== 'undefined' ? import.meta.env.VITE_COUNTRY_OVERRIDES_URL : undefined)
-  || 'https://maps.worldmonitor.app/country-boundary-overrides.geojson';
+  || '/data/country-boundary-overrides.geojson'; // bundled copy, same origin
 const COUNTRY_OVERRIDE_TIMEOUT_MS = 3_000;
 
 /**

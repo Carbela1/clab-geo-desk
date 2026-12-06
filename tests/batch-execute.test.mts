@@ -163,7 +163,7 @@ describe('executeBatch handler', () => {
     await executeBatch(makeCtx(), { operations: [{ id: 'a', path: '/api/market/v1/get-fear-greed-index' }] });
 
     const sent = new Headers(calls[0]!.init.headers as HeadersInit);
-    assert.match(sent.get('user-agent') ?? '', /WorldMonitor-Batch/);
+    assert.match(sent.get('user-agent') ?? '', /CLabGeoDesk/);
   });
 
   it('rejects non-RPC and cross-origin paths per-operation without fetching', async () => {

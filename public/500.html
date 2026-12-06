@@ -4,73 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Server error — World Monitor</title>
+  <title>Server error — C-LAB Geo Desk</title>
+  <link rel="icon" href="/favicon.ico">
   <style>
-    :root { color-scheme: dark; --bg: #050807; --panel: #0c1210; --text: #eef8f0; --muted: #a8b8ad; --line: #1b2b22; --accent: #4ade80; }
+    :root { color-scheme: dark; --bg: #0b0d10; --panel: #15191e; --text: #e6e8eb; --muted: #c4c8ce; --line: #2a3038; --accent: #2f6fed; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-    header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-    header { padding-top: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-    nav { display: flex; gap: 4px 18px; flex-wrap: wrap; font-size: 14px; }
-    nav a { display: inline-flex; align-items: center; min-height: 44px; }
-    nav .home { color: var(--text); font-weight: 700; margin-right: auto; }
-    main { padding-top: 48px; padding-bottom: 56px; }
-    .eyebrow { margin: 0 0 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; font-weight: 700; }
-    h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.01em; }
-    .lede { margin: 0; max-width: 640px; color: var(--muted); font-size: 18px; }
-    .actions { display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; margin-top: 28px; }
-    .cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 12px 18px; border-radius: 8px; background: var(--accent); color: #04170c; font-weight: 700; font-size: 15px; }
-    .cta:hover { text-decoration: none; filter: brightness(1.08); }
-    .secondary { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
-    h2 { margin: 48px 0 0; font-size: 14px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; }
-    .card { display: grid; gap: 4px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
-    .card strong { color: var(--text); font-size: 16px; }
-    .card span { color: var(--muted); font-size: 14px; }
-    footer { border-top: 1px solid var(--line); padding-top: 20px; padding-bottom: 28px; color: var(--muted); font-size: 14px; }
-    footer p { margin: 0; }
-    @media (max-width: 420px) { nav { gap: 0 11px; font-size: 13px; } }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans Hebrew', 'Rubik', Arial, sans-serif; line-height: 1.55; }
+    a { color: var(--accent); }
+    header, main, footer { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; }
+    header img { width: 24px; height: 24px; border-radius: 4px; }
+    header a { color: var(--text); font-weight: 700; text-decoration: none; }
+    main { flex: 1; padding-top: 56px; padding-bottom: 56px; }
+    .eyebrow { margin: 0 0 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; font-weight: 700; }
+    h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; margin: 0 0 16px; }
+    .lede { margin: 0; max-width: 620px; color: var(--muted); font-size: 17px; }
+    .cta { display: inline-block; margin-top: 28px; padding: 12px 18px; border-radius: 8px; background: var(--accent); color: #ffffff; font-weight: 700; text-decoration: none; }
+    footer { border-top: 1px solid var(--line); padding-top: 12px; padding-bottom: 16px; color: var(--muted); font-size: 12px; text-align: center; }
+    footer p { margin: 2px 0; }
+    .he { margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
   </style>
 </head>
 <body>
-  <header>
-    <nav aria-label="Primary">
-      <a class="home" href="/">World Monitor</a>
-      <a href="/dashboard">Dashboard</a>
-      <a href="/countries/">Countries</a>
-      <a href="/crises/">Crises</a>
-      <a href="https://www.worldmonitor.app/docs/documentation">Docs</a>
-    </nav>
-  </header>
+  <header><img src="/brand/logo-mark.svg" alt=""><a href="/">C-LAB Geo Desk</a></header>
   <main>
+    <section lang="he" dir="rtl" class="he">
+      <p class="eyebrow">500 · שגיאת שרת</p>
+      <h1>משהו השתבש אצלנו</h1>
+      <p class="lede">השרת נתקל בשגיאה לא צפויה. בדרך כלל זה זמני, נסו שוב בעוד רגע.</p>
+      <a class="cta" href="/">לפתיחת הלוח</a>
+    </section>
+    <section lang="en">
     <p class="eyebrow">500 · Server error</p>
     <h1>Something went wrong on our side</h1>
-    <p class="lede">The server hit an unexpected error while handling this request. It’s usually temporary — trying again in a moment often works.</p>
-    <div class="actions">
-      <a class="cta" href="/dashboard">Open the live dashboard <span aria-hidden="true">→</span></a>
-      <a class="secondary" href="https://www.worldmonitor.app/">World Monitor homepage</a>
-    </div>
-    <h2>What you can do</h2>
-    <div class="grid">
-    <div class="card">
-      <strong>Wait a moment, then retry</strong>
-      <span>Most server errors clear on their own within a minute.</span>
-    </div>
-    <div class="card">
-      <strong>Self-hosting World Monitor?</strong>
-      <span>Check the container logs — the API sidecar may be down or restarting.</span>
-    </div>
-    <div class="card">
-      <strong>Still failing?</strong>
-      <span><a href="https://status.worldmonitor.app">Check system status</a> for known incidents.</span>
-    </div>
-    </div>
+    <p class="lede">The server hit an unexpected error. It is usually temporary; try again in a moment.</p>
+    <a class="cta" href="/">Open the dashboard</a>
+    </section>
   </main>
-  <footer>
-    <p>Keeps happening? <a href="https://www.worldmonitor.app/docs/support">Tell us what broke</a> so we can fix it.</p>
+  <footer class="clab-footer">
+    <p>&copy; 2026 <a href="https://clabdesk.com">CLABDESK.COM</a> · Built on the open-source <a href="https://github.com/koala73/worldmonitor">World Monitor</a> project · AGPL-3.0 · <a href="https://github.com/Carbela1/clab-geo-desk">Source code</a></p>
+    <p><span lang="he" dir="rtl">המידע לצורכי מידע בלבד ואינו מהווה ייעוץ השקעות או המלצה</span> · <span lang="en">Information only. Not investment advice or a recommendation.</span></p>
   </footer>
 </body>
 </html>

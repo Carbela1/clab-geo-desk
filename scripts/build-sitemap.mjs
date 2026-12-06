@@ -547,6 +547,12 @@ export function buildSitemap({
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  // C-LAB Geo Desk: the upstream World Monitor sitemaps (worldmonitor.app URLs)
+  // are removed in this fork; do not regenerate them.
+  if (!existsSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'sitemap-main.xml'))) {
+    console.log('[sitemap] skipped: upstream sitemaps are not part of this fork');
+    process.exit(0);
+  }
   try {
     const check = process.argv.slice(2).includes('--check');
     const { entries, members, changed } = buildSitemap({ check });

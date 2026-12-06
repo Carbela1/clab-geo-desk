@@ -1,4 +1,8 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test as upstreamTest, type Page } from '@playwright/test';
+import { retireUpstreamTests } from './_lib/clab-retired';
+
+// C-LAB Geo Desk: the Live Webcams panel is switched off (feature-flags.json panelsOff), so every test here is retired ('*' matches every title).
+const test = retireUpstreamTests(upstreamTest, { '*': 'switchedOff' });
 
 // Live Webcams stay click-to-play (#10218: they were most of the live-media
 // cost). Before play, each tile was a dark-red box with a small outlined

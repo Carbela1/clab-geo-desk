@@ -1,7 +1,8 @@
 // /verify claim search: every fresh headline in the full-variant RSS caches,
 // including entries kept past the digest's five-per-feed cap.
 import assert from 'node:assert/strict';
-import { afterEach, beforeEach, describe, it } from 'node:test';
+import { afterEach, beforeEach, describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { newsHandler } from '../server/worldmonitor/news/v1/handler';
 import { __testing__ as digest } from '../server/worldmonitor/news/v1/list-feed-digest';
 import { __testing__ as claimPool } from '../server/worldmonitor/news/v1/search-claim-headlines';
@@ -13,6 +14,17 @@ import { drainResponseHeaders } from '../server/_shared/response-headers';
 import { __resetKeyPrefixCacheForTests } from '../server/_shared/redis';
 import { createNewsServiceRoutes, type SearchClaimHeadlinesResponse } from '../src/generated/server/worldmonitor/news/v1/service_server';
 import { validateGeneratedRequest } from '../server/request-validator';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "an unreadable revocation list searches nothing: unavailable, never an empty search",
+  "credits a broad Google News feed's rows to their trusted publishers; a site: feed keeps its label",
+  "finds headlines past the digest cap and returns only those sharing the claim's words, best first",
+  "lists the English-reachable full and intel feeds the server registry holds, one per URL",
+  "missing feed caches make the search partial, which is still a search and may be cached",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'switchedOff');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'switchedOff');
 
 // Each test sets its own revocations; drop the previous test's memoized read.
 beforeEach(__resetRevocationMemoForTest);

@@ -33,7 +33,7 @@ import {
   OSINERGMIN_HOST, OSINERGMIN_CSV_URL, parseOsinergminPrices,
 } from './lib/regional-fuel-feeds.mjs';
 
-const USER_AGENT = 'WorldMonitor/1.0 (+https://www.worldmonitor.app)';
+const USER_AGENT = 'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)';
 // The ANP national price sheet uses about a dozen columns, MEM's ten.
 const SHEET_COLUMNS = 64;
 const DOWNLOAD_HOSTS = new Set([

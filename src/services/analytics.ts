@@ -77,9 +77,10 @@ export type {
   CheckoutSurface,
 } from '../../shared/checkout-attribution';
 
-const UMAMI_SCRIPT_SRC = 'https://abacus.worldmonitor.app/script.js';
-const UMAMI_COLLECTOR_ENDPOINT = new URL('/api/send', UMAMI_SCRIPT_SRC).href;
-const UMAMI_WEBSITE_ID = 'e8800335-c853-46a8-8497-c993ed2f58bc';
+// C-LAB Geo Desk: upstream analytics removed. No script, collector or website ID.
+const UMAMI_SCRIPT_SRC = '';
+const UMAMI_COLLECTOR_ENDPOINT = '';
+const UMAMI_WEBSITE_ID = '';
 // data-domains is temporarily reduced to the worldmonitor.app hosts + happy
 // while upstream Umami issue #4183 (https://github.com/umami-software/umami/issues/4183)
 // is open — v3.1.0 has a race in prisma.sessionData.updateMany() that returns HTTP 500
@@ -98,7 +99,7 @@ const UMAMI_WEBSITE_ID = 'e8800335-c853-46a8-8497-c993ed2f58bc';
 // tracker self-disabled there. Upstream #4183 still drops 4-8% of /api/send
 // on affected hosts — accepted noise; durable checkout markers already
 // tolerate collector failures. tech/commodity stay out until #4183 ships.
-const UMAMI_DOMAINS = 'worldmonitor.app,www.worldmonitor.app,happy.worldmonitor.app,finance.worldmonitor.app';
+const UMAMI_DOMAINS = '';
 const UMAMI_QUEUE_LIMIT = 50;
 
 /**
@@ -771,6 +772,7 @@ function flushPendingUmamiCalls(): void {
 }
 
 function loadUmamiScript(): void {
+  if (!UMAMI_SCRIPT_SRC) return;
   if (umamiLoadStarted || typeof document === 'undefined') return;
   if (accountRestoreGateEnabled && !accountRestoreGateOpen) {
     umamiLoadDeferred = true;
@@ -865,7 +867,7 @@ export function trackContentHandoff(): void {
  * script off the page (#11477). Read per call so tests can stub the env.
  */
 function isAnalyticsBuildEnabled(): boolean {
-  return typeof import.meta.env === 'undefined' || import.meta.env.VITE_ANALYTICS_ENABLED !== 'false';
+  return false; // C-LAB Geo Desk: analytics/telemetry permanently off
 }
 
 // ---------------------------------------------------------------------------

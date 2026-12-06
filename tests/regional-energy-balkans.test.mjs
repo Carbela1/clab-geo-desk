@@ -171,7 +171,7 @@ describe('MEPSO North Macedonia daily energy report', () => {
 });
 
 describe('Balkan grid feeds through the regional source', () => {
-  const ua = options => assert.match(options.headers['User-Agent'], /^WorldMonitor\/1\.0/);
+  const ua = options => assert.match(options.headers['User-Agent'], /^CLabGeoDesk\/1\.0/);
 
   it('registers the three feeds', () => {
     assert.deepEqual(['ems', 'nosbih', 'mepso'].map(id => feeds.find(f => f.id === id)?.countryCode), ['RS', 'BA', 'MK']);

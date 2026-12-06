@@ -2,6 +2,7 @@
 // from it bundles the whole catalog JSON into the digest and MCP functions.
 import { SERVER_NEWS_CATALOG } from '../../../../shared/news-catalog.server.generated';
 import { hashString } from '../../../_shared/hash';
+import { isFeedSwitchedOff } from '../../../../shared/clab-source-policy';
 
 export interface ServerFeed {
   name: string;
@@ -78,9 +79,15 @@ export function orderServerFeedEntries<T extends {
 
 // Feeds are declared once in shared/news-catalog.json; these are its server
 // view, in server order.
-export const VARIANT_FEEDS: Record<string, Record<string, ServerFeed[]>> = SERVER_NEWS_CATALOG.variantFeeds;
+// C-LAB Geo Desk: publishers switched off in /feature-flags.json are dropped here.
+export const VARIANT_FEEDS: Record<string, Record<string, ServerFeed[]>> = Object.fromEntries(
+  Object.entries(SERVER_NEWS_CATALOG.variantFeeds as Record<string, Record<string, ServerFeed[]>>).map(([variant, cats]) => [
+    variant,
+    Object.fromEntries(Object.entries(cats).map(([cat, feeds]) => [cat, feeds.filter((f) => !isFeedSwitchedOff(f.name, f.url))])),
+  ]),
+);
 
-export const INTEL_SOURCES: ServerFeed[] = SERVER_NEWS_CATALOG.intelSources;
+export const INTEL_SOURCES: ServerFeed[] = (SERVER_NEWS_CATALOG.intelSources as ServerFeed[]).filter((f) => !isFeedSwitchedOff(f.name, f.url));
 
 /** Every edition the digest builds. Derived from the catalog layout. */
 export const SERVER_EDITIONS: readonly string[] = SERVER_NEWS_CATALOG.editions;

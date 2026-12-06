@@ -1,5 +1,11 @@
-import { expect, test, type Page, type Route } from '@playwright/test';
+import { expect, test as upstreamTest, type Page, type Route } from '@playwright/test';
+import { retireUpstreamTests } from './_lib/clab-retired';
 import { evidenceScreenshot } from './evidence-screenshot';
+
+// C-LAB Geo Desk: every test here drives the Clerk sign-in and grant consent
+// page of World Monitor's hosted MCP server (api.worldmonitor.app), which this
+// fork does not run, so the whole file is retired ('*' matches every title).
+const test = retireUpstreamTests(upstreamTest, { '*': 'brand' });
 
 /**
  * MCP Grant Consent Page — DOM-behavioural coverage (#5654).

@@ -1,4 +1,5 @@
 import { trackGateHit, trackProBannerClick } from '@/services/analytics';
+import { PRO_UPSELL_ENABLED } from '@/config/clab-features';
 import {
   onEntitlementChange,
   onEntitlementVerificationChange,
@@ -333,6 +334,7 @@ function resolveEffectiveBannerPremium(): EffectiveBannerPremium {
 }
 
 export function showProBanner(container: HTMLElement): void {
+  if (!PRO_UPSELL_ENABLED) { document.documentElement.classList.remove(RESERVATION_CLASS); return; } // C-LAB Geo Desk: no upstream Pro upsell
   // Cache container even on early-return paths so the entitlement-change
   // listener can re-mount on a downgrade. App.ts calls this once at init
   // regardless of premium state, so caching here covers both "initially

@@ -1,4 +1,12 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "declares blocking reload policy, docks in place for free visitors, preserves grid marker, and reconciles via onAfterRestore on Escape": 'switchedOff',
+  "opens cleanly for Pro subscribers without spending tokens on dock click, and still supports programmatic queries": 'switchedOff',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 const {
   trackAnalystEntryClick,

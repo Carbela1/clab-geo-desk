@@ -1,4 +1,11 @@
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
+
+const it = retireUpstreamTests(nodeIt, [
+  "publishes only x-default and English at each self-canonical application URL that is not a landing",
+  "serves LTR, RTL, and every supported ?lang request as 200 application state on the base canonical",
+  "never lists pseudo-localized query URLs in sitemap or robots output"
+]);
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

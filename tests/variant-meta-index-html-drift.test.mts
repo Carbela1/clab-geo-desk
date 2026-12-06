@@ -10,8 +10,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { VARIANT_META } from '../src/config/variant-meta';
+import brand from '../brand.config.json' with { type: 'json' };
+import { applyBrandTokens } from '../src/theme/brand-vite-plugins';
 
-const indexHtml = readFileSync(fileURLToPath(new URL('../index.html', import.meta.url)), 'utf8');
+// C-LAB Geo Desk: index.html carries %BRAND_*% tokens that brandHtmlPlugin
+// fills before htmlVariantPlugin runs, so compare against the filled page.
+const indexHtml = applyBrandTokens(readFileSync(fileURLToPath(new URL('../index.html', import.meta.url)), 'utf8'));
 const full = VARIANT_META.full;
 
 function extract(label: string, pattern: RegExp): string {
@@ -46,6 +50,7 @@ for (const { label, pattern, expected } of cases) {
 }
 
 test("the full dashboard title targets live-map searches, not the homepage brand title", () => {
-  assert.equal(full.title, "Live World Map: Conflicts, Flights and Ships | World Monitor");
+  // C-LAB Geo Desk: the dashboard title is the brand name plus its tagline.
+  assert.equal(full.title, `${brand.productName} | ${brand.tagline}`);
   assert.ok([...full.title].length <= 60, full.title);
 });

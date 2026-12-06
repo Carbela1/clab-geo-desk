@@ -52,8 +52,9 @@ describe('shared/ui-languages', () => {
     for (const code of UI_LANGUAGES) assert.match(UI_LANGUAGE_NAMES[code], /^[A-Z][A-Za-z ]+$/, code);
   });
 
-  it('RTL languages are Arabic and Persian', () => {
-    assert.deepEqual([...RTL_UI_LANGUAGES], ['ar', 'fa']);
+  it('RTL languages are Arabic, Persian and Hebrew', () => {
+    // C-LAB Geo Desk adds Hebrew (the default UI language).
+    assert.deepEqual([...RTL_UI_LANGUAGES], ['ar', 'fa', 'he']);
     assert.ok(RTL_UI_LANGUAGES.every(isUiLanguage));
   });
 

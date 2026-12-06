@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 import type { ListPipelinesResponse, ListStorageFacilitiesResponse, ListFuelShortagesResponse } from '@/generated/client/worldmonitor/supply_chain/v1/service_client';
 import type { CountryBriefSource } from '@/services/country-brief-source';
 import type { BriefTopic } from '../../shared/country-brief-sections';
@@ -3710,7 +3711,7 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
     const flag = this.el('span', 'cdp-flag', CountryDeepDivePanel.toFlagEmoji(code));
     const titleWrap = this.el('div', 'cdp-title-wrap');
     const name = this.el('h2', 'cdp-country-name', country);
-    const subtitle = this.el('div', 'cdp-country-subtitle', `WORLD MONITOR · COUNTRY BRIEF · ${code.toUpperCase()}`);
+    const subtitle = this.el('div', 'cdp-country-subtitle', `${PRODUCT_NAME} · COUNTRY BRIEF · ${code.toUpperCase()}`);
     titleWrap.append(subtitle, name);
 
     // `resetPanelContent` (called at the top of renderSkeleton) already
@@ -3720,7 +3721,7 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
     followHost.dataset.country = code;
     const notifyHost = this.el('span', 'cdp-notify-link-host');
     if (this.source?.mode === 'host') {
-      const link = this.el('a', 'cdp-action-btn', 'Follow / notifications on WorldMonitor') as HTMLAnchorElement;
+      const link = this.el('a', 'cdp-action-btn', 'Follow / notifications on ' + PRODUCT_NAME + '') as HTMLAnchorElement;
       link.href = `https://www.worldmonitor.app/dashboard?c=${encodeURIComponent(code)}`;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';

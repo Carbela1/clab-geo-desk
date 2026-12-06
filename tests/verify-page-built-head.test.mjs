@@ -20,9 +20,17 @@ function headTags(html) {
 
 describe('built /verify page head', { skip: shouldSkipBuiltOutput(builtVerify) }, () => {
   it('keeps its own title, description and canonical instead of the dashboard brand meta', () => {
-    const source = headTags(readFileSync(resolve(repoRoot, 'verify.html'), 'utf8'));
-    assert.equal(source.canonical, 'https://www.worldmonitor.app/verify');
-    assert.deepEqual(headTags(readFileSync(builtVerify, 'utf8')), source);
+    // C-LAB Geo Desk: source HTML carries %BRAND_*% placeholders that the
+    // build fills from brand.config.json, so compare after substitution.
+    const brand = JSON.parse(readFileSync(resolve(repoRoot, 'brand.config.json'), 'utf8'));
+    const raw = readFileSync(resolve(repoRoot, 'verify.html'), 'utf8');
+    const source = headTags(raw);
+    assert.equal(source.canonical, '%BRAND_URL%/verify');
+    const built = headTags(readFileSync(builtVerify, 'utf8'));
+    assert.equal(built.canonical, 'https://geo.clabdesk.com/verify');
+    assert.equal(built.description, source.description);
+    assert.match(built.title, /C-LAB Geo Desk/);
+    assert.ok(brand, 'brand.config.json must parse');
   });
 
   it('keeps built /verify scripts and modulepreloads isolated from dashboard runtime and map chunks (#11764)', () => {

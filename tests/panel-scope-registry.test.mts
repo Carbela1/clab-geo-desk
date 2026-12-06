@@ -9,7 +9,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { ALL_PANELS, VARIANT_DEFAULTS } from '../src/config/panels.ts';
+import { ALL_PANELS, UPSTREAM_PANEL_IDS, VARIANT_DEFAULTS } from '../src/config/panels.ts';
 import { PANEL_SCOPE_BEHAVIOUR, PANEL_SCOPE_REASONS, getPanelScopeBehaviour } from '../src/config/panel-scope.ts';
 
 const BEHAVIOURS = new Set(['filters', 'global', 'unsupported']);
@@ -23,7 +23,10 @@ describe('PANEL_SCOPE_BEHAVIOUR', () => {
   });
 
   it('holds no key that is not a panel', () => {
-    const stale = Object.keys(PANEL_SCOPE_BEHAVIOUR).filter((key) => !Object.prototype.hasOwnProperty.call(ALL_PANELS, key));
+    // C-LAB Geo Desk: panels switched off in feature-flags.json leave ALL_PANELS
+    // but stay upstream panels, so their scope entries are dormant, not stale.
+    const stale = Object.keys(PANEL_SCOPE_BEHAVIOUR).filter((key) =>
+      !Object.prototype.hasOwnProperty.call(ALL_PANELS, key) && !UPSTREAM_PANEL_IDS.has(key));
     assert.deepEqual(stale, [], `remove from src/config/panel-scope.ts: ${stale.join(', ')}`);
   });
 
@@ -69,7 +72,7 @@ describe('PANEL_SCOPE_REASONS', () => {
 
   it('explains only panels that are real and still not supported', () => {
     for (const [key, reason] of Object.entries(PANEL_SCOPE_REASONS)) {
-      assert.ok(Object.prototype.hasOwnProperty.call(ALL_PANELS, key), `${key} is not a panel`);
+      assert.ok(Object.prototype.hasOwnProperty.call(ALL_PANELS, key) || UPSTREAM_PANEL_IDS.has(key), `${key} is not a panel`);
       assert.equal(getPanelScopeBehaviour(key), 'unsupported', `${key} filters now: remove its reason`);
       assert.ok(reason.length > 20, `${key} needs a real reason`);
     }

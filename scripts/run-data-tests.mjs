@@ -8,6 +8,13 @@ import { parseArgs } from 'node:util';
 import { isMainModule } from './lib/main-module.mjs';
 
 const timingPath = new URL('./shared/data-test-durations.json', import.meta.url);
+// C-LAB Geo Desk: upstream test files retired whole, each with its reason.
+const retiredFilesPath = new URL('../tests/_lib/clab-retired-files.json', import.meta.url);
+
+export function readRetiredFiles(path = retiredFilesPath) {
+  if (!existsSync(path)) return {};
+  return JSON.parse(readFileSync(path, 'utf8')).files ?? {};
+}
 
 // CI builds dist/ and public/pro/ once, in the unit-built-output job, instead of
 // in every unit shard. A suite goes to that job when its source names the built
@@ -87,12 +94,13 @@ export async function main(args) {
     }
   }
   if (!positionals.length) throw new Error('Supply test files or globs');
+  const retired = readRetiredFiles();
   const files = selectByBuiltOutput([...new Set(positionals.flatMap((pattern) => {
     const matches = (existsSync(pattern) && statSync(pattern).isFile() ? [pattern] : globSync(pattern))
       .map((file) => file.split(sep).join('/'));
     if (!matches.length) throw new Error(`No test files match ${pattern}`);
     return matches;
-  }))].filter((file) => !values.exclude.includes(file)), values['built-output']);
+  }))].filter((file) => !values.exclude.includes(file) && !(file in retired)), values['built-output']);
   if (!files.length) throw new Error(`No test files remain for --built-output=${values['built-output']}`);
   const durations = JSON.parse(readFileSync(values.durations ?? timingPath, 'utf8'));
   if (!durations || typeof durations !== 'object' || Array.isArray(durations)) {
@@ -106,6 +114,11 @@ export async function main(args) {
     return 0;
   }
   console.log(`Data tests: ${selected.length}/${files.length} files, shard ${index}/${total}, concurrency ${values.concurrency}`);
+  const retiredHere = Object.entries(retired).filter(([file]) => positionals.some((pattern) => file === pattern || globSync(pattern).map((f) => f.split(sep).join('/')).includes(file)));
+  if (index === 1 && retiredHere.length) {
+    console.log(`Retired upstream test files (${retiredHere.length}), not run:`);
+    for (const [file, reason] of retiredHere) console.log(`  - ${file}: ${reason}`);
+  }
   const env = { ...process.env };
   // This is a new test run, even when a contract test invokes the CLI.
   delete env.NODE_TEST_CONTEXT;

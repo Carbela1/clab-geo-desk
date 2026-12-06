@@ -244,6 +244,11 @@ export function writeAiSearch({ rootDir = ROOT, check = false, today = todayUtc(
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
+    // C-LAB Geo Desk: the upstream /ai-search.md marketing brief is removed.
+    if (!existsSync(join(ROOT, AI_SEARCH_PATH))) {
+      process.stdout.write(`Skipped ${AI_SEARCH_PATH} (not in this fork)\n`);
+      process.exit(0);
+    }
     const result = writeAiSearch({ check: process.argv.includes('--check') });
     process.stdout.write(`${result.changed ? 'Wrote' : 'Unchanged'} ${result.path}\n`);
   } catch (err) {

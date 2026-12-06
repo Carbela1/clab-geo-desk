@@ -10,6 +10,8 @@
  * DOM; the source pattern fails silently and ours must not.
  */
 import { describe, it } from 'node:test';
+// C-LAB Geo Desk: product name comes from brand.config.json.
+import { PRODUCT_NAME } from '../src/config/brand';
 import assert from 'node:assert/strict';
 
 import {
@@ -68,7 +70,7 @@ describe('buildDataReportDocument — content', () => {
     const html = buildDataReportDocument(fixture());
     assert.ok(html.length > 500, 'report should carry real content');
     assert.match(html, /<!DOCTYPE html>/i);
-    assert.ok(html.includes('WorldMonitor Data Report'));
+    assert.ok(html.includes(`${PRODUCT_NAME} Data Report`));
     assert.ok(html.includes('Export reflects all active sources.'));
     assert.ok(html.includes('Baseline headline'));
     assert.ok(html.includes('Cluster headline'));
@@ -86,7 +88,7 @@ describe('buildDataReportDocument — content', () => {
 
   it('renders an empty export without throwing', () => {
     const html = buildDataReportDocument({ timestamp: TS } as never);
-    assert.ok(html.includes('WorldMonitor Data Report'));
+    assert.ok(html.includes(`${PRODUCT_NAME} Data Report`));
     assert.ok(html.length > 200);
   });
 

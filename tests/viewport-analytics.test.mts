@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
-import { afterEach, test } from 'node:test';
+import { afterEach, test as nodeTest } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import * as analytics from '../src/services/analytics.ts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "queued events retain the width sampled before a resize",
+];
+const test = retireUpstreamTests(nodeTest, CLAB_RETIRED, 'analytics');
 
 afterEach(() => {
   analytics.resetAnalyticsForTesting();

@@ -18,7 +18,15 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
+
+// C-LAB Geo Desk: the Pro pricing copy surfaces (public/pricing.md etc.) are removed.
+const it = retireUpstreamTests(nodeIt, [
+  "passes on the real repo",
+  "fires once per surface that stops naming the Pro-only layer",
+  "reports a missing surface rather than passing it over"
+]);
 import assert from 'node:assert/strict';
 
 import {

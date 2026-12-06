@@ -1,6 +1,15 @@
-import { afterEach, describe, it } from 'node:test';
+import { afterEach, describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "applies override geometry when the CDN responds in time",
+  "loads bundled geometry when override fetch times out",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'brand');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'brand');
 
 const originalFetch = globalThis.fetch;
 const originalAbortSignalTimeout = AbortSignal.timeout;

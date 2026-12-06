@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 /** The section headers WM Analyst uses: one triad for geopolitics, one for markets. */
 export type AnalystPreviewHeading = 'SITUATION' | 'ANALYSIS' | 'WATCH' | 'SIGNAL' | 'THESIS' | 'RISK';
 
@@ -69,7 +70,7 @@ function withSummary(content: Omit<AnalystLockedPreviewContent, 'summary'>): Ana
 }
 
 const FULL_PREVIEW = withSummary({
-  headline: 'Ask live questions across World Monitor feeds',
+  headline: 'Ask live questions across ' + PRODUCT_NAME + ' feeds',
   feeds: [FEEDS.news, FEEDS.risk, FEEDS.markets, FEEDS.forecasts],
   capabilities: [
     USED_FEEDS,

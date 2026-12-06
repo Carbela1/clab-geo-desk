@@ -324,7 +324,9 @@ const exerciseDashboardBoot = async (
 
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.locator('.header').waitFor();
-  await page.locator('.pro-banner').waitFor({ timeout: 15000 });
+  // C-LAB Geo Desk: the upstream Pro banner is switched off, so the fork
+  // checks that it never mounts and still measures CLS without it.
+  await expect(page.locator('.pro-banner')).toHaveCount(0);
   await page.locator('.main-content').waitFor();
   await page.locator('#panelsGrid').waitFor();
 

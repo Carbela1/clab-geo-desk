@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 
 import { REFERRER_FAMILIES } from '../scripts/seo-ai-visibility-collector.mjs';
 import {
@@ -19,6 +20,11 @@ import {
   toScorecardReferralExport,
   utmSourceFamily,
 } from '../scripts/seo-umami-collect.mjs';
+
+
+const it = retireUpstreamTests(nodeIt, [
+  "tracks the website the browser tracker reports to",
+], "analytics");
 
 const repoPath = (relativePath) => new URL(`../${relativePath}`, import.meta.url).pathname;
 const FIXTURES = 'tests/fixtures/umami/';

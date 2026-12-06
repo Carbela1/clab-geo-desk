@@ -7,6 +7,7 @@ import { isDesktopRuntime } from '@/services/runtime';
 import { getSecretState } from '@/services/runtime-config';
 // boundary-ignore: isEntitled is a pure state check with no side effects
 import { isEntitled } from '@/services/entitlements';
+import { isPanelSwitchedOff } from './clab-features';
 
 const _desktop = isDesktopRuntime();
 
@@ -75,7 +76,7 @@ const FULL_PANELS: Record<string, PanelConfig> = {
   'oil-inventories': { name: 'Oil Inventories', enabled: false, priority: 60 },
   'stock-backtest': { name: 'Backtesting', enabled: false, priority: 1, premium: 'locked' as const },
   'daily-market-brief': { name: 'Daily Market Brief', enabled: false, priority: 1, premium: 'locked' as const },
-  'chat-analyst': { name: 'WM Analyst', enabled: false, priority: 1, premium: 'locked' as const },
+  'chat-analyst': { name: 'Analyst', enabled: false, priority: 1, premium: 'locked' as const },
   economic: { name: 'Macro Stress', enabled: false, priority: 1 },
   'global-procurement': { name: 'Global Procurement', enabled: false, priority: 1, premium: 'locked' as const },
   'trade-policy': { name: 'Trade Policy', enabled: false, priority: 1, premium: 'locked' as const },
@@ -1200,13 +1201,20 @@ const ENERGY_MOBILE_MAP_LAYERS: MapLayers = {
 
 type PanelVariant = 'full' | 'tech' | 'finance' | 'commodity' | 'energy' | 'happy';
 
+// C-LAB Geo Desk: panels switched off in /feature-flags.json (Pro-only panels
+// and the panelsOff list) are removed from every catalog, so they never render
+// as locked teasers or appear in "+ Add panels".
+function withoutSwitchedOff(panels: Record<string, PanelConfig>): Record<string, PanelConfig> {
+  return Object.fromEntries(Object.entries(panels).filter(([key, cfg]) => !isPanelSwitchedOff(key, cfg.premium)));
+}
+
 const VARIANT_PANEL_CONFIGS: Record<PanelVariant, Record<string, PanelConfig>> = {
-  full: FULL_PANELS,
-  tech: TECH_PANELS,
-  finance: FINANCE_PANELS,
-  commodity: COMMODITY_PANELS,
-  energy: ENERGY_PANELS,
-  happy: HAPPY_PANELS,
+  full: withoutSwitchedOff(FULL_PANELS),
+  tech: withoutSwitchedOff(TECH_PANELS),
+  finance: withoutSwitchedOff(FINANCE_PANELS),
+  commodity: withoutSwitchedOff(COMMODITY_PANELS),
+  energy: withoutSwitchedOff(ENERGY_PANELS),
+  happy: withoutSwitchedOff(HAPPY_PANELS),
 };
 
 function getVariantPanelConfigs(variant: string): Record<string, PanelConfig> | undefined {
@@ -1221,14 +1229,28 @@ export function isPanelNativeToVariant(panelId: string, variant: string): boolea
   return Boolean(configs && Object.prototype.hasOwnProperty.call(configs, panelId));
 }
 
+/**
+ * C-LAB Geo Desk: every upstream panel id, including panels switched off in
+ * /feature-flags.json. Kept so orphan guards (written descriptions) can tell a
+ * dormant panel from a renamed or deleted one.
+ */
+export const UPSTREAM_PANEL_IDS: ReadonlySet<string> = new Set([
+  ...Object.keys(HAPPY_PANELS),
+  ...Object.keys(COMMODITY_PANELS),
+  ...Object.keys(ENERGY_PANELS),
+  ...Object.keys(TECH_PANELS),
+  ...Object.keys(FINANCE_PANELS),
+  ...Object.keys(FULL_PANELS),
+]);
+
 /** All panels from all variants — canonical cross-variant registry. */
 export const ALL_PANELS: Record<string, PanelConfig> = {
-  ...HAPPY_PANELS,
-  ...COMMODITY_PANELS,
-  ...ENERGY_PANELS,
-  ...TECH_PANELS,
-  ...FINANCE_PANELS,
-  ...FULL_PANELS,
+  ...VARIANT_PANEL_CONFIGS.happy,
+  ...VARIANT_PANEL_CONFIGS.commodity,
+  ...VARIANT_PANEL_CONFIGS.energy,
+  ...VARIANT_PANEL_CONFIGS.tech,
+  ...VARIANT_PANEL_CONFIGS.finance,
+  ...VARIANT_PANEL_CONFIGS.full,
 };
 
 /** Per-variant canonical panel order (keys = which panels are enabled by default). */

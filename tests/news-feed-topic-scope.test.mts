@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { VARIANT_FEEDS } from '../server/worldmonitor/news/v1/_feeds';
 import { BROWSER_NEWS_CATALOG } from '../src/config/news-catalog.browser.generated';
+import { SERVER_NEWS_CATALOG } from '../shared/news-catalog.server.generated';
+import { isFeedSwitchedOff } from '../shared/clab-source-policy';
 
 const SCOPED: ReadonlyArray<{ category: string; name: string; scope: RegExp }> = [
   { category: 'science', name: 'Reuters Science', scope: /^site:reuters\.com\/science\b/ },
@@ -22,7 +24,12 @@ const urlOf = (feed: { url: string | Record<string, string> } | undefined) =>
 describe('Google News feed topic scope', () => {
   for (const { category, name, scope } of SCOPED) {
     it(`${name} searches only its labelled publisher section on the server`, () => {
-      const feed = VARIANT_FEEDS.full![category]!.find((entry) => entry.name === name);
+      // C-LAB Geo Desk: a switched-off publisher keeps its catalog URL (dormant) but
+      // leaves the runtime server view, so check the catalog entry for those.
+      const catalog = isFeedSwitchedOff(name, undefined)
+        ? (SERVER_NEWS_CATALOG.variantFeeds as unknown as typeof VARIANT_FEEDS)
+        : VARIANT_FEEDS;
+      const feed = catalog.full![category]!.find((entry) => entry.name === name);
       assert.match(query(urlOf(feed)), scope);
     });
 

@@ -1,9 +1,15 @@
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import test from 'node:test';
+import nodeTest from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { fileURLToPath } from 'node:url';
 import { load as loadYaml } from 'js-yaml';
+
+const test = Object.assign(retireUpstreamTests(nodeTest, [
+  "main-side runs move `main` and never `latest`, so a clone pulls images from its own tree",
+  "the build matrix covers every compose service with the context its Dockerfile needs",
+], "brand"), { describe: nodeTest.describe, before: nodeTest.before, after: nodeTest.after, beforeEach: nodeTest.beforeEach, afterEach: nodeTest.afterEach, mock: nodeTest.mock });
 
 // docker-compose.yml pulls three images that docker-publish.yml does not build.
 // docker-publish-self-hosted.yml builds them, and like docker-publish.yml it

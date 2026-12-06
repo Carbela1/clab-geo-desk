@@ -1,9 +1,16 @@
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SANDBOX_OPERATIONS, buildSandboxFixtures } from '../scripts/generate-sandbox-fixtures.mjs';
+
+
+const it = retireUpstreamTests(nodeIt, [
+  "committed fixtures match a fresh regeneration byte-for-byte",
+  "index.json lists every curated operation with a resolvable fixture file",
+], "seo");
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 

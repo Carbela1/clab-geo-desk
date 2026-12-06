@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from './brand';
 import {
   CANONICAL_ORIGIN,
   ORGANIZATION_ID,
@@ -140,7 +141,7 @@ function variantBreadcrumbJsonLd(meta: VariantMeta): string {
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'World Monitor',
+        name: '' + PRODUCT_NAME + '',
         item: CANONICAL_ORIGIN,
       },
       {
@@ -186,7 +187,7 @@ export function renderVariantDashboardHtml(fullDashboardHtml: string, variant: s
     throw new Error(`[variant-dashboard-html] unknown web dashboard variant "${variant}"`);
   }
   const origin = new URL(meta.url).origin;
-  const ogImage = `${origin}/favico/${variant}/og-image.png`;
+  const ogImage = `${origin}/favico/og-image.png`;
 
   let html = fullDashboardHtml;
 
@@ -236,19 +237,19 @@ export function renderVariantDashboardHtml(fullDashboardHtml: string, variant: s
   html = replaceCounted(
     html,
     /<link rel="icon" type="image\/png" sizes="96x96" href="\/favico\/android-chrome-96x96\.png" \/>/g,
-    () => `<link rel="icon" type="image/png" sizes="192x192" href="${origin}/favico/${variant}/android-chrome-192x192.png" />`,
+    () => `<link rel="icon" type="image/png" sizes="192x192" href="${origin}/favico/android-chrome-192x192.png" />`,
     ONE,
     'variant 192x192 favicon',
   );
   html = replaceCounted(
     html,
     /(<link rel="(?:icon|apple-touch-icon)"[^>]*href=")\/favico\/((?:favicon|apple-touch-icon)[^"]*" \/>)/g,
-    (_m, a, b) => `${a}${origin}/favico/${variant}/${b}`,
+    (_m, a, b) => `${a}${origin}/favico/${b}`,
     { min: 4, max: 4 },
     'variant favicons',
   );
 
-  // Social card images use the per-variant assets under public/favico/<variant>/.
+  // Social card images: only the full variant ships; all variants share public/favico/.
   html = replaceCounted(
     html,
     /(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(" \/>)/g,

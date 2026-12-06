@@ -17,6 +17,10 @@ function runWithOverride(overrideYaml) {
   try {
     mkdirSync(join(dir, 'scripts'));
     copyFileSync(join(repoRoot, 'scripts/run-seeders.sh'), join(dir, 'scripts/run-seeders.sh'));
+    // C-LAB Geo Desk: run-seeders.sh preloads the outbound source guard.
+    mkdirSync(join(dir, 'scripts/clab'));
+    copyFileSync(join(repoRoot, 'scripts/clab/source-guard.mjs'), join(dir, 'scripts/clab/source-guard.mjs'));
+    copyFileSync(join(repoRoot, 'feature-flags.json'), join(dir, 'feature-flags.json'));
     // A stand-in seeder that reports which keys reached its environment.
     writeFileSync(
       join(dir, 'scripts/seed-probe.mjs'),

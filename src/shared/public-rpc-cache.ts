@@ -42,6 +42,7 @@ const NEWS_VARIANTS = new Set(['full', 'tech', 'finance', 'happy', 'commodity', 
 // with a 400 (#8360); a hand-copied second list would let the handler and this
 // public-shape classifier drift apart.
 export const NEWS_LANGUAGES = new Set([
+  'he', // C-LAB Geo Desk: Hebrew is the default UI language
   'en', 'bg', 'cs', 'fr', 'de', 'el', 'es', 'hr', 'hu', 'it', 'pl', 'pt', 'nl',
   'sv', 'sw', 'ru', 'uk', 'ar', 'fa', 'zh', 'ja', 'ko', 'ro', 'tr', 'th', 'vi', 'hi',
   'az',

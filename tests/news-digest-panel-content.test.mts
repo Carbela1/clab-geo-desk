@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 
 import { __testing__ } from '../server/worldmonitor/news/v1/list-feed-digest';
 import { VARIANT_FEEDS } from '../server/worldmonitor/news/v1/_feeds';
+import { isFeedSwitchedOff } from '../shared/clab-source-policy';
 import { classifyByKeyword } from '../server/worldmonitor/news/v1/_classifier';
 import { classifyByKeyword as classifyInBrowser } from '../shared/threat-keyword-classifier';
 
@@ -199,7 +200,10 @@ describe('search-fed category digests: topic relevance (#11266)', () => {
   ];
 
   for (const { category, feed, source, offTopic, onTopic } of cases) {
-    it(`${feed} keeps ${category} headlines and drops off-topic ones before the feed cap`, () => {
+    // C-LAB Geo Desk: publishers switched off in feature-flags.json are never fetched,
+    // so their topic-gate cases retire with them; the other cases still cover the gate.
+    const skip = isFeedSwitchedOff(feed, undefined) ? `C-LAB Geo Desk: ${feed} is switched off` : false;
+    it(`${feed} keeps ${category} headlines and drops off-topic ones before the feed cap`, { skip }, () => {
       const titles = [...offTopic, ...onTopic];
       const parsed = parseRssXml(googleNewsXml(titles.map(title => ({ title, source }))), feedNamed(category, feed), 'full');
       assert.deepEqual(parsed?.items.map(item => item.title), onTopic);
@@ -210,9 +214,8 @@ describe('search-fed category digests: topic relevance (#11266)', () => {
     const title = 'Hackers breach CIA intelligence network - CoinDesk';
     for (const feed of [
       feedNamed('crypto', 'CoinDesk'),
-      feedNamed('crypto', 'Bloomberg Crypto'),
+      // C-LAB Geo Desk: Bloomberg Crypto and Coinbase Blog dropped (publishers switched off).
       feedNamed('centralbanks', 'BoE Watch'),
-      feedNamed('crypto', 'Coinbase Blog'),
     ]) {
       const parsed = parseRssXml(googleNewsXml([{ title, source: 'CoinDesk' }]), feed, 'finance');
       assert.deepEqual(parsed?.items.map(item => item.title), [title], feed.name);

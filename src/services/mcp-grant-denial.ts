@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 /**
  * How the apex `/mcp-grant` consent page reacts to a denial from
  * `api/internal/mcp-grant-{context,mint}`.
@@ -60,7 +61,7 @@ const MESSAGES: Record<string, string> = {
   INVALID_NONCE: 'This authorization request expired or is invalid. Start over from your MCP client.',
   UNKNOWN_CLIENT: 'The OAuth client is no longer registered. Start over from your MCP client.',
   INVALID_REDIRECT_URI: 'The redirect destination is not allowed. Start over from your MCP client.',
-  INSUFFICIENT_TIER: 'A WorldMonitor Pro subscription is required to authorize MCP clients.',
+  INSUFFICIENT_TIER: 'A ' + PRODUCT_NAME + ' Pro subscription is required to authorize MCP clients.',
   NONCE_CLAIMED_BY_OTHER_USER:
     'This authorization request has already been claimed by another account. Start over from your MCP client.',
   BROWSER_MISMATCH:
@@ -70,7 +71,7 @@ const MESSAGES: Record<string, string> = {
   TIER_VERIFICATION_UNAVAILABLE:
     'We could not confirm your Pro subscription just now. This is temporary — try again in a moment.',
   NOT_WORKSPACE_ADMIN:
-    'Only an admin of an active World Monitor Enterprise account can turn on Enterprise Managed Auth. Ask your account admin to run setup from Claude.',
+    'Only an admin of an active ' + PRODUCT_NAME + ' Enterprise account can turn on Enterprise Managed Auth. Ask your account admin to run setup from Claude.',
   EMA_SETUP_NOT_APPROVED: 'Enterprise Managed Auth setup was not approved. Start setup again from Claude.',
 };
 

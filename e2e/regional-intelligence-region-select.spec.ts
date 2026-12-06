@@ -1,5 +1,10 @@
-import { expect, test } from '@playwright/test';
+import { expect, test as upstreamTest } from '@playwright/test';
+import { retireUpstreamTests } from './_lib/clab-retired';
 import { acceptTesterKeySession } from './helpers/accept-tester-key-session';
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const test = retireUpstreamTests(upstreamTest, {
+  'regional intelligence region picker matches the dashboard theme*': 'pro',
+});
 
 // The Regional Intelligence region picker had a class no stylesheet styled, so
 // it rendered as the browser's white system dropdown in both themes and was 19px

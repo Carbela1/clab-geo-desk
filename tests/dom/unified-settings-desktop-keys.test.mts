@@ -11,13 +11,30 @@
  *
  * Harness mirrors unified-settings-embeds-tab.test.mts.
  */
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
 
 import { initTestI18n } from './helpers/i18n.mts';
 import type { UnifiedSettingsConfig } from '@/components/UnifiedSettings';
 import type { AuthSession } from '@/services/auth-state';
 import type { EntitlementState } from '@/services/entitlements';
 import type { ApiKeyInfo } from '@/services/api-keys';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "maps %s to a clear message": 'pro',
+  "creates a desktop key, shows the full key once, then lists only the prefix": 'pro',
+  "disables create at the limit and names the cap": 'pro',
+  "keeps create disabled at the limit after a create completes": 'pro',
+  "offers a Pro owner API Starter below their desktop keys, Terms first": 'pro',
+  "revoked keys do not count toward the limit": 'pro',
+  "revokes a desktop key through the list": 'pro',
+  "shows a Pro owner the Desktop keys section, not the API key form": 'pro',
+  "shows a downgraded owner their old API keys as desktop access, revoke only, counted": 'pro',
+  "shows a free owner an upgrade prompt naming desktop keys as a Pro feature": 'pro',
+  "shows an API-plan owner the existing API key section unchanged": 'pro',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 const session: AuthSession = {
   user: { id: 'A', name: 'User A', email: 'a@example.com', role: 'pro' },

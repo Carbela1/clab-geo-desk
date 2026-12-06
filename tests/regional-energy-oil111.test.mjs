@@ -73,7 +73,7 @@ describe('Taiwan oil111 county surveys', () => {
     assert.equal(feed.countryCode, 'TW');
     const calls = [];
     const fetchFn = async (url, options) => {
-      assert.match(options.headers['User-Agent'], /^WorldMonitor\/1\.0/);
+      assert.match(options.headers['User-Agent'], /^CLabGeoDesk\/1\.0/);
       assert.equal(options.method, 'POST');
       const request = OIL111_REQUESTS.find(r => r.url === url && r.form === options.body);
       if (!request) throw new Error(`unexpected request ${url} ${options.body}`);

@@ -128,7 +128,7 @@ describe('Peru Osinergmin distributor fuel prices', () => {
     const padded = csv + '\n' + ' '.repeat(26_000_000);
     const fetchFn = async (url, options) => {
       calls.push(url);
-      assert.match(options.headers['User-Agent'], /^WorldMonitor\/1\.0/);
+      assert.match(options.headers['User-Agent'], /^CLabGeoDesk\/1\.0/);
       if (url !== OSINERGMIN_CSV_URL) throw new Error(`unexpected request ${url}`);
       return new Response(padded, { headers: { 'Content-Length': String(Buffer.byteLength(padded)) } });
     };

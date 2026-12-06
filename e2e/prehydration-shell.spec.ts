@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { devices, expect, test, type Page } from '@playwright/test';
 
 type PaintEntrySnapshot = {
@@ -201,10 +203,10 @@ test.describe('pre-hydration dashboard shell', () => {
       expect(preHydration.ariaBusy).toBe('true');
       expect(preHydration.appHeadingTag).toBe('H1');
       expect(preHydration.appHeadingAriaHidden).toBeNull();
-      expect(preHydration.appHeadingText).toContain('World Monitor');
+      expect(preHydration.appHeadingText).toContain('C-LAB Geo Desk');
       expect(preHydration.badgeAriaLabel).toBeNull();
       expect(preHydration.focusableCount).toBe(0);
-      expect(preHydration.shellText).toContain('World Monitor');
+      expect(preHydration.shellText).toContain('C-LAB Geo Desk');
       expect(preHydration.shellText).toContain(SHELL_LCP_TEXT);
       expect(preHydration.shellText).toContain('Primary View');
       expect(preHydration.candidateText).toBe(SHELL_LCP_TEXT);
@@ -226,7 +228,7 @@ test.describe('pre-hydration dashboard shell', () => {
 
       await expect(page.locator('.header')).toBeVisible({ timeout: 30000 });
       await expect(page.locator('.skeleton-shell')).toHaveCount(0);
-      await expect(page.locator('body > h1.app-heading')).toContainText('World Monitor');
+      await expect(page.locator('body > h1.app-heading')).toContainText('C-LAB Geo Desk');
       // #10461: site destinations left the compact footer; More + Settings host them.
       for (const href of [
         '/countries/',
@@ -487,21 +489,15 @@ test.describe('dashboard shell without JavaScript', () => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
     await expect(page.locator('.skeleton-shell')).toBeHidden();
-    await expect(page.locator('body > h1.app-heading')).toContainText('World Monitor');
+    await expect(page.locator('body > h1.app-heading')).toContainText('C-LAB Geo Desk');
     await expect(page.locator('body > h1.app-heading')).not.toHaveAttribute('aria-hidden', 'true');
     await expect(page.locator('#seo-prerender')).toHaveCount(0);
     await expect(page.locator('#dashboard-noscript')).toBeVisible();
     await expect(page.locator('#dashboard-noscript')).toContainText('requires JavaScript');
-    for (const href of [
-      '/countries/',
-      '/chokepoints/',
-      '/crises/',
-      '/tools/',
-      '/blog/',
-      '/docs/documentation',
-      '/pro#pricing',
-      'https://github.com/koala73/worldmonitor',
-    ]) {
+    // C-LAB Geo Desk: the fork has no SEO/marketing pages, so the no-JS
+    // notice carries the AGPL attribution: the upstream project and our source.
+    const brand = JSON.parse(readFileSync(resolve(process.cwd(), 'brand.config.json'), 'utf8'));
+    for (const href of [brand.upstreamRepoUrl, brand.sourceRepoUrl]) {
       await expect(page.locator(`#dashboard-noscript a[href="${href}"]`)).toHaveCount(1);
     }
 

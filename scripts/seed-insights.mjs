@@ -792,7 +792,7 @@ function buildImportanceObservability(clusters, topStories) {
 }
 
 async function warmDigestCache(language = 'en') {
-  const apiBase = process.env.API_BASE_URL || 'https://api.worldmonitor.app';
+  const apiBase = process.env.API_BASE_URL || 'http://localhost:3000';
   const headers = {
     'User-Agent': CHROME_UA,
     Origin: 'https://worldmonitor.app',

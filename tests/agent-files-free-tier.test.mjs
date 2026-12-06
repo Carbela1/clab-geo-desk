@@ -3,9 +3,24 @@
 // card marks 37 tools `free-account`. The sentence is defined once in
 // scripts/generate-public-product-facts.mjs, which also fails the derived
 // check when a file drops it; this test pins the files and the server card.
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "public/agent-view.json carries the sentence and not the old claim",
+  "public/agent.txt carries the sentence and not the old claim",
+  "public/agents.md carries the sentence and not the old claim",
+  "public/api/llms.txt carries the sentence and not the old claim",
+  "public/developers.md carries the sentence and not the old claim",
+  "public/developers/llms.txt carries the sentence and not the old claim",
+  "public/llms.txt carries the sentence and not the old claim",
+  "public/mcp-server.md carries the sentence and not the old claim",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'seo');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'seo');
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');

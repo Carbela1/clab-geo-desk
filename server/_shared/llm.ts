@@ -1,3 +1,4 @@
+import brand from '../../brand.config.json';
 import { CHROME_UA } from './constants';
 import { isModelUsable, isProviderAvailable, recordModelFailure, recordModelSuccess } from './llm-health';
 import { sanitizeForPrompt } from './llm-sanitize.js';
@@ -44,6 +45,8 @@ export interface ProviderCredentials {
   extraBody?: Record<string, unknown>;
 }
 
+// C-LAB Geo Desk: upstream order kept. Unconfigured providers are skipped, so
+// with only AI_BASE_URL / AI_API_KEY / AI_MODEL set, 'generic' is the one used.
 const PROVIDER_CHAIN = [
   'ollama',
   'openrouter',
@@ -110,6 +113,20 @@ function isLocalDeployment(): boolean {
 
 let warnedGenericModelMissing = false;
 
+/**
+ * AI_BASE_URL is an OpenAI-compatible base (e.g. https://api.openai.com/v1 or
+ * http://ollama:11434/v1); the chat-completions path is appended. The legacy
+ * LLM_API_URL (full chat-completions URL) is still accepted.
+ */
+export function resolveGenericChatUrl(): string | null {
+  const base = (process.env.AI_BASE_URL || '').trim();
+  if (base) {
+    const trimmed = base.replace(/\/+$/, '');
+    return /\/chat\/completions$/.test(trimmed) ? trimmed : `${trimmed}/chat/completions`;
+  }
+  return process.env.LLM_API_URL || null;
+}
+
 export function getProviderCredentials(
   provider: string,
   overrides: ProviderCredentialOverrides = {},
@@ -163,8 +180,8 @@ export function getProviderCredentials(
       headers: {
         'Authorization': `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://worldmonitor.app',
-        'X-Title': 'World Monitor',
+        'HTTP-Referer': brand.publicUrl,
+        'X-Title': brand.productName,
       },
       // Hybrid-reasoning models (DeepSeek V4) reason by default via
       // OpenRouter's normalized `reasoning` param; utility calls must not
@@ -183,14 +200,14 @@ export function getProviderCredentials(
   // OpenAI and unknown to Ollama and vLLM, so every request failed without
   // naming the cause. The forecast seeder requires all three the same way.
   if (provider === 'generic') {
-    const apiUrl = process.env.LLM_API_URL;
-    const apiKey = process.env.LLM_API_KEY;
+    const apiUrl = resolveGenericChatUrl();
+    const apiKey = process.env.AI_API_KEY || process.env.LLM_API_KEY;
     if (!apiUrl || !apiKey) return null;
-    const model = overrides.model || process.env.LLM_MODEL;
+    const model = overrides.model || process.env.AI_MODEL || process.env.LLM_MODEL;
     if (!model) {
       if (!warnedGenericModelMissing) {
         warnedGenericModelMissing = true;
-        console.warn('[llm:generic] LLM_API_URL is set but LLM_MODEL is empty; skipping the generic provider until LLM_MODEL names the model to call');
+        console.warn('[llm:generic] AI_BASE_URL (or LLM_API_URL) is set but AI_MODEL (or LLM_MODEL) is empty; skipping the generic provider until one names the model to call');
       }
       return null;
     }

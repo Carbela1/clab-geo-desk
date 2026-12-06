@@ -145,7 +145,7 @@ test.describe('public map embed', () => {
 
     await page.goto(embedPath);
 
-    await expect(page.locator('.wm-embed-attribution')).toHaveText('Live map by World Monitor');
+    await expect(page.locator('.wm-embed-attribution')).toHaveText('Live map by C-LAB Geo Desk');
     await expectCurrentMapRenderer(page);
     await expect(page.locator('.map-controls, .time-slider, .layer-toggles, .map-legend')).toHaveCount(0);
     await expect(page.locator('body')).toHaveAttribute('data-embed-ready', 'true');
@@ -232,7 +232,7 @@ test.describe('public map embed', () => {
       const embedHeaders = await embedResponse.allHeaders();
 
       const frame = page.frameLocator('#wm');
-      await expect(frame.locator('.wm-embed-attribution')).toHaveText('Live map by World Monitor');
+      await expect(frame.locator('.wm-embed-attribution')).toHaveText('Live map by C-LAB Geo Desk');
       await expectCurrentMapRendererInFrame(frame, page);
       await expect(frame.locator('.map-controls, .time-slider, .layer-toggles, .map-legend')).toHaveCount(0);
       await expect(frame.locator('body')).toHaveAttribute('data-embed-ready', 'true');

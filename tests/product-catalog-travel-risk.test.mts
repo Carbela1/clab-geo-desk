@@ -3,7 +3,8 @@
 // `tier: 1` with Pro and API Starter shares `tier: 2` with API Business, so
 // neither `tier` nor `dataExport` can express the split.
 
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -11,6 +12,13 @@ import { fileURLToPath } from 'node:url';
 
 import { getEntitlementFeatures, PRODUCT_CATALOG } from '../convex/config/productCatalog.ts';
 import { mergeEntitlementFeatures } from '../convex/lib/entitlements.ts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "pricing prose and the machine-readable summary follow the same flag",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'pro');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'pro');
 
 const ENTITLED = new Set([
   'pro_business_monthly',

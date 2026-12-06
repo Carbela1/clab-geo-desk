@@ -1,5 +1,10 @@
-import { expect, test } from '@playwright/test';
+import { expect, test as upstreamTest } from '@playwright/test';
+import { retireUpstreamTests } from './_lib/clab-retired';
 import { evidenceScreenshot } from './evidence-screenshot';
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const test = retireUpstreamTests(upstreamTest, {
+  'dashboard names remain readable from tablet through desktop': 'brand',
+});
 
 // Exercises the real layout, responsive relocation and existing click handler.
 test('dashboard names remain readable from tablet through desktop', async ({ page }) => {
