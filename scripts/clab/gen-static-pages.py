@@ -61,7 +61,7 @@ def page(title, eyebrow, h1, lede, extra='', he=None):
     </section>
   </main>
   <footer class="clab-footer">
-    <p>&copy; {year} <a href="{e(b['parentSiteUrl'])}">{e(b['parentSiteName'])}</a> · Built on the open-source <a href="{e(b['upstreamRepoUrl'])}">World Monitor</a> project · AGPL-3.0 · <a href="{e(b['sourceRepoUrl'])}">Source code</a></p>
+    <p>&copy; {year} <a href="{e(b['parentSiteUrl'])}">{e(b['parentSiteName'])}</a> · Built on the open-source <a href="{e(b['upstreamRepoUrl'])}">World Monitor</a> project · AGPL-3.0 · <a href="{e(b['sourceRepoUrl'])}">Source code</a> · <a href="https://bella-digitalab.myshopify.com/he/pages/free-calculators" rel="noopener" lang="he" dir="rtl">ללמוד את הבסיס עם בלה</a> · <a href="https://bella-digitalab.myshopify.com/pages/free-calculators" rel="noopener" lang="en">Learn the basics with Bella</a></p>
     <p><span lang="he" dir="rtl">{HE}</span> · <span lang="en">{EN}</span></p>
   </footer>
 </body>

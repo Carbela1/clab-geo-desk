@@ -9,6 +9,8 @@ import { setTrustedHtml, trustedHtml } from '../utils/dom-utils';
 
 export const DISCLAIMER_HE = 'המידע לצורכי מידע בלבד ואינו מהווה ייעוץ השקעות או המלצה';
 export const DISCLAIMER_EN = 'Information only. Not investment advice or a recommendation.';
+export const BELLA_HE = { label: 'ללמוד את הבסיס עם בלה', href: 'https://bella-digitalab.myshopify.com/he/pages/free-calculators' };
+export const BELLA_EN = { label: 'Learn the basics with Bella', href: 'https://bella-digitalab.myshopify.com/pages/free-calculators' };
 
 const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
@@ -19,6 +21,8 @@ export function clabFooterHtml(): string {
           <span class="clab-footer-copy">&copy; ${year} <a href="${esc(brand.parentSiteUrl)}" target="_top">${esc(brand.parentSiteName)}</a></span>
           <span class="clab-footer-sep" aria-hidden="true">·</span>
           <span class="clab-footer-agpl">Built on the open-source <a href="${esc(brand.upstreamRepoUrl)}" target="_blank" rel="noopener">World Monitor</a> project · AGPL-3.0 · <a class="clab-source-link" href="${esc(brand.sourceRepoUrl)}" target="_blank" rel="noopener">Source code</a></span>
+          <span class="clab-footer-sep" aria-hidden="true">·</span>
+          <span class="clab-footer-bella"><a href="${BELLA_HE.href}" target="_top" rel="noopener" lang="he" dir="rtl">${BELLA_HE.label}</a> · <a href="${BELLA_EN.href}" target="_top" rel="noopener" lang="en" dir="ltr">${BELLA_EN.label}</a></span>
         </div>
         <div class="clab-footer-row clab-footer-disclaimer" role="note">
           <span lang="he" dir="rtl">${DISCLAIMER_HE}</span>

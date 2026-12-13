@@ -41,6 +41,8 @@
     padding: 4px 8px calc(4px + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--border);
   }
+  /* Dashboard only: sit above the fixed .mobile-tab-bar (58px min-height + 1px border), not under it. */
+  .site-footer.clab-footer:not(.clab-footer-standalone) { margin-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
   .site-footer.clab-footer > .clab-footer-row { display: flex; }
 }
 
