@@ -1,0 +1,103 @@
+/* Carbel Invest skin for widgets: /widget?panel=<id>&skin=carbel.
+   Matches carbelinvest.com: cream and white surfaces, navy ink, gold accents,
+   Hanken Grotesk text and JetBrains Mono figures (self-hosted, OFL). */
+@font-face { font-family: "Hanken Grotesk"; font-weight: 100 900; font-style: normal; font-display: swap; src: url(/fonts/carbel/hanken-grotesk-latin.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-style: normal; font-display: swap; src: url(/fonts/carbel/jetbrains-mono-latin.woff2) format("woff2"); }
+@font-face { font-family: "Assistant"; font-weight: 200 800; font-style: normal; font-display: swap; src: url(/fonts/carbel/assistant-hebrew.woff2) format("woff2"); unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F; }
+
+html[data-skin="carbel"],
+html[data-skin="carbel"][data-theme] {
+  --font-body-base: "Hanken Grotesk", "Assistant", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-body: var(--font-body-base);
+  --font-mono: "JetBrains Mono", "Assistant", ui-monospace, Menlo, monospace;
+  --bg: #ffffff;
+  --bg-secondary: #faf9f5;
+  --surface: #ffffff;
+  --surface-hover: #f6f3ea;
+  --surface-active: #f1eee5;
+  --panel-bg: #ffffff;
+  --panel-border: #e4e0d6;
+  --border: #e4e0d6;
+  --border-strong: #c9c3b4;
+  --border-subtle: #efebe2;
+  --text: #131626;
+  --text-secondary: #2b3045;
+  --text-dim: #4b5063;
+  --text-muted: #4b5063;
+  --text-faint: #5d6274;
+  --accent: #16225c;
+  --input-bg: #faf9f5;
+  --overlay-subtle: #faf9f5;
+  --overlay-light: rgba(22, 34, 92, 0.04);
+  --overlay-medium: rgba(22, 34, 92, 0.08);
+  --scrollbar-thumb: #d9d3c4;
+  --scrollbar-thumb-hover: #c5a253;
+  --green: #1c7257;
+  --green-text: #155c45;
+  --semantic-positive: #1c7257;
+  --semantic-positive-text: #155c45;
+  --status-live: #1c7257;
+  --status-live-text: #155c45;
+  --red: #b23a48;
+  --red-text: #8e2b38;
+  --semantic-critical: #b23a48;
+  --semantic-critical-text: #8e2b38;
+  --yellow: #a9842f;
+  --yellow-text: #7d6224;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+html[data-skin="carbel"] body {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* The Carbel card already shows the panel name, so the panel header and the
+   attribution bar are reduced to quiet, on-brand strips. */
+html[data-skin="carbel"] .clab-widget-panel {
+  border: 0;
+  background: var(--bg);
+}
+html[data-skin="carbel"] .clab-widget-panel .panel-header {
+  padding: 8px 14px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+}
+html[data-skin="carbel"] .clab-widget-panel .panel-title {
+  font: 600 11px/1.2 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7d6224;
+}
+html[data-skin="carbel"] .clab-widget-panel .panel-content {
+  padding: 12px 14px;
+}
+html[data-skin="carbel"] .clab-widget-panel table,
+html[data-skin="carbel"] .clab-widget-panel [class*="value"],
+html[data-skin="carbel"] .clab-widget-panel [class*="price"],
+html[data-skin="carbel"] .clab-widget-panel [class*="change"] {
+  font-variant-numeric: tabular-nums;
+}
+html[data-skin="carbel"] .clab-widget-panel button,
+html[data-skin="carbel"] .clab-widget-panel [role="tab"] {
+  border-radius: 999px;
+}
+html[data-skin="carbel"] .clab-widget-panel button[aria-selected="true"],
+html[data-skin="carbel"] .clab-widget-panel button.active,
+html[data-skin="carbel"] .clab-widget-panel [role="tab"][aria-selected="true"] {
+  background: #16225c;
+  color: #ffffff;
+  border-color: #16225c;
+}
+html[data-skin="carbel"] .clab-widget-attribution {
+  padding: 6px 14px;
+  font: 500 10px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+}

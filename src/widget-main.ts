@@ -10,6 +10,7 @@ import 'virtual:clab-theme.css';
 import './theme/clab.css';
 import './styles/main.css';
 import './styles/widget.css';
+import './styles/widget-carbel.css';
 import './bootstrap/abort-signal-fallbacks';
 import './bootstrap/dom-fallbacks';
 // C-LAB: block upstream hosts before any app module can fetch.
@@ -21,8 +22,11 @@ import { parseWidgetPanelId, WIDGET_REFRESH_MS } from '../shared/widget-panels';
 import { WIDGET_PANELS } from '@/widget/widget-panels';
 
 function applyThemeParam(params: URLSearchParams): void {
-  const theme = params.get('theme') === 'light' ? 'light' : 'dark';
+  // skin=carbel: Carbel Invest look (light surfaces, navy and gold, Hanken Grotesk).
+  const skin = params.get('skin') === 'carbel' ? 'carbel' : null;
+  const theme = skin === 'carbel' || params.get('theme') === 'light' ? 'light' : 'dark';
   document.documentElement.dataset.theme = theme;
+  if (skin) document.documentElement.dataset.skin = skin;
 }
 
 function mountMessage(root: HTMLElement, text: string): void {
