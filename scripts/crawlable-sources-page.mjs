@@ -111,6 +111,7 @@ const SOURCE_DOMAIN_MATCHERS = [
 // fails the build instead of silently becoming "geopolitics".
 const SOURCE_DOMAIN_OVERRIDES = new Map([
   ['fawazahmed0 currency-api', 'finance'],
+  ['api.twelvedata.com', 'finance'],
   ['ammancity.gov.jo', 'finance'],
   ['data.1212.mn', 'finance'],
   ['datos.odepa.gob.cl', 'finance'],
@@ -662,6 +663,7 @@ const BRAND_TOKEN_OVERRIDES = new Map([
   ['token2049', 'TOKEN2049'],
   ['tomshardware', "Tom's Hardware"],
   ['trumpstruth', 'Truth Social'],
+  ['twelvedata', 'Twelve Data'],
   ['unchainedcrypto', 'Unchained'],
   ['vanguardngr', 'Vanguard News'],
   ['venturebeat', 'VentureBeat'],

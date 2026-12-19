@@ -42,6 +42,8 @@ COPY feature-flags.json ./feature-flags.json
 COPY scripts/clab/source-guard.mjs ./scripts/clab/source-guard.mjs
 ENV NODE_OPTIONS="--import /app/scripts/clab/source-guard.mjs"
 COPY scripts/ais-relay.cjs ./scripts/ais-relay.cjs
+# C-LAB licensed equity quotes (Twelve Data) required by ais-relay.cjs.
+COPY scripts/shared/twelvedata-quote.cjs ./scripts/shared/twelvedata-quote.cjs
 COPY scripts/_widget-response-parser.cjs ./scripts/_widget-response-parser.cjs
 COPY scripts/_widget-data-policy.cjs ./scripts/_widget-data-policy.cjs
 COPY scripts/_opensky-account-cooldown.cjs ./scripts/_opensky-account-cooldown.cjs

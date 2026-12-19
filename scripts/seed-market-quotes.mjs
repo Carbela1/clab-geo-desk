@@ -60,6 +60,7 @@ async function fetchMarketQuotes() {
   const previousPayloadPromise = readSeedSnapshot(CANONICAL_KEY);
   const avKey = process.env.ALPHA_VANTAGE_API_KEY;
   const finnhubKey = process.env.FINNHUB_API_KEY;
+  const twelveDataKey = process.env.TWELVE_DATA_API_KEY;
 
   const { quotes, providersUsed } = await fetchAuthorizedEquityQuotes({
     symbols: MARKET_SYMBOLS,
@@ -67,6 +68,7 @@ async function fetchMarketQuotes() {
     metaBySymbol: META_BY_SYMBOL,
     alphaVantageKey: avKey,
     finnhubKey,
+    twelveDataKey,
     fetchYahooQuote,
     yahooDelayMs: YAHOO_DELAY_MS,
   });
@@ -87,8 +89,8 @@ async function fetchMarketQuotes() {
 
   return {
     quotes: capQuoteSparklines(mergedQuotes),
-    finnhubSkipped: !finnhubKey && !avKey,
-    skipReason: (!finnhubKey && !avKey) ? authorizedProvidersMissingReason() : '',
+    finnhubSkipped: !finnhubKey && !avKey && !twelveDataKey,
+    skipReason: (!finnhubKey && !avKey && !twelveDataKey) ? authorizedProvidersMissingReason() : '',
     rateLimited: false,
     asOf: resolveMergedQuotesAsOf(quotes, mergedQuotes, previousPayload?.asOf, fetchedAt),
     // Catalog-only fresh count: auxiliary misses must not fail an otherwise

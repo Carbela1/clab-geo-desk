@@ -149,6 +149,7 @@ test('seedMarketQuotes: envelope fetchedAt matches seed-meta fetchedAt for one p
     ['MSFT', { name: 'Microsoft', display: 'Microsoft' }],
   ]);
   globalThis.FINNHUB_API_KEY = '';
+  globalThis.TWELVE_DATA_API_KEY = '';
   globalThis.fetchFinnhubQuoteDirect = async () => null;
   globalThis.envelopeRead = async () => null; // no previous payload to merge
   globalThis.planYahooRefresh = planYahooRefresh;
@@ -204,6 +205,7 @@ test('seedMarketQuotes: two consecutive cycles refresh only NQ auxiliaries after
     globalThis.MARKET_SYMBOLS.map((symbol) => [symbol, { name: symbol, display: symbol }]),
   );
   globalThis.FINNHUB_API_KEY = '';
+  globalThis.TWELVE_DATA_API_KEY = '';
   globalThis.fetchFinnhubQuoteDirect = async () => null;
   let previousPayload = null;
   globalThis.envelopeRead = async () => previousPayload;
@@ -255,6 +257,7 @@ test('seedMarketQuotes: publishes 1-minute stock sparklines capped to the dashbo
   globalThis.YAHOO_ONLY = new Set(globalThis.MARKET_SYMBOLS);
   globalThis.MARKET_META = new Map([['^NSEI', { name: 'Nifty 50', display: 'NIFTY' }]]);
   globalThis.FINNHUB_API_KEY = '';
+  globalThis.TWELVE_DATA_API_KEY = '';
   globalThis.fetchFinnhubQuoteDirect = async () => null;
   globalThis.envelopeRead = async () => null;
   globalThis.planYahooRefresh = planYahooRefresh;

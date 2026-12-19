@@ -9,7 +9,12 @@
  * Seeders consume this module's normalized `{ symbol, price, change, sparkline }`
  * shape instead of branching on provider-specific response objects.
  *
+ * C-LAB Geo Desk: Twelve Data (business plan, licensed for external display)
+ * runs first. Finnhub, Alpha Vantage and Yahoo stay switched off by
+ * feature-flags.json on the public site (personal-use tiers).
+ *
  * Order for equity seed fills:
+ *   0. Twelve Data batch /quote for US listings (TWELVE_DATA_API_KEY)
  *   1. Alpha Vantage REALTIME_BULK_QUOTES (cheap batch when key present)
  *   2. Finnhub per-symbol for remaining non-yahooOnly symbols
  *   3. Optional Yahoo residual via caller-supplied `fetchYahooQuote` (legacy
@@ -18,6 +23,9 @@
 
 import { CHROME_UA, sleep } from '../_seed-utils.mjs';
 import { fetchAvBulkQuotes } from '../_shared-av.mjs';
+import twelveData from './twelvedata-quote.cjs';
+
+const { fetchTwelveDataQuotes } = twelveData;
 
 export const MARKET_QUOTE_MIN_FRESH_COVERAGE_RATIO = 0.8;
 
@@ -112,6 +120,8 @@ export async function fetchFinnhubEquityQuote(symbol, apiKey, opts = {}) {
  * @param {Map<string, { name?: string; display?: string }> | Record<string, { name?: string; display?: string }>} [args.metaBySymbol]
  * @param {string | undefined} [args.alphaVantageKey]
  * @param {string | undefined} [args.finnhubKey]
+ * @param {string | undefined} [args.twelveDataKey]
+ * @param {typeof fetch} [args.twelveDataFetch] test seam
  * @param {(symbol: string) => Promise<NormalizedQuote | null>} [args.fetchYahooQuote]
  *   Optional residual path for yahooOnly / regional symbols. Omit to stay
  *   fully on authorized providers (gaps stay missing).
@@ -125,6 +135,8 @@ export async function fetchAuthorizedEquityQuotes({
   metaBySymbol = {},
   alphaVantageKey,
   finnhubKey,
+  twelveDataKey,
+  twelveDataFetch,
   fetchYahooQuote,
   yahooDelayMs = 200,
   finnhubPaceEvery = 10,
@@ -142,10 +154,24 @@ export async function fetchAuthorizedEquityQuotes({
 
   const avKey = alphaVantageKey ?? process.env.ALPHA_VANTAGE_API_KEY;
   const fhKey = finnhubKey ?? process.env.FINNHUB_API_KEY;
+  const tdKey = twelveDataKey ?? process.env.TWELVE_DATA_API_KEY;
+
+  // --- Licensed (C-LAB): Twelve Data batch for US listings ---
+  if (tdKey) {
+    const tdSymbols = symbols.filter((s) => !yahooOnlySet.has(s));
+    const tdResults = await fetchTwelveDataQuotes(tdSymbols, tdKey, twelveDataFetch ? { fetchImpl: twelveDataFetch } : {});
+    if (tdResults.size > 0) providersUsed.push('twelvedata');
+    for (const [sym, r] of tdResults) {
+      const q = { price: r.price, change: r.changePercent, sparkline: [] };
+      quotes.push(toSeedQuote(sym, q, meta.get(sym)));
+      covered.add(sym);
+      console.log(`  [TwelveData] ${sym}: $${q.price} (${q.change > 0 ? '+' : ''}${Number(q.change).toFixed(2)}%)`);
+    }
+  }
 
   // --- Primary authorized: Alpha Vantage bulk ---
   if (avKey) {
-    const avSymbols = symbols.filter((s) => !yahooOnlySet.has(s) && !s.endsWith('.NS'));
+    const avSymbols = symbols.filter((s) => !covered.has(s) && !yahooOnlySet.has(s) && !s.endsWith('.NS'));
     if (avSymbols.length > 0) {
       const avResults = await fetchAvBulkQuotes(avSymbols, avKey);
       if (avResults.size > 0 && !providersUsed.includes('alphavantage')) {
