@@ -1,0 +1,69 @@
+/* C-LAB Geo Desk standalone widget page: one panel fills the iframe. */
+html,
+body.clab-widget {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg, #0a0f0a);
+}
+
+#widgetRoot {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.clab-widget-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+
+.clab-widget-frame > .clab-widget-panel {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  margin: 0;
+  grid-row: auto !important;
+  grid-column: auto !important;
+}
+
+/* Dashboard-only chrome: drag handle, resize grip, collapse/close. */
+.clab-widget-panel .panel-resize-handle,
+.clab-widget-panel .panel-col-resize-handle,
+.clab-widget-panel .panel-drag-handle,
+.clab-widget-panel .panel-close-btn {
+  display: none !important;
+}
+
+.clab-widget-attribution {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  font-size: var(--fs-2xs);
+  line-height: 1.4;
+  color: var(--text-dim, #9ca3af);
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+}
+
+.clab-widget-attribution a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.clab-widget-message {
+  margin: auto;
+  padding: 16px;
+  color: var(--text-dim, #9ca3af);
+  font-family: system-ui, sans-serif;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* The site-wide footer is replaced by the attribution bar above. */
+body.clab-widget > .clab-footer-standalone {
+  display: none;
+}

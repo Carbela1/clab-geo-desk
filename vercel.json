@@ -146,7 +146,8 @@
     { "source": "/verify/", "destination": "/verify", "permanent": true },
     { "source": "/mcp-grant/", "destination": "/mcp-grant", "permanent": true },
     { "source": "/desktop-sign-in/", "destination": "/desktop-sign-in", "permanent": true },
-    { "source": "/embed/", "destination": "/embed", "permanent": true }
+    { "source": "/embed/", "destination": "/embed", "permanent": true },
+    { "source": "/widget/", "destination": "/widget", "permanent": true }
   ],
   "rewrites": [
     { "source": "/plugin/assets/boot-:attempt([0-9]+)/:asset([a-zA-Z0-9_.-]+\\.js)", "destination": "/plugin/assets/:asset" },
@@ -186,6 +187,7 @@
     { "source": "/.well-known/mcp/server.json", "destination": "/.well-known/mcp/server-card.json" },
     { "source": "/.well-known/http-message-signatures-directory", "destination": "/api/http-message-signatures-directory" },
     { "source": "/embed", "destination": "/embed.html" },
+    { "source": "/widget", "destination": "/widget/widget.html" },
     { "source": "/dashboard", "has": [{ "type": "host", "value": "tech.worldmonitor.app" }], "destination": "/dashboard-tech.html" },
     { "source": "/dashboard", "has": [{ "type": "host", "value": "finance.worldmonitor.app" }], "destination": "/dashboard-finance.html" },
     { "source": "/dashboard", "has": [{ "type": "host", "value": "commodity.worldmonitor.app" }], "destination": "/dashboard-commodity.html" },
@@ -611,7 +613,7 @@
       "headers": [{ "key": "Origin-Trial", "value": "AuCXuVDK3hZkPQ08HW7gbY6uLk4btX+6pMLZK6pqaCTR5yp0fNlTAbtuKq7tvF0oHVlS1ICLNHBDE8F+Ipo0yg4AAABXeyJvcmlnaW4iOiJodHRwczovL2VuZXJneS53b3JsZG1vbml0b3IuYXBwOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDB9" }]
     },
     {
-      "source": "/((?!docs|embed|embed\\.html|wm-widget-sandbox\\.html).*)",
+      "source": "/((?!docs|embed|embed\\.html|widget|wm-widget-sandbox\\.html).*)",
       "headers": [
         { "key": "Content-Signal", "value": "ai-train=yes, search=yes, ai-input=yes" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
@@ -652,6 +654,28 @@
         { "key": "Cache-Control", "value": "private, no-cache, must-revalidate" },
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), accelerometer=(), autoplay=(), bluetooth=(), display-capture=(), encrypted-media=(), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), midi=(), payment=(), picture-in-picture=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=(), tools=()" },
         { "key": "Content-Security-Policy", "value": "default-src 'self'; connect-src 'self' https: wss: blob: data:; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; font-src 'self' data: https:; media-src 'self' data: blob: https:; frame-src 'none'; frame-ancestors *; base-uri 'self'; object-src 'none'; form-action 'none'" }
+      ]
+    },
+    {
+      "source": "/widget",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Cache-Control", "value": "private, no-cache, must-revalidate" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), accelerometer=(), autoplay=(self \"https://www.youtube.com\" \"https://www.youtube-nocookie.com\"), bluetooth=(), display-capture=(), encrypted-media=(self \"https://www.youtube.com\" \"https://www.youtube-nocookie.com\"), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), midi=(), payment=(), picture-in-picture=(self \"https://www.youtube.com\" \"https://www.youtube-nocookie.com\"), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=(), tools=()" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; connect-src 'self' https: wss: blob: data:; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.youtube.com https://s.ytimg.com 'wasm-unsafe-eval'; worker-src 'self' blob:; font-src 'self' data: https:; media-src 'self' data: blob: https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; frame-ancestors *; base-uri 'self'; object-src 'none'; form-action 'none'" }
+      ]
+    },
+    {
+      "source": "/widget.html",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Cache-Control", "value": "private, no-cache, must-revalidate" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), accelerometer=(), autoplay=(self \"https://www.youtube.com\" \"https://www.youtube-nocookie.com\"), bluetooth=(), display-capture=(), encrypted-media=(self \"https://www.youtube.com\" \"https://www.youtube-nocookie.com\"), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), midi=(), payment=(), picture-in-picture=(self \"https://www.youtube.com\" \"https://www.youtube-nocookie.com\"), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=(), tools=()" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; connect-src 'self' https: wss: blob: data:; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.youtube.com https://s.ytimg.com 'wasm-unsafe-eval'; worker-src 'self' blob:; font-src 'self' data: https:; media-src 'self' data: blob: https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; frame-ancestors *; base-uri 'self'; object-src 'none'; form-action 'none'" }
       ]
     },
     {

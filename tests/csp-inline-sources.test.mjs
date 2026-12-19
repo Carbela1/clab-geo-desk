@@ -29,6 +29,8 @@ const EXEMPT = {
   'api/discord/oauth/callback.ts': '/api/discord/oauth/callback',
   'public/wm-widget-sandbox.html': '/wm-widget-sandbox.html',
   'embed.html': '/embed.html',
+  // C-LAB Geo Desk standalone widgets: own CSP (script-src 'self' + YouTube).
+  'widget.html': '/widget.html',
   // C-LAB Geo Desk: the upstream MCP App pages (plugin/market/country.html)
   // are removed, so their exemptions are retired with them.
 };

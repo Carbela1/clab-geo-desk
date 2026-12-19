@@ -158,6 +158,7 @@ export const AGENT_NOT_FOUND_PASSTHROUGH_PREFIXES = [
   '/developers',
   '/docs',
   '/embed',
+  '/widget',
   '/end-user-license-agreement',
   '/eula',
   '/favico',
