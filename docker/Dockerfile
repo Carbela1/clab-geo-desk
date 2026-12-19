@@ -73,6 +73,8 @@ RUN npm run build:pro
 # would chain build:blog (blog-site has its own lockfile, not installed here)
 # and the prebuild openapi/agent-skills generators.
 RUN npx tsc && npx vite build
+# C-LAB Geo Desk standalone widgets (/widget): own build, own chunk graph.
+RUN npx vite build --config vite.widget.config.ts && test -s dist/widget/widget.html
 RUN test -s dist/product-facts.json
 # The SPA entry point. vite.config.ts's dashboardHtmlOutputPlugin renames
 # index.html -> dashboard.html, and docker/nginx.conf.template both indexes it
