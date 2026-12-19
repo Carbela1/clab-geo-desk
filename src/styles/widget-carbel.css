@@ -67,11 +67,11 @@ html[data-skin="carbel"] .clab-widget-panel .panel-header {
   background: var(--bg-secondary);
   border-bottom: 1px solid var(--border);
 }
-html[data-skin="carbel"] .clab-widget-panel .panel-title {
-  font: 600 11px/1.2 var(--font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #7d6224;
+/* The host card shows the title; keep the header only for its controls. */
+html[data-skin="carbel"] .clab-widget-panel .panel-title,
+html[data-skin="carbel"] .clab-widget-panel .panel-header .panel-info-btn,
+html[data-skin="carbel"] .clab-widget-panel .panel-header [class*="info"] {
+  display: none;
 }
 html[data-skin="carbel"] .clab-widget-panel .panel-content {
   padding: 12px 14px;
