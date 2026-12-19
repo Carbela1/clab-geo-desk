@@ -12,6 +12,7 @@
 import { defineConfig, type ConfigEnv, type PluginOption, type UserConfig } from 'vite';
 import { resolve } from 'node:path';
 import dashboardConfig from './vite.config';
+import { shouldEmitPublicSourceMaps } from './shared/source-map-policy';
 
 // Dashboard-only output steps (PWA precache, dashboard.html variants, Sentry upload).
 const DROPPED_PLUGIN_PREFIXES = [
@@ -47,6 +48,9 @@ export default defineConfig(async (env: ConfigEnv): Promise<UserConfig> => {
       outDir: 'dist/widget',
       emptyOutDir: true,
       copyPublicDir: false,
+      // No Sentry upload here (its plugin is dropped), so never emit hidden
+      // maps: they would ship publicly in dist/widget/.
+      sourcemap: shouldEmitPublicSourceMaps(process.env),
       rollupOptions: {
         ...base.build?.rollupOptions,
         input: { widget: resolve(__dirname, 'widget.html') },

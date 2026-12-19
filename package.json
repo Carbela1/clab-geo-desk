@@ -139,7 +139,7 @@
     "build:agent-skills": "node scripts/build-agent-skills-index.mjs",
     "prebuild": "npm run docs:dates -- --fetch-history && npm run product:facts && npm run build:openapi && npm run build:agent-skills",
     "build": "npm run security:vite-env-secrets -- --strict-local && npm run build:blog:raw && npm run build:pro && npm run build:crawlable-corpus && npm run build:sitemap && tsc && vite build && npm run build:widget",
-    "build:widget": "vite build --config vite.widget.config.ts",
+    "build:widget": "npm run security:vite-env-secrets -- --strict-local && vite build --config vite.widget.config.ts",
     "prebuild:desktop": "npm run product:facts",
     "build:desktop": "npm run security:vite-env-secrets -- --strict-local && node scripts/generate-third-party-notices.mjs && node scripts/build-sidecar-handlers.mjs && tsc && vite build",
     "prebuild:full": "npm run docs:dates -- --fetch-history && npm run product:facts",

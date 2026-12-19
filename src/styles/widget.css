@@ -41,7 +41,7 @@ body.clab-widget {
 .clab-widget-attribution {
   flex: 0 0 auto;
   padding: 4px 8px;
-  font-size: 11px;
+  font-size: var(--fs-2xs);
   line-height: 1.4;
   color: var(--text-dim, #9ca3af);
   border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
@@ -57,7 +57,9 @@ body.clab-widget {
   margin: auto;
   padding: 16px;
   color: var(--text-dim, #9ca3af);
-  font: 14px/1.5 system-ui, sans-serif;
+  font-family: system-ui, sans-serif;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
   text-align: center;
 }
 
