@@ -99,6 +99,7 @@
       "scripts/shared/market-quote-refresh.cjs",
       "scripts/shared/market-seed-universe.cjs",
       "scripts/shared/oil-quote-provenance.cjs",
+      "scripts/shared/twelvedata-quote.cjs",
       "scripts/shared/notification-dedup.cjs",
       "scripts/shared/notification-link-suppression.cjs",
       "scripts/shared/notify-fields.cjs",
