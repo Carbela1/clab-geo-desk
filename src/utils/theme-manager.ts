@@ -7,8 +7,9 @@ const STORAGE_KEY = 'worldmonitor-theme';
 const DEFAULT_THEME: Theme = 'dark';
 
 function resolveThemeColor(theme: Theme, variant: string | undefined): string {
-  if (theme === 'dark') return variant === 'happy' ? '#1A2332' : '#0a0f0a';
-  return variant === 'happy' ? '#FAFAF5' : '#f8f9fa';
+  // C-LAB Geo Desk: Carbel night navy / paper (src/theme/theme.json themeColor).
+  if (theme === 'dark') return variant === 'happy' ? '#1A2332' : '#0A0F27';
+  return variant === 'happy' ? '#FAFAF5' : '#FCFBF7';
 }
 
 function updateThemeMetaColor(theme: Theme, variant = document.documentElement.dataset.variant): void {
