@@ -94,7 +94,12 @@ jobs:
           # Restate the pair on the hand-written HTML, docs and blog surfaces,
           # or seo-geo-residue fails on any new ranked count.
           npm run resilience:coverage
-          node scripts/check-crawlable-live-pulse.mjs
+          # C-LAB Geo Desk: no 10-day live-pulse freshness gate here. The
+          # pulse is refreshed only by upstream's weekly job, which needs
+          # worldmonitor.app and WORLDMONITOR_API_KEY (both off-limits in this
+          # fork), so the gate went red on every PR 10 days after the last
+          # capture. The corpus build still dates every claim from the
+          # snapshot's own capturedAt.
           npm run build:crawlable-corpus
           npm run build:sitemap
           npm run build:llms-full
