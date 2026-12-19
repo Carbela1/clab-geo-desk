@@ -1684,6 +1684,20 @@
       ]
     },
     {
+      "host": "api.twelvedata.com",
+      "provider": "api.twelvedata.com",
+      "kind": "structured",
+      "observed": true,
+      "license": "Provider terms for this upstream API/dataset; verify before redistribution",
+      "attribution": "Credit api.twelvedata.com and link to the original upstream API/dataset.",
+      "status": "terms-review",
+      "references": [
+        {
+          "path": "scripts/shared/twelvedata-quote.cjs"
+        }
+      ]
+    },
+    {
       "host": "api.typesafe.ai",
       "provider": "api.typesafe.ai",
       "kind": "structured",

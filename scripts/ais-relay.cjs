@@ -3713,6 +3713,9 @@ async function startSatelliteSeedLoop() {
 // so Vercel handlers serve from cache (avoids Yahoo 429 from Vercel IPs)
 // ─────────────────────────────────────────────────────────────
 const FINNHUB_API_KEY = process.env.FINNHUB_API_KEY || '';
+// C-LAB: licensed equity source (Twelve Data business plan, external display).
+const TWELVE_DATA_API_KEY = process.env.TWELVE_DATA_API_KEY || '';
+const { fetchTwelveDataQuotes } = require('./shared/twelvedata-quote.cjs');
 const MARKET_SEED_INTERVAL_MS = 300_000; // 5 min
 const MARKET_SEED_TTL = 7200; // 2h — survive extended Yahoo/upstream outages
 const _configuredYahooRefreshIntervalMs = Number(process.env.MARKET_YAHOO_REFRESH_INTERVAL_MS);
@@ -4017,20 +4020,29 @@ async function seedMarketQuotes() {
   const finnhubSymbols = MARKET_SYMBOLS.filter((s) => !YAHOO_ONLY.has(s));
   const yahooSymbols = MARKET_SYMBOLS.filter((s) => YAHOO_ONLY.has(s));
 
+  if (TWELVE_DATA_API_KEY && finnhubSymbols.length > 0) {
+    const td = await fetchTwelveDataQuotes(finnhubSymbols, TWELVE_DATA_API_KEY);
+    for (const [symbol, r] of td) {
+      const meta = MARKET_META.get(symbol);
+      freshQuotes.push({ symbol, name: meta?.name || symbol, display: meta?.display || symbol, price: r.price, change: r.changePercent, sparkline: [] });
+      lastTradeAtBySymbol.set(symbol, r.lastTradeAt);
+    }
+  }
+
   if (FINNHUB_API_KEY && finnhubSymbols.length > 0) {
     const results = await Promise.all(finnhubSymbols.map((s) => fetchFinnhubQuoteDirect(s, FINNHUB_API_KEY)));
     for (let i = 0; i < finnhubSymbols.length; i++) {
       const r = results[i];
       const symbol = finnhubSymbols[i];
       const meta = MARKET_META.get(symbol);
-      if (r) {
+      if (r && !freshQuotes.some((q) => q.symbol === symbol)) {
         freshQuotes.push({ symbol, name: meta?.name || symbol, display: meta?.display || symbol, price: r.price, change: r.changePercent, sparkline: [] });
         lastTradeAtBySymbol.set(symbol, r.lastTradeAt);
       }
     }
   }
 
-  const missedFinnhub = FINNHUB_API_KEY
+  const missedFinnhub = (FINNHUB_API_KEY || TWELVE_DATA_API_KEY)
     ? finnhubSymbols.filter((s) => !freshQuotes.some((q) => q.symbol === s))
     : finnhubSymbols;
   const yahooPlan = planYahooRefresh({
@@ -4067,7 +4079,7 @@ async function seedMarketQuotes() {
   const retainedCount = quotes.length - freshQuotes.length;
   const yahooSuccessCount = freshQuotes.length - freshCountBeforeYahoo;
   const coveredByYahoo = finnhubSymbols.every((s) => quotes.some((q) => q.symbol === s));
-  const skipped = !FINNHUB_API_KEY && !coveredByYahoo;
+  const skipped = !FINNHUB_API_KEY && !TWELVE_DATA_API_KEY && !coveredByYahoo;
   const redisKey = `market:quotes:v1:${[...MARKET_SYMBOLS].sort().join(',')}`;
   // Compute once and thread through every write below so the envelopes'
   // _seed.fetchedAt and seed-meta.fetchedAt agree for this one publish,
@@ -4194,7 +4206,15 @@ async function seedCommodityQuotes() {
 async function seedSectorSummary() {
   const sectors = [];
 
-  if (FINNHUB_API_KEY) {
+  if (TWELVE_DATA_API_KEY) {
+    const td = await fetchTwelveDataQuotes(SECTOR_SYMBOLS, TWELVE_DATA_API_KEY);
+    for (const s of SECTOR_SYMBOLS) {
+      const r = td.get(s);
+      if (r) sectors.push({ symbol: s, name: s, change: r.changePercent });
+    }
+  }
+
+  if (sectors.length === 0 && FINNHUB_API_KEY) {
     const results = await Promise.all(SECTOR_SYMBOLS.map((s) => fetchFinnhubQuoteDirect(s, FINNHUB_API_KEY)));
     for (let i = 0; i < SECTOR_SYMBOLS.length; i++) {
       const r = results[i];
