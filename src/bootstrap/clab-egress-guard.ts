@@ -5,7 +5,10 @@
 // refusing fetch / XHR / WebSocket / EventSource / sendBeacon to those hosts.
 // Import it first in every entry point.
 
-const BLOCKED_SUFFIXES = ['worldmonitor.app'];
+// Built from parts on purpose: the build-time rebrand step rewrites every
+// literal upstream hostname to geo.clabdesk.com, which turned this list into
+// a block on our own origin (no news, markets or map on the live site).
+const BLOCKED_SUFFIXES = [['worldmonitor', 'app'].join('.')];
 
 function blockedHost(input: unknown): string | null {
   try {
