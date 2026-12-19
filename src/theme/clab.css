@@ -9,14 +9,18 @@
 
 /* Carbel look: wordmark like the CARBEL logo (bold, tracked), a thin gold rule under the header,
    tracked caps panel titles, numbers in JetBrains Mono with tabular figures. */
-.header { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--clab-secondary) 55%, transparent); }
-.clab-brand .logo, .clab-brand .logo-mobile { font-family: var(--clab-font-body); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--text); }
-html[lang="he"] .clab-brand .logo, html[lang="he"] .clab-brand .logo-mobile { font-family: var(--clab-font-body); }
+.header { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--clab-secondary, #C5A253) 55%, transparent); }
+.clab-brand .logo, .clab-brand .logo-mobile { font-family: var(--clab-font-body, sans-serif); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--text); }
+html[lang="he"] .clab-brand .logo, html[lang="he"] .clab-brand .logo-mobile { font-family: var(--clab-font-body, sans-serif); }
 .clab-logo-mark { border-radius: 50%; }
 .panel-title { font-weight: 700; letter-spacing: .08em; }
-.panel { border-radius: var(--clab-radius-sm); }
-::selection { background: color-mix(in srgb, var(--clab-secondary) 35%, transparent); color: var(--text); }
-:focus-visible { outline-color: var(--clab-signal); }
+.panel { border-radius: var(--clab-radius-sm, 6px); }
+::selection { background: color-mix(in srgb, var(--clab-secondary, #C5A253) 35%, transparent); color: var(--text); }
+:focus-visible { outline-color: var(--clab-signal, #1C7257); }
+/* Error panel headers tint red over the navy surface (#351d37); upstream #ff4444 is 4.45:1 there.
+   A lighter red keeps AA (5.5:1). Light theme keeps upstream's own error text colour. */
+html:not([data-theme="light"]) .panel-header-error .panel-title,
+html:not([data-theme="light"]) .panel-header-error .panel-count { color: #ff6b6b; }
 
 .clab-brand { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; }
 .clab-logo-mark { width: 22px; height: 22px; flex-shrink: 0; }
