@@ -67,7 +67,19 @@ const paletteVars = (p: Palette) => `
   --input-bg: ${p.inputBg};
   --panel-bg: ${p.panelBg};
   --panel-border: ${p.panelBorder};
-  --map-bg: ${p.mapBg};`;
+  --map-bg: ${p.mapBg};
+  --map-grid: ${p.mapGrid};
+  --map-country: ${p.mapCountry};
+  --map-stroke: ${p.mapStroke};
+  /* Carbel signal colours: emerald for "up/ok/active", gold for live marks. Severity scales stay upstream. */
+  --green: ${p.signal};
+  --green-text: ${p.signalText};
+  --semantic-positive: ${p.signal};
+  --semantic-positive-text: ${p.signalText};
+  --status-live: ${p.live};
+  --status-live-text: ${p.signalText};
+  --clab-live: ${p.live};
+  --clab-signal: ${p.signal};`;
 
 export function buildThemeCss(): string {
   return `/* generated from src/theme/theme.json */
@@ -82,11 +94,15 @@ export function buildThemeCss(): string {
   --clab-radius-md: ${theme.radius.md};
   --clab-radius-lg: ${theme.radius.lg};
   --font-mono: var(--clab-font-mono);
+  /* Carbel type: Hanken Grotesk for UI text (upstream default is mono), JetBrains Mono for data. */
+  --font-body-base: var(--clab-font-body);
   --radius-sm: var(--clab-radius-sm);${paletteVars(theme.colors.dark)}
 }
 [data-theme="light"] {${paletteVars(theme.colors.light)}
 }
 html[lang="he"] { --font-body-base: var(--clab-font-hebrew); }
+/* Keep the user's "system font" preference working over the brand default. */
+[data-font="system"] { --font-body-base: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
 `;
 }
 

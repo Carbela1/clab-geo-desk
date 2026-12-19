@@ -1,0 +1,27 @@
+Fonts in this folder
+====================
+
+All three families are published under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org). The copyright notice and the licence reference
+are embedded in every file. The files are served from this site only; no font
+is requested from a third party.
+
+Source: Google Fonts, fetched 2026-12-01. Files are unmodified.
+
+assistant-hebrew.woff2          Assistant, variable weight 200-800, Hebrew subset, v3.000
+  Copyright 2020 The Assistant Project Authors (https://github.com/hafontia/Assistant).
+  Copyright 2010 The Source Sans Pro Authors (https://github.com/adobe-fonts/source-sans-pro),
+  with Reserved Font Name 'Source'.
+
+
+hanken-grotesk-latin.woff2      Hanken Grotesk, variable weight 100-900, Latin subset, v3.013
+  Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
+
+jetbrains-mono-latin.woff2      JetBrains Mono, variable weight 100-800, Latin subset, v2.211
+  Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+
+SHA-256
+4889f1d1e6c849b92b35142a21e301dea7082c79ed5cc33f3bbd482d2b65b083  assistant-hebrew.woff2
+1f21c6eaa0000f3329cfcfac966b43d5bebf5aa610303e33294ac31bc6f4bb59  hanken-grotesk-latin.woff2
+1e06740a02a443fb7f3eeda8fcaa685a0f6c620e3f01e6666e847295469ce3ad  jetbrains-mono-latin.woff2
