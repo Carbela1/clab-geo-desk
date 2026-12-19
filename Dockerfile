@@ -51,7 +51,7 @@ ENV VITE_ANALYTICS_ENABLED=false
 RUN NODE_OPTIONS=--max-old-space-size=5120 npx tsc && NODE_OPTIONS=--max-old-space-size=5120 npx vite build \
     && rm -rf dist/.well-known  # C-LAB: upstream agent/MCP/API metadata is not served
 # C-LAB Geo Desk standalone widgets (/widget): own build, own chunk graph.
-RUN npx vite build --config vite.widget.config.ts && test -s dist/widget/widget.html
+RUN NODE_OPTIONS=--max-old-space-size=5120 npx vite build --config vite.widget.config.ts && test -s dist/widget/widget.html
 # docker/nginx.conf's error_page points 5xx at /500.html; if the copy ever
 # breaks, nginx silently falls back to its stock error page.
 RUN test -s dist/500.html
