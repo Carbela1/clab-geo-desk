@@ -48,7 +48,7 @@ ENV VITE_ANALYTICS_ENABLED=false
 
 # Build the Vite frontend (outputs to dist/)
 # Skip blog build — blog-site has its own deps not installed here
-RUN npx tsc && npx vite build \
+RUN NODE_OPTIONS=--max-old-space-size=5120 npx tsc && NODE_OPTIONS=--max-old-space-size=5120 npx vite build \
     && rm -rf dist/.well-known  # C-LAB: upstream agent/MCP/API metadata is not served
 # docker/nginx.conf's error_page points 5xx at /500.html; if the copy ever
 # breaks, nginx silently falls back to its stock error page.
