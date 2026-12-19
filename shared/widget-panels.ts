@@ -18,6 +18,13 @@ export const WIDGET_PANEL_IDS = [
   'liquidity-shifts',
   'stablecoins',
   'national-debt',
+  'polymarket',
+  'crypto',
+  'cot-positioning',
+  'yield-curve',
+  'economic-calendar',
+  'material-events',
+  'macro-tiles',
 ] as const;
 
 export type WidgetPanelId = (typeof WIDGET_PANEL_IDS)[number];
