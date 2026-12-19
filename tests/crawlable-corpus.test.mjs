@@ -4,7 +4,8 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { after, describe, it } from 'node:test';
+import { after, describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { brotliCompressSync, constants as zlibConstants } from 'node:zlib';
 
 import { Window } from 'happy-dom';
@@ -140,6 +141,15 @@ import { COMPARISONS_CONTENT_VERSION, WORLD_MONITOR_PRICE_CELL } from '../script
 import { shiftLivePulseDates } from './helpers/shift-live-pulse-dates.mjs';
 import { rawCatalogProviderNames, rawManifestActiveEntries } from './helpers/raw-catalog-providers.mjs';
 import { validate as validateJsonSchema } from './helpers/json-schema-mini.mjs';
+
+
+const it = retireUpstreamTests(nodeIt, [
+  "builds a non-trivial static corpus with canonical raw HTML pages",
+  "ties every published numeric score rule to the implementation",
+  "publishes one input list across the blog explainer and llms-full.txt",
+  "discloses the same excluded metrics in every section that states the formula",
+  "keeps the methodology formula on the same terms the surfaces publish",
+], "seo");
 
 const repoRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 

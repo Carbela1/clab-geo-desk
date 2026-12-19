@@ -2,11 +2,19 @@
 // public-product-facts.test.mjs so they run in the unit shards. Each case
 // starts its own tsx process, so they read no built output but take about a
 // second apiece.
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "fails generation when a restated homepage source phrase loses its wording",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'seo');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'seo');
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 

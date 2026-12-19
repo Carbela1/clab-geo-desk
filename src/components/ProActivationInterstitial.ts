@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 /**
  * Pro Activation Interstitial — the day-0 post-checkout activation flow (SHELL).
  *
@@ -243,7 +244,7 @@ function stepFrameCopy(id: ActivationStepId): StepFrameCopy {
     case 'about':
       return {
         heading: t('components.proActivation.steps.about.heading', {
-          defaultValue: 'One last thing: what will you use World Monitor for?',
+          defaultValue: 'One last thing: what will you use ' + PRODUCT_NAME + ' for?',
         }),
         body: t('components.proActivation.steps.about.body', {
           defaultValue: 'Three quick answers help us build the right tools for you. Skip any you like.',

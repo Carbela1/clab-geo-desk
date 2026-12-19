@@ -146,7 +146,8 @@ describe('every page entry installs the fallbacks first', () => {
 
   it('finds the page entries', () => {
     // Without this, a broken HTML scan would leave the check below vacuously green.
-    assert.ok(scripts.length >= 10, `expected at least 10 entry scripts, found ${scripts.join(', ')}`);
+    // C-LAB Geo Desk: upstream-only entries (plugin, market, country, mcp-grant, desktop sign-in) are removed.
+    assert.ok(scripts.length >= 5, `expected at least 5 entry scripts, found ${scripts.join(", ")}`);
     assert.ok(scripts.includes('src/main.ts'));
   });
 

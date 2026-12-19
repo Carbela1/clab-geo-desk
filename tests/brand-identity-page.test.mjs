@@ -4,7 +4,18 @@
 //
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
+
+
+const it = retireUpstreamTests(nodeIt, [
+  "opens with the brand-named H1 and a NAP table crawlers can quote",
+  "names the same lookalike hosts in llms.txt as on the brand page, with the canonical site (#11509)",
+  "cites press mentions that already name World Monitor and link the product",
+  "names both Wikidata items so agents can resolve the product, not only the founder (#7373)",
+  "is advertised on catalog, llms, agents, and IndexNow discovery surfaces",
+  "keeps index.html linked to the canonical Organization without redeclaring it",
+], "seo");
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 

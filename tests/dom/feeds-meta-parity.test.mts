@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it as vitestIt } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
 
 import {
   CANONICAL_FEEDS,
@@ -28,6 +29,13 @@ import {
   browserCategoryFeeds,
 } from '../../shared/news-catalog-browser';
 import type { Feed } from '@/types';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "matches FULL_FEEDS, FEEDS, ON_DEMAND_FEEDS, CANONICAL_FEEDS, and INTEL_SOURCES bit-for-bit": 'switchedOff',
+  "preserves multi-URL language matching via urlLangs for non-English locales": 'switchedOff',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 function projectMeta(feed: Feed | FeedMeta) {
   const urlLangs = 'url' in feed

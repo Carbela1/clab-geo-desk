@@ -1,3 +1,5 @@
+// C-LAB Geo Desk: describes the upstream World Monitor MCP service as-is; the
+// Settings pages that render it are hidden while upstreamAccounts is off.
 /**
  * AI agents a user can connect to the World Monitor MCP server, and the
  * fastest verified path into each one. Rendered by Settings → AI Agents and

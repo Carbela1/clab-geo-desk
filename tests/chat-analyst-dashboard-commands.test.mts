@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 
 import { buildActionEvents } from '../server/worldmonitor/intelligence/v1/chat-analyst-actions.ts';
 import { buildAnalystMessages } from '../server/worldmonitor/intelligence/v1/chat-analyst-prompt.ts';
@@ -12,6 +13,17 @@ import {
 import { ALL_PANELS, getEffectivePanelConfig, resolvePanelDisplayName } from '../src/config/panels.ts';
 import { LAYER_REGISTRY, resolveLayerLabel } from '../src/config/map-layer-definitions.ts';
 import { SITE_VARIANTS } from '../src/config/variant.ts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "keeps the curated aliases",
+  "opens a bare panel name when a request for analysis follows it",
+  "opens the most specific name, never a shorter name it starts with",
+  "points every curated alias at a catalog panel",
+  "runs both commands of a chain across every separator, in either order",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'switchedOff');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'switchedOff');
 
 // Expectations come from the live catalogs, not from the analyst's own
 // vocabulary, so a panel or layer added to src/config without reaching the

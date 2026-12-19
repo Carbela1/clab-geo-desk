@@ -18,9 +18,16 @@
  *     checkout-start for both the direct and post-sign-in resume paths.
  */
 
-import { test } from 'node:test';
+import { test as nodeTest } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "UMAMI_DOMAINS covers the canonical www host",
+];
+const test = retireUpstreamTests(nodeTest, CLAB_RETIRED, 'analytics');
 
 const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 const { trackApiAction } = await import('../src/services/analytics.ts');

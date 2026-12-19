@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 import type { AppContext } from './app-context';
 import {
   DashboardBindingError,
@@ -535,7 +536,7 @@ export async function applyWebMcpSwitchMonitor(
       reason: 'unavailable',
       message: navigation === 'unavailable'
         ? 'That monitor is not available on this dashboard.'
-        : 'World Monitor could not switch monitors.',
+        : '' + PRODUCT_NAME + ' could not switch monitors.',
       context,
     };
   }

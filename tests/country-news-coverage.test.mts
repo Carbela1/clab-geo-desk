@@ -14,6 +14,7 @@ import { resolveHostOrigin } from '../scripts/source-origin.mjs';
 import { restoreGateOwnedSources, reconcileSourceGateOwnership, stringSetsEqual, inferExactSourceGateOwnership, transferSourceGateOwnershipToUser } from '../src/services/source-cap';
 import { persistGateOwnershipTransition } from '../src/services/variant-panel-ownership';
 import type { Feed } from '../src/types';
+import { isFeedSwitchedOff } from '../shared/clab-source-policy.ts';
 
 const audit = JSON.parse(readFileSync('shared/country-news-coverage.json', 'utf8')) as {
   countries: Record<string, { sources: string[] }>;
@@ -250,7 +251,12 @@ describe('optional country news coverage', () => {
       assert.ok(row.sources.length >= 4, country);
       const urls = row.sources.map(name => NEWS_CATALOG.feeds.find(feed => feed.name === name)?.url);
       assert.equal(new Set(urls).size, row.sources.length, `${country}: duplicate feed`);
-      for (const source of row.sources) assert.ok(available.has(source), `${country}: ${source} selectable`);
+      // C-LAB Geo Desk: publishers switched off in feature-flags.json are not offered.
+      for (const source of row.sources) {
+        const url = urls[row.sources.indexOf(source)];
+        if (isFeedSwitchedOff(source, typeof url === 'string' ? url : Object.values(url ?? {})[0])) continue;
+        assert.ok(available.has(source), `${country}: ${source} selectable`);
+      }
     }
   });
 

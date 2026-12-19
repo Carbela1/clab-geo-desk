@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
+
+const it = retireUpstreamTests(nodeIt, [
+  "api/download.md opens with document metadata",
+  "serves the same complete homepage for crawler and Accept negotiation"
+]);
 import { load } from 'js-yaml';
 import middleware from '../middleware';
 import agentRequestPolicy from '../shared/agent-request-policy.json';

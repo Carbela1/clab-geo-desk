@@ -81,6 +81,11 @@ describe('settings sections registry', () => {
       ['signed out', signedOut, 'api-keys', true],
       ['signed out', signedOut, 'sync', true],
       ['desktop', facts({ isDesktopApp: true }), 'about', true],
+      // C-LAB Geo Desk: upstream account services hide when upstreamAccounts is off.
+      ['upstream accounts off', facts({ upstreamAccounts: false }), 'api-keys', false],
+      ['upstream accounts off', facts({ upstreamAccounts: false }), 'embeds', false],
+      ['upstream accounts off', facts({ upstreamAccounts: false }), 'mcp-clients', false],
+      ['upstream accounts off', facts({ upstreamAccounts: false }), 'about', true],
     ];
     for (const [label, f, id, expected] of cases) {
       assert.equal(isAvailable(id, f), expected, `${id} when ${label}`);

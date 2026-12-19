@@ -30,6 +30,22 @@ const NOT_RUN_IN_CI: Record<string, string> = {
     'flaky: each test runs 1.9-2.5 min against its own 180s timeout and timed out at 1440px (CI run 43799166185)',
   'e2e/settings-diagnostics-layout.spec.ts':
     'broken on Linux: at 1.5x text the traffic log overflows its card by 27px (passes on macOS; CI run 43792167531)',
+  'e2e/mcp-market-built.spec.ts':
+    "C-LAB Geo Desk: tests the MCP Apps views (plugin.html) of World Monitor's hosted MCP server, which this fork does not ship (variant-smoke-pro-webmcp has no plugin parts)",
+  'e2e/mcp-news-map.spec.ts':
+    "C-LAB Geo Desk: tests the MCP Apps views (plugin.html) of World Monitor's hosted MCP server, which this fork does not ship (variant-smoke-pro-webmcp has no plugin parts)",
+  'e2e/plugin-country-view.spec.ts':
+    "C-LAB Geo Desk: tests the MCP Apps views (plugin.html) of World Monitor's hosted MCP server, which this fork does not ship (variant-smoke-pro-webmcp has no plugin parts)",
+  'e2e/plugin-deep-link.spec.ts':
+    "C-LAB Geo Desk: tests the MCP Apps views (plugin.html) of World Monitor's hosted MCP server, which this fork does not ship (variant-smoke-pro-webmcp has no plugin parts)",
+  'e2e/plugin-display-modes.spec.ts':
+    "C-LAB Geo Desk: tests the MCP Apps views (plugin.html) of World Monitor's hosted MCP server, which this fork does not ship (variant-smoke-pro-webmcp has no plugin parts)",
+  'e2e/plugin-host-sandbox-origin.spec.ts':
+    "C-LAB Geo Desk: tests the MCP Apps views (plugin.html) of World Monitor's hosted MCP server, which this fork does not ship (variant-smoke-pro-webmcp has no plugin parts)",
+  'e2e/plugin-loader.spec.ts':
+    "C-LAB Geo Desk: tests the MCP Apps views (plugin.html) of World Monitor's hosted MCP server, which this fork does not ship (variant-smoke-pro-webmcp has no plugin parts)",
+  'e2e/plugin-news-metering.spec.ts':
+    "C-LAB Geo Desk: tests the MCP Apps views (plugin.html) of World Monitor's hosted MCP server, which this fork does not ship (variant-smoke-pro-webmcp has no plugin parts)",
 };
 
 // Specs a CI script reaches by test title (-g) instead of by file path. The

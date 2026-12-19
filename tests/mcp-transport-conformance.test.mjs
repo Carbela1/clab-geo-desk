@@ -2,7 +2,8 @@
 // this suite binds the real handler to a localhost HTTP listener so socket,
 // SSE, Last-Event-ID, and Mcp-Session-Id behavior are exercised on the wire.
 
-import { describe, it, beforeEach, afterEach } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt, beforeEach, afterEach } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -17,6 +18,13 @@ import {
   makeProDeps,
 } from './helpers/mcp-pro-deps.mjs';
 import { assertJsonRpcError, assertJsonRpcResult } from './helpers/mcp-jsonrpc-schema.mjs';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "api/mcp.ts — /.well-known/mcp dual-role alias",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'seo');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'seo');
 
 const originalEnv = { ...process.env };
 

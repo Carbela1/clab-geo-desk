@@ -29,6 +29,7 @@ import {
   EMBED_KEY_PLACEHOLDER,
 } from '@/embed/embed-url';
 import { declareOverlay } from '@/utils/open-modal';
+import { PRODUCT_NAME } from '@/config/brand';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const source = readFileSync(resolve(root, 'src/app/event-handlers.ts'), 'utf8');
@@ -69,6 +70,7 @@ const Harness = new Function(
   'getCurrentTheme',
   'SITE_VARIANT',
   'declareOverlay',
+  'PRODUCT_NAME',
   `${js}\nreturn Harness;`,
 )(
   buildEmbedIframeSnippet,
@@ -83,6 +85,7 @@ const Harness = new Function(
   // The real one, so the dialog's reload contract is observable here rather
   // than stubbed away (a source-text harness must name every free identifier).
   declareOverlay,
+  PRODUCT_NAME,
 );
 
 const MAP_STATE = {

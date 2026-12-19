@@ -20,6 +20,8 @@ import {
   resolveVercelSkewDeploymentId,
 } from './shared/vercel-skew-protection';
 import { VARIANT_META, type VariantMeta } from './src/config/variant-meta';
+import { brandHtmlPlugin, brandThemePlugin, upstreamUrlRewritePlugin } from './src/theme/brand-vite-plugins';
+import clabTheme from './src/theme/theme.json';
 import { CLIENT_COMPAT } from './src/bootstrap/client-compat';
 import {
   WEB_DASHBOARD_VARIANTS,
@@ -1208,6 +1210,9 @@ export default defineConfig(({ mode, command }) => {
           });
         },
       },
+      brandHtmlPlugin(),
+      brandThemePlugin(),
+      upstreamUrlRewritePlugin(),
       htmlVariantPlugin(activeMeta, activeVariant, isDesktopBuild),
       ...(skewDeploymentId ? [createVercelSkewProtectionPlugin(skewDeploymentId)] : []),
       firstPartyChunkManifestPlugin(),
@@ -1217,7 +1222,7 @@ export default defineConfig(({ mode, command }) => {
       // Variant subdomain SEO pages only make sense on the web deployment,
       // which is always the 'full' build (variant selection is runtime by
       // hostname). Desktop and dedicated VITE_VARIANT builds skip it.
-      !isDesktopBuild && activeVariant === 'full' && variantDashboardHtmlPlugin(),
+      // C-LAB Geo Desk ships only the full variant: no per-variant dashboard HTML.
       webMcpDevSecurityHeadersPlugin(),
       polymarketPlugin(),
       rssProxyPlugin(),
@@ -1235,9 +1240,9 @@ export default defineConfig(({ mode, command }) => {
 
         includeAssets: [
           'offline.html',
-          'favico/favicon.ico',
-          'favico/apple-touch-icon.png',
-          'favico/favicon-32x32.png',
+          'favicon.ico',
+          clabTheme.logo.appleTouchIcon.slice(1),
+          clabTheme.logo.mark.slice(1),
         ],
         // Manifest install icons stay advertised in manifest.webmanifest, but
         // they are fetched on demand instead of forced into first-visit SW
@@ -1252,48 +1257,27 @@ export default defineConfig(({ mode, command }) => {
           scope: '/',
           display: 'standalone',
           orientation: 'any',
-          theme_color: '#0a0f0a',
-          background_color: '#0a0f0a',
+          theme_color: clabTheme.colors.dark.themeColor,
+          background_color: clabTheme.colors.dark.bg,
           categories: activeMeta.categories,
-          screenshots: [
-            {
-              src: '/pwa/dashboard-wide.webp',
-              sizes: '1440x900',
-              type: 'image/webp',
-              form_factor: 'wide',
-              label: 'World Monitor desktop dashboard with conflict zones, intelligence hotspots, and live news',
-            },
-            {
-              src: '/pwa/dashboard-narrow.webp',
-              sizes: '390x844',
-              type: 'image/webp',
-              form_factor: 'narrow',
-              label: 'World Monitor mobile map with conflict zones and intelligence hotspots',
-            },
-          ],
           shortcuts: [
             {
               name: 'Dashboard',
-              description: 'Open the live global intelligence dashboard',
+              description: 'Open the live dashboard',
               url: '/dashboard',
-              icons: [{ src: '/favico/android-chrome-96x96.png', sizes: '96x96', type: 'image/png' }],
-            },
-            {
-              name: 'Stocks',
-              description: 'Open stock research and market data',
-              url: '/stocks',
-              icons: [{ src: '/favico/android-chrome-96x96.png', sizes: '96x96', type: 'image/png' }],
+              icons: [{ src: clabTheme.logo.icon192, sizes: '192x192', type: 'image/png' }],
             },
           ],
+          // Rendered by scripts/clab/gen-pwa-icons.mjs from the brand mark.
           icons: [
-            { src: '/favico/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
-            { src: '/favico/android-chrome-384x384.png', sizes: '384x384', type: 'image/png' },
-            { src: '/favico/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
-            { src: '/favico/worldmonitor-icon-1024.png', sizes: '1024x1024', type: 'image/png' },
-            { src: '/favico/worldmonitor-maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
-            { src: '/favico/worldmonitor-maskable-384.png', sizes: '384x384', type: 'image/png', purpose: 'maskable' },
-            { src: '/favico/worldmonitor-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-            { src: '/favico/worldmonitor-maskable-1024.png', sizes: '1024x1024', type: 'image/png', purpose: 'maskable' },
+            { src: '/brand/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: '/brand/maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+            { src: '/brand/icon-384.png', sizes: '384x384', type: 'image/png', purpose: 'any' },
+            { src: '/brand/maskable-384.png', sizes: '384x384', type: 'image/png', purpose: 'maskable' },
+            { src: '/brand/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: '/brand/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+            { src: '/brand/icon-1024.png', sizes: '1024x1024', type: 'image/png', purpose: 'any' },
+            { src: '/brand/maskable-1024.png', sizes: '1024x1024', type: 'image/png', purpose: 'maskable' },
           ],
         },
 
@@ -1458,9 +1442,7 @@ export default defineConfig(({ mode, command }) => {
           embed: resolve(__dirname, 'embed.html'),
           settings: resolve(__dirname, 'settings.html'),
           liveChannels: resolve(__dirname, 'live-channels.html'),
-          mcpGrant: resolve(__dirname, 'mcp-grant.html'),
           verify: resolve(__dirname, 'verify.html'),
-          desktopSignIn: resolve(__dirname, 'desktop-sign-in.html'),
         },
         output: {
           // onlyExplicitManualChunks keeps the panel clusters from forming
@@ -1488,7 +1470,13 @@ export default defineConfig(({ mode, command }) => {
             // fetched the stylesheet for import('./App'), and a failed download
             // aborted the dashboard boot (WORLDMONITOR-XT). Guarded by
             // tests/dashboard-critical-css.test.mjs.
-            if (id.endsWith('/src/styles/base-layer.css')) {
+            // C-LAB Geo Desk: the brand theme and layout CSS ride in the same
+            // deferred dashboard stylesheet, so they never render-block.
+            if (
+              id.endsWith('/src/styles/base-layer.css')
+              || id === '\0virtual:clab-theme.css'
+              || id.endsWith('/src/theme/clab.css')
+            ) {
               return 'dashboard-styles';
             }
             if (id.includes('node_modules')) {

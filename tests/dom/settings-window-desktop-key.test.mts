@@ -8,10 +8,17 @@
  * (`wm-desktop-cloud-access`, same origin). Without it the window cannot tell a
  * signed-out user from a free one, so the badge stays neutral, never a warning.
  */
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
 
 import { initTestI18n } from './helpers/i18n.mts';
 import { DESKTOP_CLOUD_ACCESS_HINT_KEY } from '@/services/desktop-cloud-access-hint';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "names the box \"Desktop key\" and says API-plan keys also work": 'pro',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 let keyPresent = false;
 

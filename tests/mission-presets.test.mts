@@ -1,4 +1,5 @@
-import { describe, it, before, beforeEach, after, afterEach } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt, before, beforeEach, after, afterEach } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { build } from 'esbuild';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -44,6 +45,14 @@ import {
   getMissionPickerGroups,
 } from '../src/components/mission-picker-popover.ts';
 import { MARKET_WATCHLIST_STORAGE_KEY } from '../src/services/market-watchlist.ts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "defines protective-travel on the full variant, behind the focus entitlement, asking for countries",
+  "uses known panel and layer keys without duplicate ids",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'switchedOff');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'switchedOff');
 
 class MemoryStorage {
   private store = new Map<string, string>();

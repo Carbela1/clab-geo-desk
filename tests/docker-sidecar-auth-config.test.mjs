@@ -5,8 +5,13 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import test from 'node:test';
+import nodeTest from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { createTempDir, removeTempDir } from './helpers/temp-dir.mjs';
+
+const test = Object.assign(retireUpstreamTests(nodeTest, [
+  "Docker forwards the desktop-key relay settings and the headers the relay reads",
+], "brand"), { describe: nodeTest.describe, before: nodeTest.before, after: nodeTest.after, beforeEach: nodeTest.beforeEach, afterEach: nodeTest.afterEach, mock: nodeTest.mock });
 
 const root = resolve(import.meta.dirname, '..');
 

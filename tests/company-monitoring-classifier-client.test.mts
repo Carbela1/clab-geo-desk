@@ -132,7 +132,7 @@ describe('company-monitoring classifier client', () => {
     assert.equal(headers['HTTP-Referer'], 'https://worldmonitor.app');
     assert.equal(headers['X-Title'], 'World Monitor');
     assert.equal(headers['X-OpenRouter-Metadata'], 'enabled');
-    assert.match(headers['User-Agent'], /^WorldMonitor-CompanyMonitoring\//);
+    assert.match(headers['User-Agent'], /^CLabGeoDesk\//);
 
     const body = JSON.parse(String(requestInit?.body));
     assert.deepEqual(body, {

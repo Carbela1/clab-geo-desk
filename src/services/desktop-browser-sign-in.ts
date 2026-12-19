@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 /**
  * Desktop Sign in through the system browser (#9396 follow-up). Rust's
  * `start_desktop_browser_sign_in` opens www.worldmonitor.app, waits for the
@@ -36,7 +37,7 @@ export interface BrowserSignInDeps {
 
 export type BrowserSignInResult = 'signed_in' | 'fallback' | 'cancelled' | 'failed';
 
-const TRY_AGAIN_SOON = 'Could not reach World Monitor. Try again in a moment.';
+const TRY_AGAIN_SOON = 'Could not reach ' + PRODUCT_NAME + '. Try again in a moment.';
 const FAILURE_MESSAGES: Record<string, string> = {
   timed_out: 'Sign-in timed out. Click Sign in to try again.',
   invalid_grant: 'Sign-in link expired. Click Sign in to try again.',

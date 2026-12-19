@@ -1,0 +1,76 @@
+{
+  "$comment": "C-LAB Geo Desk theme tokens, matched to the Carbel Investments site (carbelinvest.com, assets/tokens.css + brand.css 'Sage & Stone'): paper and stone surfaces, ink and navy text, emerald signal, gold live marks; Hanken Grotesk, Assistant (Hebrew) and JetBrains Mono, self-hosted from /fonts/carbel/ (OFL). Dark mode is the same palette at night: deep navy surfaces. The brand-theme Vite plugin turns this file into CSS custom properties that override the upstream palette (light and dark).",
+  "logo": {
+    "mark": "/brand/logo-mark.svg",
+    "wordmark": "/brand/logo-wordmark.svg",
+    "favicon": "/favicon.ico",
+    "appleTouchIcon": "/brand/apple-touch-icon.png",
+    "icon192": "/brand/icon-192.png",
+    "icon512": "/brand/icon-512.png",
+    "maskable512": "/brand/maskable-512.png",
+    "ogImage": "/brand/og-image.png"
+  },
+  "fonts": {
+    "body": "'Hanken Grotesk', 'Assistant', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif",
+    "mono": "'JetBrains Mono', 'Assistant', ui-monospace, SFMono-Regular, Menlo, monospace",
+    "hebrew": "'Assistant', 'Hanken Grotesk', system-ui, Arial, sans-serif"
+  },
+  "radius": {
+    "sm": "6px",
+    "md": "12px",
+    "lg": "24px"
+  },
+  "colors": {
+    "brandPrimary": "#1C7257",
+    "brandPrimaryContrast": "#ffffff",
+    "brandSecondary": "#C5A253",
+    "dark": {
+      "bg": "#0A0F27",
+      "bgSecondary": "#0D1330",
+      "surface": "#111938",
+      "surfaceHover": "#18214A",
+      "border": "#232D57",
+      "borderStrong": "#3A4677",
+      "text": "#F4F2EC",
+      "textSecondary": "#C7CDE2",
+      "textDim": "#9CA3C0",
+      "textFaint": "#959CB9",
+      "accent": "#E8C96B",
+      "inputBg": "#0D1330",
+      "panelBg": "#111938",
+      "panelBorder": "#232D57",
+      "mapBg": "#070B1F",
+      "mapGrid": "#121B42",
+      "mapCountry": "#141E46",
+      "mapStroke": "#34437E",
+      "signal": "#4CC39A",
+      "signalText": "#4CC39A",
+      "live": "#E8C96B",
+      "themeColor": "#0A0F27"
+    },
+    "light": {
+      "bg": "#FCFBF7",
+      "bgSecondary": "#F1EEE5",
+      "surface": "#FFFFFF",
+      "surfaceHover": "#F6F3EC",
+      "border": "#E4E0D6",
+      "borderStrong": "#C9C3B5",
+      "text": "#131626",
+      "textSecondary": "#4B5063",
+      "textDim": "#5E6375",
+      "textFaint": "#5E6375",
+      "accent": "#16225C",
+      "inputBg": "#FCFBF7",
+      "panelBg": "#FFFFFF",
+      "panelBorder": "#E4E0D6",
+      "mapBg": "#EEF1F5",
+      "mapGrid": "#DCE2EA",
+      "mapCountry": "#F1EEE5",
+      "mapStroke": "#C9C3B5",
+      "signal": "#1C7257",
+      "signalText": "#155C45",
+      "live": "#C5A253",
+      "themeColor": "#FCFBF7"
+    }
+  }
+}

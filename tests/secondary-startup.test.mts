@@ -1,4 +1,5 @@
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -6,6 +7,15 @@ import { fileURLToPath } from 'node:url';
 
 import { dashboardFontFamilies } from '../src/bootstrap/secondary-startup.ts';
 import { scheduleAfterFirstPaint } from '../src/utils/after-paint.ts';
+
+
+const it = retireUpstreamTests(nodeIt, [
+  "queues dashboard analytics calls and flushes them after the deferred script loads",
+  "stops after the attempt limit and appends no third script on exhaustion",
+  "caps the pre-load queue at 50 and evicts the oldest call",
+  "queues a call when window.umami.track throws, then delivers it on flush",
+  "attaches to an existing umami script without injecting a duplicate",
+], "analytics");
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, '..');

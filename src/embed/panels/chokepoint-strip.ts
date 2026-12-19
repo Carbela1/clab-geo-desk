@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 import { t } from '@/services/i18n';
 import { SupplyChainServiceClient } from '@/services/generated-rpc-clients';
 import type { ChokepointInfo } from '@/generated/client/worldmonitor/supply_chain/v1/service_client';
@@ -114,7 +115,7 @@ export async function mountEmbedChokepointStrip(root: HTMLElement, apiKey: strin
   attribution.href = buildWorldMonitorAttributionUrl(new URL('/dashboard', window.location.origin).toString(), getReferrerHost());
   attribution.target = '_blank';
   attribution.rel = 'noopener noreferrer';
-  attribution.textContent = 'Chokepoint Monitor by World Monitor';
+  attribution.textContent = 'Chokepoint Monitor by ' + PRODUCT_NAME + '';
   wrap.appendChild(attribution);
 
   root.appendChild(wrap);

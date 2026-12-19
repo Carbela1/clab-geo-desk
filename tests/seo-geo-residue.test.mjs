@@ -8,7 +8,39 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
+
+// C-LAB Geo Desk: upstream sitemaps, llms briefs, compare pages and the World
+// Monitor homepage SEO copy are removed in this fork.
+const it = retireUpstreamTests(nodeIt, [
+  "variant robots.txt authorises the www sitemap for cross-host submission",
+  "does not reverse CCBot Disallow:/ and does not invent msvalidate.01",
+  "llms-full.txt is a 150–400 KB corpus, not a near-duplicate index",
+  "llms-full inlines the generated forecast-accuracy record, not only an index link",
+  "keeps the public runtime-manifest link usable in llms-full",
+  "gives the full corpus unique headings and a complete, resolvable contents list (#7749)",
+  "homepage as-of date tracks the published pulse, not a hand-set stamp (#8701)",
+  "links the real documentation file, not the dead DOCUMENTATION.md blob path",
+  "states coverage with the two-part definition pinned to the live snapshot",
+  "states CRI ranking coverage on docs and blog pages as the snapshot pair",
+  "states the approved audience line on the homepage and in home.md",
+  "restates hand-written coverage from the newest snapshot",
+  "serves a root sitemap index listing exactly the three robots-declared sitemaps",
+  "keeps the local URL set in sitemap-main.xml without blog/docs overlap",
+  "measures the local member lastmod and never fabricates foreign lastmod",
+  "lists every sitemap /compare/ URL in llms.txt and the generated llms-full corpus",
+  "keeps the llms.txt Comparisons section in sync with the generator, between Answer Blocks and Live Instances",
+  "derives one query-led discovery entry per compare route, matching the sitemap set exactly",
+  "links the Liveuamap FAQ answer to the comparison page on the homepage and its agent mirror",
+  "stays under the llms.txt ceiling with every current figure at its longest",
+  "states current figures without a volatile inventory claim",
+  "matches the generator over the latest pulse snapshot, whatever the build clock reads",
+  "sits ahead of the common questions and is dated from the snapshot capture",
+  "states the military air count with its UTC time on the figure line and the question link",
+  "states a compact value when the full one is too long, and drops a figure neither fits",
+  "rewrites the section and the question values in place, and drops what a snapshot cannot state"
+]);
 import { fileURLToPath } from 'node:url';
 
 import { comparisonDiscoveryEntries } from '../scripts/build-comparison-pages.mjs';

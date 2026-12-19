@@ -29,11 +29,8 @@ const EXEMPT = {
   'api/discord/oauth/callback.ts': '/api/discord/oauth/callback',
   'public/wm-widget-sandbox.html': '/wm-widget-sandbox.html',
   'embed.html': '/embed.html',
-  // MCP App resources: the MCP server inlines them and the host renders them
-  // in its own sandbox, under the host's CSP.
-  'plugin.html': null,
-  'market.html': null,
-  'country.html': null,
+  // C-LAB Geo Desk: the upstream MCP App pages (plugin/market/country.html)
+  // are removed, so their exemptions are retired with them.
 };
 const EXEMPT_DIRS = ['api/mcp/ui/'];
 

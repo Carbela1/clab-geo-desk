@@ -11,7 +11,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { fileURLToPath } from 'node:url';
 import { Window } from 'happy-dom';
 
@@ -26,6 +27,13 @@ import {
 } from '../scripts/comparison-shortlist.mjs';
 import { computeStats } from '../scripts/docs-stats.mjs';
 import { PERSON_ID, SOFTWARE_ID } from '../src/config/schema-graph-ids.ts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "describes the rendered comparison matrix headers in both llms files",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'seo');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'seo');
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SLUG = 'best-geopolitical-risk-dashboards';

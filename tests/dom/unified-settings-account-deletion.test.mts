@@ -288,7 +288,7 @@ describe('UnifiedSettings account page in French', () => {
     expect(text('.manage-billing-btn')).toBe(fr.components.billingState.manageBilling);
     expect(text('[data-settings-signout]')).toBe(fr.settings.signOut);
     expect(text('.account-deletion-title')).toBe(fr.settings.account.deletion.heading);
-    expect(text('.account-deletion-desc')).toBe(fr.settings.account.deletion.desc);
+    expect(text('.account-deletion-desc')).toBe(fr.settings.account.deletion.desc.replace('{{appName}}', 'C-LAB Geo Desk'));
 
     page.querySelector<HTMLButtonElement>('[data-delete-account]')!.click();
     const dialog = document.querySelector<HTMLElement>('.account-deletion-dialog')!;

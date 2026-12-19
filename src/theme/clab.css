@@ -1,0 +1,79 @@
+/* C-LAB Geo Desk layout additions (unlayered, so they win over upstream @layer base).
+   Colours, fonts and radii come from theme.json via virtual:clab-theme.css. */
+
+/* Carbel brand fonts, self-hosted (same OFL files as carbelinvest.com; licence in /fonts/carbel/LICENSE.txt).
+   CSP font-src is 'self', so nothing is fetched from a third party. */
+@font-face{font-family:"Hanken Grotesk";font-weight:100 900;font-style:normal;font-display:swap;src:url(/fonts/carbel/hanken-grotesk-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Assistant";font-weight:200 800;font-style:normal;font-display:swap;src:url(/fonts/carbel/assistant-hebrew.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-style:normal;font-display:swap;src:url(/fonts/carbel/jetbrains-mono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Carbel look: wordmark like the CARBEL logo (bold, tracked), a thin gold rule under the header,
+   tracked caps panel titles, numbers in JetBrains Mono with tabular figures. */
+.header { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--clab-secondary, #C5A253) 55%, transparent); }
+.clab-brand .logo, .clab-brand .logo-mobile { font-family: var(--clab-font-body, sans-serif); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--text); }
+html[lang="he"] .clab-brand .logo, html[lang="he"] .clab-brand .logo-mobile { font-family: var(--clab-font-body, sans-serif); }
+.clab-logo-mark { border-radius: 50%; }
+.panel-title { font-weight: 700; letter-spacing: .08em; }
+.panel { border-radius: var(--clab-radius-sm, 6px); }
+::selection { background: color-mix(in srgb, var(--clab-secondary, #C5A253) 35%, transparent); color: var(--text); }
+:focus-visible { outline-color: var(--clab-signal, #1C7257); }
+/* Error panel headers tint red over the navy surface (#351d37); upstream #ff4444 is 4.45:1 there.
+   A lighter red keeps AA (5.5:1). Light theme keeps upstream's own error text colour. */
+html:not([data-theme="light"]) .panel-header-error .panel-title,
+html:not([data-theme="light"]) .panel-header-error .panel-count { color: #ff6b6b; }
+
+.clab-brand { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; }
+.clab-logo-mark { width: 22px; height: 22px; flex-shrink: 0; }
+
+/* Legal footer: AGPL source link + HE/EN disclaimer, visible on every viewport. */
+.site-footer.clab-footer {
+  height: auto;
+  max-height: none;
+  min-height: 28px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 1px;
+  padding: 3px 12px;
+}
+.clab-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+  font-size: calc(10px * var(--wm-panel-effective-scale, 1));
+  line-height: 1.35;
+  color: var(--text-dim);
+  text-align: center;
+}
+.clab-footer-row a { color: var(--text-secondary); text-decoration: underline; text-underline-offset: 2px; }
+.clab-footer-disclaimer { color: var(--text-secondary); }
+/* The upstream news-coverage line (#7085) mounts into this footer as a
+   role="status" live region. Keep it: on desktop it is a third, one-line row;
+   on mobile the upstream rule clips it to screen readers. Never display:none,
+   which drops it from the accessibility tree. */
+.site-footer.clab-footer .status-panel-container { flex: 0 0 auto; text-align: center; }
+
+@media (max-width: 768px) {
+  .site-footer.clab-footer {
+    height: auto;
+    max-height: none;
+    padding: 4px 8px calc(4px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--border);
+  }
+  .site-footer.clab-footer > .clab-footer-row { display: flex; }
+}
+
+.clab-footer-standalone { position: relative; margin-top: 16px; }
+
+/* RTL: keep numerals/tickers readable and mirror the header spacing. */
+html[dir="rtl"] .clab-brand { flex-direction: row-reverse; }
+
+/* Pro upsell is off: never reserve space for the upstream Pro banner. */
+html.wm-pro-banner-reserved #app::before { content: none !important; display: none !important; }
+html.wm-pro-banner-reserved .pro-banner-slot,
+.pro-banner-slot:empty { min-height: 0 !important; height: 0 !important; display: none !important; }
+html.wm-pro-banner-reserved .skeleton-shell { height: 100vh !important; }
+.clab-lang-toggle { font: inherit; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
+.clab-lang-toggle:hover { background: var(--surface-hover); }

@@ -120,7 +120,7 @@ describe('ForecastPanel resolution chips', () => {
       .flatMap(([k, v]) => (typeof v === 'object' && v ? flat(v as Record<string, unknown>, `${prefix}${k}.`) : [[`${prefix}${k}`, String(v)]]));
     const en = new Map(flat(resolution('en')));
     const locales = readdirSync('src/locales').filter((f) => f.endsWith('.json') && !f.startsWith('en.')).map((f) => f.slice(0, -5));
-    expect(locales).toHaveLength(27);
+    expect(locales).toHaveLength(28); // 27 upstream catalogs plus the fork's he
     for (const locale of locales) {
       const strings = new Map(flat(resolution(locale)));
       expect([...strings.keys()].sort(), locale).toEqual([...en.keys()].sort());

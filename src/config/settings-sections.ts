@@ -22,6 +22,11 @@ export interface SettingsFacts {
   readonly panels: { readonly on: number; readonly total: number };
   readonly sourcesOn: number;
   readonly theme: 'auto' | 'dark' | 'light';
+  /**
+   * C-LAB Geo Desk: UPSTREAM_ACCOUNTS_ENABLED. API keys, embeds and the MCP
+   * connector are upstream account services; false hides them. Unset = shown.
+   */
+  readonly upstreamAccounts?: boolean;
 }
 
 /** A home-row summary as data. The view formats it, so this file stays i18n-free. */
@@ -114,15 +119,19 @@ export const SETTINGS_GROUPS = [
     id: 'developer', labelKey: 'settings.groups.developer', sections: [
       {
         id: 'api-keys', labelKey: 'settings.sections.apiKeys', descKey: 'settings.descriptions.apiKeys', owner: 'shell', badge: 'pro',
+        // C-LAB Geo Desk: API keys, embeds and the MCP connector are upstream
+        // account services (worldmonitor.app); hidden while upstreamAccounts is off.
+        available: (f) => f.upstreamAccounts !== false,
         keywordsKey: 'settings.keywords.apiKeys',
       },
       {
         id: 'embeds', labelKey: 'settings.sections.embeds', descKey: 'settings.descriptions.embeds', owner: 'shell', badge: 'pro',
-        available: (f) => f.embedAccess,
+        available: (f) => f.upstreamAccounts !== false && f.embedAccess,
         keywordsKey: 'settings.keywords.embeds',
       },
       {
         id: 'mcp-clients', labelKey: 'settings.sections.aiAgents', descKey: 'settings.descriptions.aiAgents', owner: 'shell',
+        available: (f) => f.upstreamAccounts !== false,
         keywordsKey: 'settings.keywords.aiAgents',
       },
     ],

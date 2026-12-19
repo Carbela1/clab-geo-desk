@@ -173,3 +173,6 @@ src-tauri/notices/*
 
 # Uphill run reports (.agents/uphill/ holds the config)
 .uphill/
+
+# C-LAB Geo Desk: generated on the VPS by scripts/clab/deploy-vps.sh
+/Caddyfile

@@ -5,7 +5,16 @@
 //
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import test from 'node:test';
+import nodeTest from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "desktop settings give blocked users an exact help path",
+  "every locale describes the launched key flow instead of a waitlist",
+  "license-key help is discoverable from docs navigation and support",
+];
+const test = retireUpstreamTests(nodeTest, CLAB_RETIRED, 'pro');
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 

@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 /**
  * Renders a claim evidence card (#9092) as escaped markup for the /verify page.
  * Every sentence describes coverage: who reported it, how independent they are,
@@ -30,7 +31,7 @@ export function claimVerdictView(card: ClaimCard): VerdictView {
   if (card.state === 'not-found') {
     return {
       tone: 'not-found',
-      title: 'Not in WorldMonitor\'s current sources',
+      title: 'Not in ' + PRODUCT_NAME + '\'s current sources',
       body: 'No headline in the live digest reports this. That does not make it false: it may be too new, too local, or worded differently. Try the key names and numbers.',
     };
   }
@@ -395,7 +396,7 @@ function renderLocationPreviewHtml(trace: PhysicalVerdictTraceView | null): stri
   if (abstentionRule) {
     reason = ABSTENTION_HINTS[abstentionRule]!;
   } else if (st && st.locationConfidence < MIN_UNSEEN_LOCATION_CONFIDENCE) {
-    reason = `Location confidence (${Math.round(st.locationConfidence * 100)}%) is below the ${minPct}% pinning threshold, so WorldMonitor abstained from pinning a point.`;
+    reason = `Location confidence (${Math.round(st.locationConfidence * 100)}%) is below the ${minPct}% pinning threshold, so ${PRODUCT_NAME} abstained from pinning a point.`;
   } else {
     reason = `No location cleared the ${minPct}% pinning threshold. Provide explicit coordinates or a specific city/airport/strait name to anchor sensors.`;
   }

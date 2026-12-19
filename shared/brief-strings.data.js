@@ -3038,5 +3038,118 @@ export const BRIEF_STRINGS = {
       "other": "habari {n}"
     },
     "teams.more": "… na {n} zaidi katika toleo kamili"
+  },
+  "he": {
+    "phase.breaking": "מתפתח עכשיו",
+    "phase.developing": "בהתפתחות",
+    "phase.sustained": "מתמשך",
+    "phase.fading": "דועך",
+    "coverage.label": "סיקור: {text}",
+    "coverage.single": "מקור יחיד",
+    "coverage.tier4": {
+      "one": "מקור אחד ({n}), כולו בדרג 4",
+      "two": "{n} מקורות, כולם בדרג 4",
+      "other": "{n} מקורות, כולם בדרג 4"
+    },
+    "coverage.independent": {
+      "one": "מקור עצמאי אחד ({n})",
+      "two": "{n} מקורות עצמאיים",
+      "other": "{n} מקורות עצמאיים"
+    },
+    "threat.critical": "קריטי",
+    "threat.high": "גבוה",
+    "threat.medium": "בינוני",
+    "threat.low": "נמוך",
+    "greeting.morning": "בוקר טוב.",
+    "greeting.afternoon": "צהריים טובים.",
+    "greeting.evening": "ערב טוב.",
+    "greeting.hello": "שלום",
+    "mag.coverBlurb": {
+      "one": "סיפור אחד ({n}) שעיצב את העולם היום.",
+      "two": "{n} סיפורים שעיצבו את העולם היום.",
+      "other": "{n} סיפורים שעיצבו את העולם היום."
+    },
+    "mag.issue": "גיליון № {issue}",
+    "mag.swipeToBegin": "החליקו / ↔ כדי להתחיל",
+    "mag.digest01": "תקציר / 01",
+    "mag.digest02": "תקציר / 02 — במבט מהיר",
+    "mag.digest03": "תקציר / 03 — על השולחן",
+    "mag.digest03a": "תקציר / 03a — על השולחן",
+    "mag.digest03b": "תקציר / 03b — על השולחן",
+    "mag.digest04": "תקציר / 04 — אותות",
+    "mag.topOfHour": "בראש השעה",
+    "mag.statClusters": "אשכולות ידיעות שנקלטו ב-24 השעות האחרונות",
+    "mag.statMultiSource": "אירועים שאושרו בכמה מקורות",
+    "mag.statSurfaced": "סיפורים שהועלו בתקציר זה",
+    "mag.numbersToday": "המספרים של היום",
+    "mag.signalWindow": "חלון אותות · {date}",
+    "mag.storiesFollow": "הסיפורים בהמשך ←",
+    "mag.endOfDigest": "סוף התקציר · הסיפורים בהמשך ←",
+    "mag.todaysThreads": "הסיפורים של היום",
+    "mag.signalsToWatch": "אותות למעקב",
+    "mag.whatWouldChange": "מה ישנה את התמונה.",
+    "mag.deskWatching": "מה הדסק עוקב אחריו.",
+    "mag.continued": "… המשך.",
+    "mag.source": "מקור",
+    "mag.whyImportant": "למה זה חשוב",
+    "mag.backKicker": "תודה שקראתם",
+    "mag.backHeadline1": "סוף",
+    "mag.backHeadline2": "השידור.",
+    "mag.nextBrief": "התקציר הבא · 08:00 {tz}",
+    "mag.share": "שיתוף",
+    "mag.shareAria": "שיתוף התקציר",
+    "mag.shareText": "ה-WorldMonitor Brief שלי להיום:",
+    "mag.shareCopyPrompt": "העתיקו את הקישור:",
+    "mag.navHint": "← → / החלקה / גלילה",
+    "carousel.issue": "גיליון Nº {issue}",
+    "carousel.threadsLine": {
+      "one": "סיפור אחד ({n}) שעיצב את העולם היום.",
+      "two": "{n} סיפורים שעיצבו את העולם היום.",
+      "other": "{n} סיפורים שעיצבו את העולם היום."
+    },
+    "carousel.openFull": "לתקציר המלא ←",
+    "carousel.digestOnDesk": "תקציר / על השולחן",
+    "carousel.todaysThreads": "הסיפורים של היום",
+    "digest.header": "WorldMonitor Daily Digest — {date}",
+    "digest.levelLine": {
+      "one": "{level} (אירוע אחד, {n})",
+      "two": "{level} ({n} אירועים)",
+      "other": "{level} ({n} אירועים)"
+    },
+    "digest.andMore": "... ועוד {n}",
+    "digest.viewDashboard": "ללוח המלא ← worldmonitor.app",
+    "digest.unsubscribe": "ביטול ההרשמה לתקציר היומי",
+    "digest.openMagazine": "לפתיחת מגזין ה-WorldMonitor Brief שלכם",
+    "digest.execSummaryCaps": "תקציר מנהלים",
+    "digest.telegramCaption": "WorldMonitor Brief — {date}",
+    "digest.threadsOnDesk": {
+      "one": "סיפור אחד ({n}) על השולחן היום.",
+      "two": "{n} סיפורים על השולחן היום.",
+      "other": "{n} סיפורים על השולחן היום."
+    },
+    "subject.intel": "WorldMonitor Intelligence Brief — {date}",
+    "subject.digest": "WorldMonitor Digest — {date}",
+    "email.shortened": "הודעה זו קוצרה כדי להתאים לתיבת הדואר.",
+    "email.events": "אירועים",
+    "email.openDashboard": "לפתיחת הלוח",
+    "email.ctaOpenBrief": "לפתיחת ה-WorldMonitor Brief שלכם ←",
+    "email.ctaCaption": "המגזין האישי שלכם. נפתח בדפדפן — גללו או החליקו בין הסיפורים של היום.",
+    "email.readFullBrief": "לקריאת התקציר המלא",
+    "email.seeAllStories": {
+      "one": "לצפייה בידיעה ({n}) בלוח",
+      "two": "לצפייה בכל {n} הידיעות בלוח",
+      "other": "לצפייה בכל {n} הידיעות בלוח"
+    },
+    "email.execSummary": "תקציר מנהלים",
+    "email.signalsToWatch": "אותות למעקב:",
+    "teams.openBrief": "לפתיחת ה-WorldMonitor Brief שלכם",
+    "teams.openDashboard": "לפתיחת הלוח",
+    "teams.execSummary": "תקציר מנהלים",
+    "teams.stories": {
+      "one": "ידיעה אחת ({n})",
+      "two": "{n} ידיעות",
+      "other": "{n} ידיעות"
+    },
+    "teams.more": "… ועוד {n} בתקציר המלא"
   }
 };

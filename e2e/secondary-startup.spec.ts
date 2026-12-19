@@ -52,7 +52,10 @@ test.describe('secondary startup work', () => {
     await page.evaluate(() => {
       (window as unknown as { __wmRunDeferredIdle?: () => void }).__wmRunDeferredIdle?.();
     });
-    await expect.poll(() => secondaryRequests.some((url) => url.includes('abacus.worldmonitor.app/script.js'))).toBe(true);
+    // C-LAB Geo Desk: upstream Umami analytics is removed, so idle startup
+    // must never fetch it (or anything else on worldmonitor.app).
+    await page.waitForLoadState('networkidle');
+    expect(secondaryRequests.filter((url) => url.includes('worldmonitor.app'))).toEqual([]);
     expect(secondaryRequests.some((url) => url.includes('www.youtube.com/iframe_api'))).toBe(false);
   });
 });

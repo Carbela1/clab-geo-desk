@@ -3,7 +3,8 @@
  * real class and its real subscribeAuthState wiring so removing the
  * constructor subscription cannot leave account A's data rendered for B.
  */
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
 
 import { initTestI18n } from './helpers/i18n.mts';
 import type { UnifiedSettingsConfig } from '@/components/UnifiedSettings';
@@ -15,6 +16,15 @@ import type {
   EntitlementVerificationStatus,
 } from '@/services/entitlements';
 import type { McpClientInfo, McpQuota } from '@/services/mcp-clients';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "keeps successful zero distinct from unavailable quota and recovers": 'pro',
+  "offers the canonical MCP endpoint and one-click links when no clients are connected": 'pro',
+  "rebuilds MCP capability from B across reset, free, and Pro snapshots": 'pro',
+  "stops quota polling when the open AI Agents page loses mcpAccess": 'pro',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 let session: AuthSession = signedIn('A');
 const authListeners: Array<(state: AuthSession) => void> = [];

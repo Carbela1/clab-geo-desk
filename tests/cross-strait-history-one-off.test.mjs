@@ -234,7 +234,7 @@ describe('Cross-Strait history Railway one-off', () => {
       HISTORY_POSTFLIGHT_PROGRAM,
       /intel-history:ingest-health:military:cross-strait-activity:v1:run:' \+ runId/,
     );
-    assert.match(HISTORY_POSTFLIGHT_PROGRAM, /'User-Agent': 'WorldMonitor-Cross-Strait-One-Off\/1\.0'/);
+    assert.match(HISTORY_POSTFLIGHT_PROGRAM, /'User-Agent': 'CLabGeoDesk-Cross-Strait-One-Off\/1\.0'/);
     assert.match(SANDBOX_SEED_PROGRAM, /WM_ONE_OFF_HISTORY_RECEIPT=1 node --eval/);
     assert.match(SANDBOX_SEED_PROGRAM, /node --eval [\s\S]* "\$run_id"/);
     const syntax = spawnSync('/bin/sh', ['-n'], { input: SANDBOX_SEED_PROGRAM, encoding: 'utf8' });

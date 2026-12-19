@@ -1,5 +1,10 @@
-import { expect, test } from '@playwright/test';
+import { expect, test as upstreamTest } from '@playwright/test';
+import { retireUpstreamTests } from './_lib/clab-retired';
 import { evidenceScreenshot } from './evidence-screenshot';
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const test = retireUpstreamTests(upstreamTest, {
+  'collapsed resized video panels release rows in the bottom grid (#10185)': 'switchedOff',
+});
 
 const LIVE_VIDEO_FIRST_PANEL_ORDER = [
   'live-news',

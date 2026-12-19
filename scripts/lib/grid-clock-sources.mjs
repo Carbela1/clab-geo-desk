@@ -123,7 +123,7 @@ function readCaiso(payload, nowMs) {
 
 async function fetchJson(fetchImpl, url) {
   const response = await fetchImpl(url, {
-    headers: { 'User-Agent': 'WorldMonitor/1.0 (+https://www.worldmonitor.app)', Accept: 'application/geo+json, application/json' },
+    headers: { 'User-Agent': 'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)', Accept: 'application/geo+json, application/json' },
     signal: AbortSignal.timeout(12_000), redirect: 'error',
   });
   if (!response.ok) {

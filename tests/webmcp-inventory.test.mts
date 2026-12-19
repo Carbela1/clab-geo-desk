@@ -15,6 +15,7 @@ import {
   WEBMCP_MISSION_PICKER_REASONS,
 } from '../src/config/webmcp.ts';
 import { SITE_VARIANTS } from '../src/config/variant.ts';
+import { isPanelSwitchedOff } from '../src/config/clab-features.ts';
 import {
   VARIANT_DEFAULTS,
   getEffectivePanelConfig,
@@ -714,11 +715,13 @@ describe('WebMCP canonical inventories', () => {
   });
 
   it('snapshots all six fresh-default variant inventories', () => {
+    const PROCUREMENT_ON = !isPanelSwitchedOff('global-procurement', 'locked');
     assert.deepEqual(Object.keys(WEBMCP_VARIANT_INVENTORIES), SITE_VARIANTS);
     const expectedConditional = {
       full: [],
-      tech: ['search_procurement'],
-      finance: ['search_procurement'],
+      // C-LAB Geo Desk: global-procurement is a Pro panel, switched off in feature-flags.json.
+      tech: PROCUREMENT_ON ? ['search_procurement'] : [],
+      finance: PROCUREMENT_ON ? ['search_procurement'] : [],
       happy: [],
       commodity: [],
       energy: [],

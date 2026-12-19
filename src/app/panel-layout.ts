@@ -41,11 +41,13 @@ import { debounce, loadFromStorage, saveToStorage } from '@/utils';
 import { escapeHtml } from '@/utils/sanitize';
 import { renderExpandIconSvg } from '@/utils/ui-icons';
 import { TIME_RANGE_MS } from '@/utils/time-range';
-import {
-  DASHBOARD_EXTERNAL_SITE_LINKS,
-  resolveDashboardSiteOrigin,
-} from '@/config/dashboard-reference-links';
-import { dashboardReferenceAnchorsHtml } from '@/utils/dashboard-site-links';
+import { BRAND, PRODUCT_NAME, PRODUCT_SHORT_NAME, SOURCE_REPO_URL } from '@/config/brand';
+import { VARIANT_SWITCHER_ENABLED } from '@/config/clab-features';
+import { clabFooterHtml } from '@/components/ClabFooter';
+import { isPanelSwitchedOff } from '@/config/clab-features';
+import { clabLangToggleHtml, bindClabLangToggle } from '@/components/ClabLangToggle';
+bindClabLangToggle();
+import clabTheme from '@/theme/theme.json';
 import { safeStorageGet } from '@/utils/safe-storage';
 import {
   STORAGE_KEYS,
@@ -988,6 +990,8 @@ export class PanelLayoutManager implements AppModule {
 
   private setupAnalystFloatingHud(): void {
     if (this.ctx.isDestroyed || typeof document === 'undefined') return;
+    // C-LAB Geo Desk: the analyst is switched off in feature-flags.json.
+    if (isPanelSwitchedOff('chat-analyst')) return;
     const generation = ++this.analystHudInitGeneration;
     this.analystHudOpenEpoch += 1;
     this.analystHudReadyPromise = null;
@@ -1757,16 +1761,6 @@ export class PanelLayoutManager implements AppModule {
       return ` style="--map-col-width: ${clampMapColWidthPercent(stored, window.innerWidth).toFixed(1)}%"`;
     })();
     const bootShellFootprint = import.meta.env.DEV ? captureBootShellFootprint(this.ctx.container) : null;
-    const referenceOrigin = resolveDashboardSiteOrigin({
-      isDesktopApp: this.ctx.isDesktopApp,
-      hostname: window.location.hostname,
-    });
-    const referenceLinksHtml = dashboardReferenceAnchorsHtml(referenceOrigin);
-    const pricingHref = `${referenceOrigin}/pro#pricing`;
-    const externalSiteLinksHtml = DASHBOARD_EXTERNAL_SITE_LINKS.map(({ label, href }) => (
-      `<a href="${href}" target="_blank" rel="noopener">${label}</a>`
-    )).join('');
-
     markLcpDebug('wm:layout:render-start');
     document.documentElement.classList.add('wm-layout-hydrated');
     setTrustedHtml(this.ctx.container, trustedHtml(`
@@ -1774,7 +1768,7 @@ export class PanelLayoutManager implements AppModule {
       <div id="proBannerSlot" class="pro-banner-slot" aria-live="polite"></div>
       <div class="header" role="banner">
         <div class="header-left">
-          <div class="variant-switcher">${(() => {
+          <div class="variant-switcher"${VARIANT_SWITCHER_ENABLED ? '' : ' hidden'}>${!VARIANT_SWITCHER_ENABLED ? '' : (() => {
         const local = this.ctx.isDesktopApp || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
         const inIframe = window.self !== window.top;
         const vHref = (v: keyof typeof VARIANT_SWITCHER_DASHBOARD_URLS) =>
@@ -1835,12 +1829,8 @@ export class PanelLayoutManager implements AppModule {
               <span class="variant-label">Good News</span>
             </a>`;
       })()}</div>
-          <span class="logo">MONITOR</span><span class="logo-mobile">World Monitor</span><span class="version">v${__APP_VERSION__}</span>${BETA_MODE ? '<span class="beta-badge">BETA</span>' : ''}
-          <a href="https://x.com/eliehabib" target="_blank" rel="noopener" class="credit-link">
-            <svg class="x-logo" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            <span class="credit-text">@eliehabib</span>
-          </a>
-          <a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener" class="github-link" title="${t('header.viewOnGitHub')}" aria-label="${t('header.viewOnGitHub')}">
+          <a class="clab-brand" href="${BRAND.parentSiteUrl}" target="_top" title="${BRAND.parentSiteName}"><img class="clab-logo-mark" src="${clabTheme.logo.mark}" alt="" width="20" height="20" /><span class="logo">${PRODUCT_NAME}</span><span class="logo-mobile">${PRODUCT_SHORT_NAME}</span></a><span class="version">v${__APP_VERSION__}</span>${BETA_MODE ? '<span class="beta-badge">BETA</span>' : ''}
+          <a href="${SOURCE_REPO_URL}" target="_blank" rel="noopener" class="github-link" title="${t('header.viewOnGitHub')}" aria-label="${t('header.viewOnGitHub')}">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           </a>
           <button class="mobile-settings-btn" id="mobileSettingsBtn" title="${t('header.settings')}" aria-label="${t('header.settings')}">
@@ -1878,6 +1868,7 @@ export class PanelLayoutManager implements AppModule {
           ${this.ctx.isDesktopApp ? '' : `<button class="copy-link-btn embed-link-btn" id="embedLinkBtn">${t('header.embed')}</button>`}
           ${this.ctx.isDesktopApp ? '' : `<button class="fullscreen-btn" id="fullscreenBtn" title="${t('header.fullscreen')}" aria-label="${t('header.fullscreen')}">${renderExpandIconSvg(14)}</button>`}
           ${SITE_VARIANT === 'happy' ? `<button class="tv-mode-btn" id="tvModeBtn" title="TV Mode (Shift+T)" aria-label="TV Mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></button>` : ''}
+          ${clabLangToggleHtml()}
           <span id="unifiedSettingsMount"></span>
           <span id="authWidgetMount" class="auth-widget-mount"></span>
         </div>
@@ -1885,7 +1876,7 @@ export class PanelLayoutManager implements AppModule {
       <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
       <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
         <div class="mobile-menu-header">
-          <span class="mobile-menu-title">WORLD MONITOR</span>
+          <span class="mobile-menu-title">${PRODUCT_NAME}</span>
           <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
@@ -1934,15 +1925,10 @@ export class PanelLayoutManager implements AppModule {
           <span class="mobile-menu-item-icon">${getCurrentTheme() === 'dark' ? '☀️' : '🌙'}</span>
           <span class="mobile-menu-item-label">${getCurrentTheme() === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
         </button>
-        <a class="mobile-menu-item" href="https://x.com/eliehabib" target="_blank" rel="noopener">
-          <span class="mobile-menu-item-icon"><svg class="x-logo" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <span class="mobile-menu-item-label">@eliehabib</span>
-        </a>
         <div class="mobile-menu-divider"></div>
         <div class="mobile-menu-footer-links">
-          ${referenceLinksHtml}
-          <a href="${pricingHref}" target="_blank" rel="noopener">Pricing</a>
-          ${externalSiteLinksHtml}
+          <a href="${SOURCE_REPO_URL}" target="_blank" rel="noopener">Source code</a>
+          <a href="${BRAND.parentSiteUrl}" target="_top">${BRAND.parentSiteName}</a>
         </div>
         <div class="mobile-menu-version">v${__APP_VERSION__}</div>
       </nav>
@@ -2020,12 +2006,8 @@ export class PanelLayoutManager implements AppModule {
           <span class="mobile-tab-icon" aria-hidden="true">•••</span><span>More</span>
         </button>
       </nav>
-      <footer class="site-footer" aria-label="World Monitor status">
-        <span class="site-footer-meta">
-          <span class="site-footer-version">v${__APP_VERSION__}</span>
-          <span class="site-footer-copy">&copy; ${new Date().getFullYear()} World Monitor</span>
-          ${this.ctx.isDesktopApp ? '' : `<span id="footerDownloadMount"></span>`}
-        </span>
+      <footer class="site-footer clab-footer" aria-label="${PRODUCT_NAME}">
+        ${clabFooterHtml()}
       </footer>
     `, "legacy direct innerHTML migration"));
     // Move the same links so navigation, analytics and focus targets stay shared.

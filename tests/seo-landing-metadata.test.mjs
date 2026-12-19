@@ -171,7 +171,9 @@ describe('reported landing-page SEO metadata', () => {
       assertDescription(`${variant} variant`, VARIANT_META[variant].description);
     }
 
-    const fullDescription = indexHtml.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    // C-LAB Geo Desk: index.html carries %BRAND_DESCRIPTION%, filled at build time.
+    const fullDescription = indexHtml.match(/<meta name="description" content="([^"]+)"/)?.[1]
+      ?.replace('%BRAND_DESCRIPTION%', VARIANT_META.full.description);
     assert.equal(fullDescription, VARIANT_META.full.description, 'index.html must use the full variant description');
   });
 

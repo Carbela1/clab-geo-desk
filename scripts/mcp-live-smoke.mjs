@@ -171,7 +171,7 @@ const DEFAULT_RUN_BUDGET_MS = 600_000;
 // handshake is served on the machine-discovery alias (same handler).
 const TRANSPORT_PATH = '/mcp';
 const ANON_DISCOVERY_PATH = '/.well-known/mcp';
-const USER_AGENT = 'WorldMonitor-MCP-Smoke/1.0 (+https://worldmonitor.app; github-actions)';
+const USER_AGENT = 'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)';
 // Fan-out caps: keep the walk inside the shared anon 60/min/IP bucket as the
 // catalogs grow. 6 covers today's full prompt registry and concrete resource
 // list; growth beyond a cap trims coverage (logged), never correctness.

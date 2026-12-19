@@ -1,4 +1,5 @@
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -19,6 +20,13 @@ import {
 } from '../src/config/agent-not-found.ts';
 import { CONTENT_CORPUS_PREFIXES } from '../scripts/discover-content-corpus-pages.mjs';
 import { indexableLandingPassthroughPrefixes } from '../shared/indexable-landing-locales.ts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "keeps public/404.html as the human HTML filesystem 404",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'brand');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'brand');
 
 const vercelConfig = JSON.parse(
   readFileSync(resolve(import.meta.dirname, '../vercel.json'), 'utf8'),

@@ -561,6 +561,11 @@ export function writeLlmsFull({ rootDir = ROOT, check = false } = {}) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const check = process.argv.includes('--check');
+  // C-LAB Geo Desk: the upstream llms.txt / llms-full.txt briefs are removed.
+  if (!existsSync(join(ROOT, 'public', 'llms.txt'))) {
+    process.stdout.write('Skipped llms-full (upstream llms briefs are not part of this fork)\n');
+    process.exit(0);
+  }
   try {
     const result = writeLlmsFull({ check });
     for (const file of result.files) {

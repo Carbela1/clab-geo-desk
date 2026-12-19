@@ -263,7 +263,7 @@ describe('EnterpriseSeatsSection — sign in from Claude', () => {
     addEnterpriseEmaIssuer.mockRejectedValueOnce(Object.assign(new Error('x'), { data: { kind: 'EMA_ISSUER_IN_USE' } }));
     root().querySelector<HTMLInputElement>('.enterprise-ema-issuer-input')!.value = ISSUER;
     await section.handleEmaAdd();
-    expect(emaBlock()!.textContent).toContain('Another World Monitor account already trusts this issuer');
+    expect(emaBlock()!.textContent).toContain('Another C-LAB Geo Desk account already trusts this issuer');
     expect(root().querySelector<HTMLInputElement>('.enterprise-ema-issuer-input')!.value).toBe(ISSUER);
   });
 

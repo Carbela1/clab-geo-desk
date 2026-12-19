@@ -6,10 +6,17 @@
  * real component the way a user does: clicking rows, the back button, the
  * search field and the controls on a page.
  */
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
 
 import { initTestI18n, restoreEnglish, useCatalogue } from './helpers/i18n.mts';
 import fr from '@/locales/fr.json';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "opens on grouped rows and mounts no page until one is chosen": 'pro',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 const openSignIn = vi.hoisted(() => vi.fn());
 vi.mock('@/services/clerk', async (importOriginal) => ({

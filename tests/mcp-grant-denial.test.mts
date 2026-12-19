@@ -14,7 +14,8 @@
  * from a test before it was extracted (same constraint as
  * tests/premium-denial.test.mts).
  */
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -31,6 +32,13 @@ import {
   routeGrantContextDenial,
   shouldWaitInline,
 } from '../src/services/mcp-grant-denial.ts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "uses one Retry-After delay before rendering a non-expired manual retry view",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'pro');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'pro');
 
 describe('grantErrorMessage', () => {
   it('gives the retryable code copy that invites another attempt', () => {

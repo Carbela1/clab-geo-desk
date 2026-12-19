@@ -1,4 +1,5 @@
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { CANONICAL_ORIGIN } from '../src/config/schema-graph-ids';
 import {
@@ -7,6 +8,19 @@ import {
   variantDashboardFileName,
 } from '../src/config/variant-dashboard-html';
 import { VARIANT_META } from '../src/config/variant-meta';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "injects variant-specific SEO summary and noscript differentiation copy",
+  "leaves body links to the main dashboard untouched",
+  "rewrites SoftwareApplication and attaches WebPage plus breadcrumbs instead of claiming the site",
+  "rewrites brand meta, English discovery links, social images, and h1 for tech",
+  "self-canonicalizes each variant on its own subdomain",
+  "synchronizes each variant description across crawler metadata",
+  "throws when a query-string locale is reintroduced as an indexable alternate",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'seo');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'seo');
 
 // Mirrors the exact markup shapes of the BUILT dist/dashboard.html (index.html
 // after htmlVariantPlugin with the full meta): trailing ` />` on metas,

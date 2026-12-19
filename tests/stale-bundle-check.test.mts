@@ -5,7 +5,11 @@ import {
   _resetSentryDeferStateForTests,
   _setSentryLoaderForTests,
   scheduleSentryInit,
+  _setClabSentryEnabledForTests,
 } from '../src/bootstrap/sentry-defer.ts';
+
+// C-LAB Geo Desk: Sentry is opt-in (VITE_CLAB_SENTRY_ENABLED); these tests cover the opted-in path.
+_setClabSentryEnabledForTests(true);
 import { RELOAD_BLOCKING_MODAL_SELECTOR, RELOAD_POLICY_ATTR, type VisibleElementLike } from '../src/utils/open-modal.ts';
 import type { DeferralReport } from '../src/bootstrap/stale-bundle-check.ts';
 import type { SoftReloadHold } from '../src/bootstrap/soft-reload-policy.ts';

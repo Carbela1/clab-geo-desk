@@ -127,7 +127,7 @@ describe('every page entry installs the DOM fallbacks before the app graph', () 
   const scripts = entryScripts();
 
   it('finds the page entries', () => {
-    expect(scripts.length).toBeGreaterThanOrEqual(10);
+    expect(scripts.length).toBeGreaterThanOrEqual(5) // C-LAB: upstream-only entries (mcp-grant, desktop-sign-in, country, market, plugin) removed;
     expect(scripts).toContain('src/main.ts');
   });
 

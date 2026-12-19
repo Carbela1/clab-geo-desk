@@ -24,26 +24,13 @@ COPY vendor/stream-json/ ./vendor/stream-json/
 COPY vendor/vercel-og/ ./vendor/vercel-og/
 RUN npm ci --ignore-scripts
 
-# Install pro-test's own lockfile before the full source copy, so an app change
-# reuses this layer instead of reinstalling it. Its install key hashes every
-# file under vendor/ and every npm_config_* setting, so this copies all of
-# vendor/ and runs under npm exec, which sets the same npm_config_* values as
-# the `npm run build:pro` below. That step then logs "reusing node_modules
-# installed from the same inputs" instead of running npm ci again.
 COPY vendor/ ./vendor/
-COPY scripts/install-nested-deps.mjs ./scripts/install-nested-deps.mjs
-COPY pro-test/package.json pro-test/package-lock.json pro-test/.npmrc ./pro-test/
-RUN npm exec -c 'node scripts/install-nested-deps.mjs pro-test'
 
 # Copy full source
 COPY . .
 
-# The crawlable-corpus step runs the source-attribution drift gate against
-# scripts/, server/, api/, and src/. generate-inventory-facts and
-# build-handlers write untracked .js into those same roots, so the gate must
-# run on the pristine checkout first (#7435). tsc + vite stay later: they
-# need the generated inventory assets and compiled handlers.
-RUN npm run build:crawlable-corpus && npm run build:sitemap
+# C-LAB Geo Desk: upstream marketing/SEO pages (crawlable corpus, sitemap, /pro)
+# are not built.
 
 # Generated inventory modules are intentionally untracked. Recreate them in
 # the clean image context before handlers import or bundle them.
@@ -53,31 +40,16 @@ RUN node scripts/generate-inventory-facts.mjs
 # Output is api/**/*.js alongside the source .ts files
 RUN node docker/build-handlers.mjs
 
-# public/pro/ is a build product, not committed bytes (#6898), so this image has
-# to build it. Skipping it does NOT 404: this image installs docker/nginx.conf,
-# whose `location /` ends in `try_files $uri $uri/ /dashboard.html`,
-# so /pro would quietly serve the dashboard SPA shell with a 200 — wrong content
-# under a real URL, which is worse than a missing page. (docker/Dockerfile is the
-# one with an explicit `location ^~ /pro` block, in nginx.conf.template.)
-# build:pro installs pro-test's own lockfile.
-# Self-hosting switches (#11477), read by Vite as VITE_* env during the build.
-# Declared here so changing one does not invalidate the npm ci layer, and
-# before build:pro because VITE_ANALYTICS_ENABLED also strips the Umami tag
-# from the /pro pages. See SELF_HOSTING.md "Privacy switches".
-ARG VITE_ANALYTICS_ENABLED=true
+# Build-time switches, read by Vite as VITE_* env during the build.
 ARG VITE_LIVE_MEDIA_PANELS_ENABLED=true
-ARG VITE_COUNTRY_OVERRIDES_URL
+ARG VITE_COUNTRY_OVERRIDES_URL=/data/country-boundary-overrides.geojson
 ARG VITE_PMTILES_URL
-RUN npm run build:pro
+ENV VITE_ANALYTICS_ENABLED=false
 
 # Build the Vite frontend (outputs to dist/)
 # Skip blog build — blog-site has its own deps not installed here
-RUN npx tsc && npx vite build
-# Assert the /pro pages survived the public/ -> dist/ copy (#6898). build:pro
-# succeeding proves public/pro/ exists; it does NOT prove Vite copied it, and
-# docker/nginx.conf's SPA fallback would serve the dashboard shell at 200 for a
-# missing /pro rather than failing visibly.
-RUN test -s dist/pro/index.html && test -s dist/pro/welcome.html
+RUN npx tsc && npx vite build \
+    && rm -rf dist/.well-known  # C-LAB: upstream agent/MCP/API metadata is not served
 # docker/nginx.conf's error_page points 5xx at /500.html; if the copy ever
 # breaks, nginx silently falls back to its stock error page.
 RUN test -s dist/500.html
@@ -143,6 +115,13 @@ COPY --from=builder --chown=appuser:appgroup /app/data ./data
 
 # API handler modules (JS originals + compiled TS bundles)
 COPY --from=builder --chown=appuser:appgroup /app/api ./api
+
+# C-LAB Geo Desk: outbound source guard + feature flags, preloaded into every
+# Node process in this container (blocks worldmonitor.app and switched-off sources).
+COPY --chown=appuser:appgroup scripts/clab/source-guard.mjs /app/clab/source-guard.mjs
+COPY --chown=appuser:appgroup feature-flags.json /app/clab/feature-flags.json
+COPY --chown=appuser:appgroup brand.config.json /app/brand.config.json
+ENV NODE_OPTIONS="--import /app/clab/source-guard.mjs"
 
 # Built frontend static files
 COPY --from=builder /app/dist /usr/share/nginx/html

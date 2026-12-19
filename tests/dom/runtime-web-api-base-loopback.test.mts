@@ -17,7 +17,14 @@
  * The rule under test: honour a configured base everywhere except when the page
  * itself is on loopback and the base is not.
  */
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "retries an absolute generated RPC request on the page origin after an API-host network failure": 'brand',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 const REMOTE_API = 'https://api.worldmonitor.app';
 

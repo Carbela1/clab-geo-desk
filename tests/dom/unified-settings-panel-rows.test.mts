@@ -1,4 +1,5 @@
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
 
 const tier = vi.hoisted(() => ({ pro: false }));
 vi.mock('@/services/widget-store', async (importOriginal) => ({
@@ -10,6 +11,13 @@ import { UnifiedSettings } from '@/components/UnifiedSettings';
 import { ALL_PANELS, FREE_MAX_PANELS, isFreePanelCapCounted } from '@/config/panels';
 import type { PanelConfig } from '@/types';
 import { initTestI18n } from './helpers/i18n.mts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "does not let enabled locked Pro teaser panels consume free-tier cap slots": 'pro',
+  "locks the switch and select for a panel the user is not entitled to": 'pro',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 function createSettings(saved: Record<string, PanelConfig>, saves: Array<Record<string, PanelConfig>>): UnifiedSettings {
   return new UnifiedSettings({

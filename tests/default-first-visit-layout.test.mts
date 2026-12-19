@@ -49,8 +49,8 @@ describe('first-visit full dashboard layout defaults (#11543)', () => {
     }
 
     // Opt-in specialist and webcam panels stay registered in FULL_PANELS but disabled by default.
+    // C-LAB Geo Desk: live-webcams is switched off in feature-flags.json.
     const optInPanels = [
-      'live-webcams',
       'cascade',
       'military-correlation',
       'escalation-correlation',
@@ -71,14 +71,12 @@ describe('first-visit full dashboard layout defaults (#11543)', () => {
       assert.equal(initial[key]?.enabled, false, `${key} should be opt-in by default`);
     }
 
-    // Pro-locked teasers are selective instead of scattering 15 locked panels across the starter grid.
     const enabledLockedTeasers = enabledGridKeys.filter(
       (key) => getEffectivePanelConfig(key, 'full').premium === 'locked',
     );
-    assert.ok(
-      enabledLockedTeasers.length >= 1 && enabledLockedTeasers.length <= 3,
-      `expected 1-3 selective Pro-locked teasers, got ${enabledLockedTeasers.length}: ${enabledLockedTeasers.join(', ')}`,
-    );
+    // C-LAB Geo Desk: no Pro upsell (feature-flags.json product.proPanels=false),
+    // so the starter grid carries no locked teasers at all.
+    assert.deepEqual(enabledLockedTeasers, [], 'no Pro-locked teasers in the starter grid');
   });
 
   it('de-clutters default full desktop and mobile map layers to 5 high-signal layers', () => {
@@ -110,12 +108,13 @@ describe('first-visit full dashboard layout defaults (#11543)', () => {
     assert.equal(crisis.mapLayers.military, true);
 
     const newsroom = applyMissionPresetToState('osint-newsroom', initial, DEFAULT_MAP_LAYERS, 'full');
-    assert.equal(newsroom.panelSettings['live-webcams']?.enabled, true);
+    // C-LAB Geo Desk: live-webcams is switched off, so the preset cannot enable it.
+    assert.equal(newsroom.panelSettings['live-webcams'], undefined);
     assert.equal(newsroom.panelSettings.africa?.enabled, true);
 
     const reset = resetMissionPresetState(crisis.panelSettings, DEFAULT_MAP_LAYERS, 'full');
     assert.equal(reset.panelSettings.politics?.enabled, true);
-    assert.equal(reset.panelSettings['live-webcams']?.enabled, false);
+    assert.equal(reset.panelSettings['live-webcams'], undefined);
     assert.equal(reset.panelSettings['military-correlation']?.enabled, false);
     assert.equal(reset.mapLayers.bases, false);
     assert.equal(reset.mapLayers.conflicts, true);
@@ -134,7 +133,8 @@ describe('first-visit full dashboard layout defaults (#11543)', () => {
     const withCrossVariantAndMapOff = {
       ...initial,
       map: { ...initial.map!, enabled: false },
-      'live-webcams': { ...initial['live-webcams']!, enabled: true },
+      // C-LAB Geo Desk: live-webcams is switched off; world-clock is another opt-in panel.
+      'world-clock': { ...initial['world-clock']!, enabled: true },
       'cw-custom': { name: 'Custom', enabled: false, priority: 3 },
       'tech-only-probe': { name: 'Other Variant', enabled: false, priority: 3 },
     };

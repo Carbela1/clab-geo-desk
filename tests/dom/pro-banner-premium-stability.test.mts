@@ -5,7 +5,8 @@
  * real ProBanner subscriptions, timer, reservation class, and DOM mount/remove
  * behavior so a future wiring regression cannot pass on the reducer alone.
  */
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
 import {
   PRO_BANNER_DOWNGRADE_SETTLE_MS,
   PRO_BANNER_ENTITLEMENT_HINT_KEY,
@@ -13,6 +14,12 @@ import {
 } from '@/services/pro-banner-policy';
 import { startAccountAuthHandoff } from '@/app/account-auth-handoff';
 import type { EntitlementState as Entitlement } from '@/services/entitlements';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "stabilizes same-user flaps, quarantines cross-account snapshots, and respects safe premium sources": 'pro',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 type Session = import('@/services/auth-state').AuthSession;
 

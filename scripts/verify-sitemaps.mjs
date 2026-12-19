@@ -173,7 +173,7 @@ async function fetchDirect(url, { method = 'GET', fetchImpl = globalThis.fetch }
       Accept: method === 'HEAD'
         ? '*/*'
         : 'application/xml,text/xml,text/html,text/markdown,text/plain;q=0.9,*/*;q=0.8',
-      'User-Agent': 'WorldMonitor-Sitemap-Verifier/1.0 (+https://www.worldmonitor.app)',
+      'User-Agent': 'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)',
     },
     signal: AbortSignal.timeout(DEFAULT_TIMEOUT_MS),
   });

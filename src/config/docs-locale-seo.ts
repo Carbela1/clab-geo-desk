@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from './brand';
 /**
  * Docs locale SEO helpers for Mintlify-backed /docs pages.
  *
@@ -366,7 +367,7 @@ const DOCS_PERSON_AUTHOR = Object.freeze({
 const DOCS_ORGANIZATION_AUTHOR = Object.freeze({
   '@id': ORGANIZATION_ID,
   '@type': 'Organization',
-  name: 'World Monitor',
+  name: '' + PRODUCT_NAME + '',
   url: CANONICAL_ORIGIN,
 });
 

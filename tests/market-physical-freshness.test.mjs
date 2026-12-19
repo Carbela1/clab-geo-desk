@@ -22,11 +22,12 @@ function overrideGlobal(name, value) {
 }
 
 function installBrowserEnv() {
+  // C-LAB Geo Desk: the app's own web host (brand.config.json publicUrl).
   const location = {
-    hostname: 'worldmonitor.app',
+    hostname: 'geo.clabdesk.com',
     protocol: 'https:',
-    host: 'worldmonitor.app',
-    origin: 'https://worldmonitor.app',
+    host: 'geo.clabdesk.com',
+    origin: 'https://geo.clabdesk.com',
   };
   const navigator = { userAgent: 'node-test', onLine: true };
   const restoreWindow = overrideGlobal('window', { location, navigator });

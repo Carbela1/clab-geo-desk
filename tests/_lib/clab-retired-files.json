@@ -1,0 +1,11 @@
+{
+  "_comment": "C-LAB Geo Desk: upstream test files retired whole because they read files for surfaces this fork removed (hosted MCP setup, MCP app pages, llms.txt, Postman/distribution packages) at module load, so no single test can be skipped. scripts/run-data-tests.mjs and vitest.dom.config.mts leave them out and prints each one with its reason.",
+  "files": {
+    "tests/mcp-live-smoke.test.mjs": "C-LAB Geo Desk: upstream hosted MCP setup page (public/mcp-setup.html) removed",
+    "tests/mcp-market-radar-app-render.test.mts": "C-LAB Geo Desk: upstream MCP market app page (market.html) removed",
+    "tests/llms-txt-mcp-tools.test.mjs": "C-LAB Geo Desk: upstream SEO/marketing surface removed (public/llms.txt)",
+    "tests/distribution-packages.test.mjs": "C-LAB Geo Desk: upstream distribution packages removed (Postman collection, registry listings)",
+    "tests/dom/trust-page.test.mts": "C-LAB Geo Desk: upstream trust/press marketing page (public/trust/) removed",
+    "tests/dom/trust-review-page.test.mts": "C-LAB Geo Desk: upstream trust review page (public/trust/review/) removed"
+  }
+}

@@ -138,7 +138,7 @@ describe('place search in the satellite pass lookup', () => {
   it('states that a searched name goes to WorldMonitor and OpenStreetMap', () => {
     openOrbitalWatchSearch(null);
     const hint = document.getElementById(input().getAttribute('aria-describedby')!)!;
-    expect(hint.textContent).toContain('WorldMonitor');
+    expect(hint.textContent).toContain('C-LAB Geo Desk');
     expect(hint.textContent).toContain('OpenStreetMap');
   });
 

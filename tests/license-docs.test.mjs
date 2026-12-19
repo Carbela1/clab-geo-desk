@@ -6,9 +6,15 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 
 import { fileURLToPath } from 'node:url';
+
+
+const it = retireUpstreamTests(nodeIt, [
+  "keeps hosted-service attribution guidance consistent across legal and pricing docs",
+], "seo");
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 

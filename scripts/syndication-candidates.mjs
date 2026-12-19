@@ -20,7 +20,7 @@ import { publisherFamilyFor } from './shared/publisher-families.js';
 import { detectSyndication } from './shared/syndication.js';
 
 const DIGEST_URL = 'https://www.worldmonitor.app/api/news/v1/list-feed-digest?variant=full&lang=en&public=1';
-const USER_AGENT = 'WorldMonitor-SyndicationCandidates/1.0 (+https://www.worldmonitor.app)';
+const USER_AGENT = 'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)';
 
 function hostOf(link) {
   try {

@@ -1,4 +1,5 @@
 import { createTimeoutSignal } from '@/services/timeout-signal';
+import brand from '../../brand.config.json';
 import { SITE_VARIANT } from '@/config/variant';
 import { safeStorageGet } from '@/utils/safe-storage';
 import { sleepBeforeRetry, withBillingVerificationRetry } from '@/services/billing-retry';
@@ -37,7 +38,10 @@ const ENV = (() => {
 })();
 
 const WS_API_URL = ENV.VITE_WS_API_URL || '';
-const DEFAULT_WEB_API_URL = 'https://api.worldmonitor.app';
+// C-LAB Geo Desk: the canonical API origin is this install's own public URL
+// (same origin as the site), never an upstream World Monitor host.
+const DEFAULT_WEB_API_URL = brand.publicUrl.replace(/\/+$/, '');
+const BRAND_HOST = (() => { try { return new URL(brand.publicUrl).hostname; } catch { return ''; } })();
 
 const DEFAULT_REMOTE_HOSTS: Record<string, string> = {
   tech: WS_API_URL,
@@ -107,9 +111,7 @@ export function getApiBaseUrl(): string {
 }
 
 function isWorldMonitorWebHost(hostname: string): boolean {
-  return hostname === 'worldmonitor.app'
-    || hostname === 'www.worldmonitor.app'
-    || hostname.endsWith('.worldmonitor.app');
+  return hostname === BRAND_HOST;
 }
 
 // Loopback page origins the API deliberately refuses in production. Keep in
@@ -196,7 +198,7 @@ export function getRemoteApiBaseUrl(): string {
   if (fromHosts) return fromHosts;
 
   // Desktop builds may not set VITE_WS_API_URL; default to production.
-  if (isDesktopRuntime()) return 'https://worldmonitor.app';
+  if (isDesktopRuntime()) return brand.publicUrl;
   return '';
 }
 
@@ -240,10 +242,7 @@ function extractHostnames(...urls: (string | undefined)[]): string[] {
 }
 
 const APP_HOSTS = new Set([
-  'worldmonitor.app',
-  'www.worldmonitor.app',
-  'tech.worldmonitor.app',
-  'api.worldmonitor.app',
+  BRAND_HOST,
   'localhost',
   '127.0.0.1',
   ...extractHostnames(WS_API_URL, ENV.VITE_WS_RELAY_URL),
@@ -253,7 +252,7 @@ function isAppOriginUrl(urlStr: string): boolean {
   try {
     const u = new URL(urlStr);
     const host = u.hostname;
-    return APP_HOSTS.has(host) || host.endsWith('.worldmonitor.app');
+    return APP_HOSTS.has(host);
   } catch {
     return false;
   }
@@ -481,7 +480,7 @@ export function installRuntimeFetchPatch(): void {
 
 import { PREMIUM_RPC_PATHS as WEB_PREMIUM_API_PATHS } from '@/shared/premium-paths';
 
-const ALLOWED_REDIRECT_HOSTS = /^https:\/\/([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)*worldmonitor\.app(:\d+)?$/;
+const ALLOWED_REDIRECT_HOSTS = new RegExp(`^https://${BRAND_HOST.replace(/\./g, '\\.')}(:\\d+)?$`);
 
 function isAllowedRedirectTarget(url: string): boolean {
   try {

@@ -3,7 +3,18 @@
  * third-party origins in the browser (#11477). Each switch defaults to the
  * hosted behaviour; setting it suppresses the load.
  */
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "enables the live media panels by default when unset": 'switchedOff',
+  "fetches overrides from the CDN when unset": 'brand',
+  "keeps the CDN default when a build arg passes an empty value": 'brand',
+  "loads the Umami script when unset": 'analytics',
+  "ships every live media panel disabled when set to false": 'switchedOff',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 vi.mock('@/utils/after-paint', () => ({
   scheduleAfterFirstPaint: (fn: () => void) => fn(),

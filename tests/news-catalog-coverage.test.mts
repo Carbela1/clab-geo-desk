@@ -24,6 +24,12 @@ import {
   unsupportedLanguages,
   type CoverageFeed,
 } from './_lib/news-catalog-coverage.mts';
+import { isFeedSwitchedOff } from '../shared/clab-source-policy.ts';
+
+// C-LAB Geo Desk: publishers switched off in feature-flags.json are neither
+// shown in the browser nor fetched by the digest.
+const switchedOff = (feed: { name: string; url?: unknown }) =>
+  isFeedSwitchedOff(feed.name, typeof feed.url === 'string' ? feed.url : Object.values((feed.url ?? {}) as Record<string, string>)[0]);
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (path: string) => JSON.parse(readFileSync(join(root, path), 'utf8'));
@@ -157,7 +163,7 @@ describe('digests serve the categories that used to need per-feed browser fetche
   it('the tech digest fetches every tech source the browser shows (U6 batch 3)', () => {
     const fetched = new Set(digestTesting.buildDigestFeedBatches('tech', 'en').batches.flat()
       .map(entry => `${entry.category}|${entry.feed.name}`));
-    const browserOnly = catalog.feeds.flatMap(feed => feed.placements
+    const browserOnly = catalog.feeds.filter(feed => !switchedOff(feed)).flatMap(feed => feed.placements
       .filter(p => p.edition === 'tech' && p.browserOrder !== undefined && (!feed.lang || feed.lang === 'en'))
       .map(p => `${p.category}|${feed.name}`))
       .filter(key => !fetched.has(key));
@@ -177,6 +183,7 @@ describe('digests serve the categories that used to need per-feed browser fetche
         .map(entry => entry.feed.name));
       for (const feed of catalog.feeds) {
         if (feed.lang && feed.lang !== 'en') continue;
+        if (switchedOff(feed)) continue;
         if (!feed.placements.some(p => p.edition === edition && p.browserOrder !== undefined)) continue;
         if (!fetched.has(feed.name)) missing.push(`${edition}|${feed.name}`);
       }
@@ -220,6 +227,7 @@ describe('digests serve the categories that used to need per-feed browser fetche
           .map(entry => `${entry.category}|${entry.feed.name}`));
         for (const [category, feeds] of placed) {
           for (const feed of feeds) {
+            if (switchedOff(feed)) continue;
             if (built.has(`${category}|${feed.name}`) !== digestCarriesFeed(feed, language)) {
               mismatches.push(`${edition}/${category}/${feed.name}/${language}`);
             }

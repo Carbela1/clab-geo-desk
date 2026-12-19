@@ -3,10 +3,21 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { after, before, describe, it } from 'node:test';
+import { after, before, describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 
 import { buildCorpus } from '../scripts/build-crawlable-corpus.mjs';
 import { UMAMI_SCRIPT_TAG } from '../scripts/build-research-reports.mjs';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "hand-written /agent page uses the dashboard website ID and no other",
+  "reads the dashboard website ID",
+  "renders exactly one tracker with the dashboard ID on each page family",
+  "shared tag uses the dashboard website ID",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'analytics');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'analytics');
 
 const repoRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const read = (path) => readFileSync(join(repoRoot, path), 'utf8');

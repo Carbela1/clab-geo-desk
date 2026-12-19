@@ -326,7 +326,7 @@
         "configured": "Bureaubladinstellingen geconfigureerd",
         "needsKeys": "Configureer API-sleutels om functies te ontgrendelen",
         "some": "Voor sommige functies zijn API-sleutels nodig",
-        "pro": "World Monitor Pro is actief"
+        "pro": "{{appName}} Pro is actief"
       },
       "summary": {
         "desktop": "Desktop-modus",
@@ -356,9 +356,9 @@
         "OLLAMA_API_URL": "bijv. http://127.0.0.1:11434 (Ollama) of http://127.0.0.1:1234/v1 (LM Studio) — OpenAI-compatibel endpoint.",
         "OLLAMA_MODEL": "bijv. llama3.1:8b — modeltag voor samenvattingen."
       },
-      "proCloud": "Functies zonder lokale API-sleutel gebruiken World Monitor cloudgegevens.",
-      "skipSetupPro": "Sla de setup over: meld je aan met World Monitor Pro om cloudgegevens te gebruiken in plaats van je eigen API-sleutels.",
-      "getPro": "World Monitor Pro ophalen"
+      "proCloud": "Functies zonder lokale API-sleutel gebruiken {{appName}} cloudgegevens.",
+      "skipSetupPro": "Sla de setup over: meld je aan met {{appName}} Pro om cloudgegevens te gebruiken in plaats van je eigen API-sleutels.",
+      "getPro": "{{appName}} Pro ophalen"
     },
     "countryIntel": {
       "identifying": "Land identificeren...",
@@ -469,7 +469,7 @@
         "apiKey": {
           "title": "Desktop-sleutel",
           "placeholder": "wm_xxxxxxxxxxxxxxxxxxxxxxxx",
-          "description": "Voor builds zonder aanmelding. Pro: maak er een aan in Settings → API Keys op het web; API-plansleutels werken ook. Voor eigen gebruik; gedeelde of openbare implementaties hebben een API-plan nodig. Help: worldmonitor.app/docs/api-keys"
+          "description": "Voor builds zonder aanmelding. Pro: maak er een aan in Settings → API Keys op het web; API-plansleutels werken ook. Voor eigen gebruik; gedeelde of openbare implementaties hebben een API-plan nodig. Help: {{appName}}/docs/api-keys"
         },
         "dividerOr": "OF",
         "register": {
@@ -480,7 +480,7 @@
           "description": "Pro werkt hier zodra je je aanmeldt vanuit het hoofdvenster. Geen sleutel nodig."
         }
       },
-      "shellTitle": "World Monitor-instellingen",
+      "shellTitle": "{{appName}}-instellingen",
       "shellSearchPlaceholder": "Instellingen doorzoeken...",
       "shellCancel": "Annuleren",
       "shellSaveClose": "Opslaan & Sluiten",
@@ -970,7 +970,7 @@
       "info": "INFO"
     },
     "pizzint": {
-      "indexSource": "Index: World Monitor",
+      "indexSource": "Index: {{appName}}",
       "venueSource": "locatiegegevens:",
       "statusNormal": "NORMAAL",
       "statusNoData": "GEEN GEGEVENS",
@@ -978,7 +978,7 @@
       "vsUsual": "ten opzichte van normaal",
       "title": "Pentagon Pizza-index",
       "tensionsTitle": "Geopolitieke spanningen",
-      "tensionsSource": "Spanningen: World Monitor op basis van GDELT-gebeurtenissen",
+      "tensionsSource": "Spanningen: {{appName}} op basis van GDELT-gebeurtenissen",
       "insufficientData": "Onvoldoende gegevens",
       "evidenceStrikes": "Gemelde aanvallen in 3 dagen ({{countries}}): {{value}}",
       "evidenceAirports": "Verstoorde luchthavens: {{value}}",
@@ -1322,7 +1322,7 @@
       "staleReport": "Verouderd rapport",
       "reported": "Aantal",
       "period": "Periode",
-      "movementNote": "Elke rij behoudt de bron, rapportdatum en meeteenheid. Populaties, aankomsten en grenscontrole-incidenten zijn verschillende metingen. Bronnen kunnen overlappen; tel hun aantallen niet op. WorldMonitor leidt deze weergave af van de gekoppelde bronnen; dit houdt geen goedkeuring door de aanbieders in.",
+      "movementNote": "Elke rij behoudt de bron, rapportdatum en meeteenheid. Populaties, aankomsten en grenscontrole-incidenten zijn verschillende metingen. Bronnen kunnen overlappen; tel hun aantallen niet op. {{appName}} leidt deze weergave af van de gekoppelde bronnen; dit houdt geen goedkeuring door de aanbieders in.",
       "recent": "Recent",
       "last30Days": "Laatste 30 dagen",
       "newThisWeek": "Nieuw deze week",
@@ -2024,7 +2024,7 @@
       "tripDays": "Reisdagen"
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>WM Analist</strong> AI-analist met live context over geopolitieke, markt-, militaire en economische domeinen. Aangedreven door Claude met realtime data uit actieve WorldMonitor-feeds."
+      "infoTooltip": "<strong>WM Analist</strong> AI-analist met live context over geopolitieke, markt-, militaire en economische domeinen. Aangedreven door Claude met realtime data uit actieve {{appName}}-feeds."
     },
     "cotPositioning": {
       "infoTooltip": "<strong>Futures positioning</strong> Wekelijkse nettoposities voor commerciële handelaren, grote speculanten en kleine handelaren in grondstof- en financiële futures. Bron: Commitments of Traders-rapport van de Commodity Futures Trading Commission, gepubliceerd op vrijdagen."
@@ -2087,7 +2087,7 @@
       "infoTooltip": "<strong>Economic Calendar</strong> Geplande macro-economische releases: consumentenprijsindex, loonlijsten buiten landbouw, bruto binnenlands product, inkoopmanagersindex en besluiten van centrale banken. Toont prognose versus werkelijk versus vorig. Belangrijke gebeurtenissen zijn gemarkeerd. Bron: economische gegevensleveranciers."
     },
     "fsi": {
-      "infoTooltip": "<strong>Financial Stress Indicator</strong> WorldMonitor-verhouding van high-yield-krediet tot lange Treasuries, gecorrigeerd voor aandelenvolatiliteit en de high-yield-spread: (HYG / TLT) / (VIX × High-yield-spread / 100). Dit is niet de Kansas City Fed Financial Stress Index. Een waarde van 1,5 of hoger duidt op lage stress; onder de 0,3 is hoge stress.",
+      "infoTooltip": "<strong>Financial Stress Indicator</strong> {{appName}}-verhouding van high-yield-krediet tot lange Treasuries, gecorrigeerd voor aandelenvolatiliteit en de high-yield-spread: (HYG / TLT) / (VIX × High-yield-spread / 100). Dit is niet de Kansas City Fed Financial Stress Index. Een waarde van 1,5 of hoger duidt op lage stress; onder de 0,3 is hoge stress.",
       "title": "Financiële stressindicator",
       "usFsiValue": "Waarde van de US Financial Stress Indicator",
       "asOf": "Per {{date}}",
@@ -2175,7 +2175,7 @@
       "infoTooltip": "<strong>Macro indicators</strong> VS, eurozone en China prijs-, activiteits-, beleid- en valuta-indicatoren. China vereist huidige berichtgeving. Elk vak toont zijn bron en observatiedatum."
     },
     "monitors": {
-      "infoTooltip": "<strong>Zoekwoordmonitoren</strong> Voeg een willekeurige term toe om live nieuwsvermeldingen over alle WorldMonitor-bronnen te volgen. Resultaten worden in realtime bijgewerkt naarmate overeenkomende artikelen worden opgenomen."
+      "infoTooltip": "<strong>Zoekwoordmonitoren</strong> Voeg een willekeurige term toe om live nieuwsvermeldingen over alle {{appName}}-bronnen te volgen. Resultaten worden in realtime bijgewerkt naarmate overeenkomende artikelen worden opgenomen."
     },
     "renewable": {
       "infoTooltip": "<strong>Renewable Energy</strong> Aandeel hernieuwbare energie in elektriciteitsproductie per regio en jaar, plus US-installaties voor zonne-, wind- en kolenenergie (MW). Bronnen: World Bank (EG.ELC.RNEW.ZS) en US Energy Information Administration."
@@ -2417,7 +2417,7 @@
     "proBanner": {
       "badge": "PRO",
       "headline": "Dagelijkse AI-briefings per e-mail of Slack",
-      "tagline": "plus WM Analyst, waarschuwingsregels en MCP voor Claude",
+      "tagline": "plus {{appShortName}} Analyst, waarschuwingsregels en MCP voor Claude",
       "cta": "Upgrade naar Pro →",
       "dismiss": "Verwijderen",
       "promoBadge": "Black Friday verlengd",
@@ -2501,7 +2501,7 @@
           }
         },
         "about": {
-          "heading": "Nog één ding: waar ga je World Monitor voor gebruiken?",
+          "heading": "Nog één ding: waar ga je {{appName}} voor gebruiken?",
           "body": "Drie snelle vragen helpen ons de juiste tools voor jou te bouwen. Sla er gerust over.",
           "confirmCta": "Mijn antwoorden opslaan",
           "confirming": "Opslaan…",
@@ -2918,7 +2918,7 @@
       "global": "Wereldwijde maandindex van FAO"
     },
     "aboutYou": {
-      "title": "Help ons World Monitor voor jou te bouwen",
+      "title": "Help ons {{appName}} voor jou te bouwen",
       "ariaLabel": "Over jou",
       "progress": "{{current}} van {{total}}",
       "skip": "Overslaan",
@@ -2930,7 +2930,7 @@
       "thanks": "Dank je wel. Dit helpt ons bepalen wat we volgende willen bouwen.",
       "questions": {
         "primaryUse": {
-          "label": "Waarvoor gebruik je World Monitor vooral?",
+          "label": "Waarvoor gebruik je {{appName}} vooral?",
           "options": {
             "news": "Nieuws en wereldgebeurtenissen",
             "markets": "Markten en handel",
@@ -2972,13 +2972,13 @@
           }
         },
         "alternative": {
-          "label": "Wat zou je gebruiken als World Monitor niet bestond?",
+          "label": "Wat zou je gebruiken als {{appName}} niet bestond?",
           "placeholder": "Optioneel"
         }
       }
     },
     "githubStarPrompt": {
-      "title": "Geniet je van World Monitor?",
+      "title": "Geniet je van {{appName}}?",
       "body": "Een ster op GitHub helpt anderen het te vinden.",
       "star": "Ster geven op GitHub",
       "dismiss": "Sluiten en niet meer vragen"
@@ -3139,7 +3139,7 @@
       "loadingStories": "Berichtgeving uit de nieuwsfeeds laden…",
       "noStories": "Nog geen verhaal is door 3 of meer media gebracht.",
       "storyMethodCluster": "Elk verhaal groepeert de koppen uit één nieuwscluster. Alleen verhalen die door 3 of meer verschillende media zijn gebracht, verschijnen.",
-      "storyMethodGroups": "Mediagroepen komen uit de beoordeelde bronnenlijst van WorldMonitor: eerst staatsbinding, dan het type medium.",
+      "storyMethodGroups": "Mediagroepen komen uit de beoordeelde bronnenlijst van {{appName}}: eerst staatsbinding, dan het type medium.",
       "storyMethodNoCoverage": "\"Geen berichtgeving\" toont groepen die over andere actuele verhalen berichtten, maar niet over dit verhaal.",
       "storyMethodWording": "\"Andere bewoording\" markeert een kop met meerdere woorden die geen ander medium voor hetzelfde verhaal gebruikte. Alleen koppen in de hoofdtaal van het verhaal worden vergeleken.",
       "coveredBy": "Gebracht door",
@@ -3302,7 +3302,7 @@
         "copied": "Gekopieerd.",
         "copyFailed": "Kopiëren mislukt. Selecteer de tekst om deze te kopiëren."
       },
-      "firstSeenNote": "Dit is de vroegst beschikbare indicatordatum uit feeds of World Monitor-waarnemingen; deze kan afwijken van de datum van de vermelde bron."
+      "firstSeenNote": "Dit is de vroegst beschikbare indicatordatum uit feeds of {{appName}}-waarnemingen; deze kan afwijken van de datum van de vermelde bron."
     },
     "nuclear": {
       "types": {
@@ -4842,9 +4842,9 @@
     "followGlobalFontScale": "Algemene instelling gebruiken",
     "selfHostKey": {
       "heading": "Desktopsleutel",
-      "description": "Ontgrendel Pro op dit dashboard met je eigen desktopsleutel. Maak er een aan op worldmonitor.app onder Instellingen → API-sleutels → Desktopsleutel maken.",
-      "relay": "De sleutel gaat naar de server van deze installatie, die je Pro-verzoeken naar World Monitor doorstuurt. Het gebruik telt mee naar de desktopsleutel-limiet van je account, net als in de desktop-app.",
-      "trust": "Als iemand anders deze installatie beheert, maak een aparte desktopsleutel voor hem. Je kunt die op elk moment intrekken op worldmonitor.app.",
+      "description": "Ontgrendel Pro op dit dashboard met je eigen desktopsleutel. Maak er een aan op {{appName}} onder Instellingen → API-sleutels → Desktopsleutel maken.",
+      "relay": "De sleutel gaat naar de server van deze installatie, die je Pro-verzoeken naar {{appName}} doorstuurt. Het gebruik telt mee naar de desktopsleutel-limiet van je account, net als in de desktop-app.",
+      "trust": "Als iemand anders deze installatie beheert, maak een aparte desktopsleutel voor hem. Je kunt die op elk moment intrekken op {{appName}}.",
       "inputLabel": "Desktopsleutel",
       "placeholder": "wm_…",
       "save": "Sleutel opslaan",
@@ -4859,7 +4859,7 @@
       "insecure": "Deze pagina gebruikt geen HTTPS, dus je sleutel gaat onversleuteld over het netwerk.",
       "insecureConfirm": "Deze pagina gebruikt geen HTTPS, dus je sleutel gaat onversleuteld over het netwerk. Stuur het alleen op een netwerk dat je vertrouwt.",
       "insecureConfirmButton": "Sleutel versturen",
-      "staleNote": "De laatste controle kon World Monitor niet bereiken.",
+      "staleNote": "De laatste controle kon {{appName}} niet bereiken.",
       "disabled": "De beheerder van deze installatie heeft desktopsleutels uitgeschakeld.",
       "state": {
         "none": "Geen sleutel",
@@ -4876,9 +4876,9 @@
         "active": "Pro is ontgrendeld in deze browser.",
         "invalid": "Deze sleutel is niet geldig of is ingetrokken.",
         "not_desktop_key": "Dit is een API-sleutel. Gebruik in plaats daarvan een desktopsleutel.",
-        "over_cap": "Het account heeft meer desktopsleutels dan het abonnement toestaat. Trek er een in op worldmonitor.app.",
+        "over_cap": "Het account heeft meer desktopsleutels dan het abonnement toestaat. Trek er een in op {{appName}}.",
         "lapsed": "Het Pro-abonnement van het account is niet actief.",
-        "unavailable": "Kon World Monitor niet bereiken om deze sleutel te controleren. Probeer het later opnieuw."
+        "unavailable": "Kon {{appName}} niet bereiken om deze sleutel te controleren. Probeer het later opnieuw."
       }
     },
     "productAnalytics": "Productanalytics",
@@ -4891,10 +4891,10 @@
     "imageryEvidenceHere": "Bewijsmateriaal uit satellieten hier"
   },
   "shell": {
-    "documentTitle": "World Monitor — Realtime wereldwijd inlichtingendashboard",
-    "metaDescription": "Real-time wereldwijd intelligentieplatform. Gepubliceerd in WIRED. Gebruikt door meer dan 2 miljoen mensen in 190 landen. Conflicten, markten, militair, open-source intelligence in één overzicht.",
+    "documentTitle": "{{appName}} — Realtime wereldwijd inlichtingendashboard",
+    "metaDescription": "{{appName}}: real-time geopolitical and market-moving events on one map. Information only. Not investment advice or a recommendation.",
     "offlineTitle": "Je bent offline",
-    "offlineMessage": "World Monitor heeft een internetverbinding nodig voor real-time inlichtingengegevens.",
+    "offlineMessage": "{{appName}} heeft een internetverbinding nodig voor real-time inlichtingengegevens.",
     "offlineRetry": "Opnieuw proberen"
   },
   "widgets": {
@@ -4932,12 +4932,12 @@
     "phaseError": "Fout",
     "previewCheckingHeading": "Widget builder wordt verbonden",
     "previewReadyHeading": "Beschrijf het gewenste widget",
-    "previewFetchingHeading": "Live WorldMonitor-gegevens ophalen",
+    "previewFetchingHeading": "Live {{appName}}-gegevens ophalen",
     "previewComposingHeading": "Widget-indeling wordt samengesteld",
     "previewErrorHeading": "Het voorbeeld vereist aandacht",
     "previewCheckingCopy": "We valideren je widget-sleutel en backend-beschikbaarheid voordat genereren wordt ingeschakeld.",
     "previewReadyCopy": "Gebruik een promptvoorbeeld of beschrijf de exacte live-weergave die je wilt. Het voorbeeld wordt hier bijgewerkt voordat je het opslaat.",
-    "previewFetchingCopy": "De agent roept goedgekeurde WorldMonitor-eindpunten aan en vorm de dataset voor het widget.",
+    "previewFetchingCopy": "De agent roept goedgekeurde {{appName}}-eindpunten aan en vorm de dataset voor het widget.",
     "previewComposingCopy": "Het voorbeeld wordt weergegeven met de nieuwste live-gegevens en dashboard-opmaak.",
     "previewErrorCopy": "Los het probleem op en probeer opnieuw. Je bestaande widgets worden niet beïnvloed.",
     "createInteractive": "Interactief Widget maken",
@@ -4966,7 +4966,7 @@
   },
   "premium": {
     "pro": "PRO",
-    "lockedDesc": "Vereist een World Monitor-licentiesleutel",
+    "lockedDesc": "Vereist een {{appName}}-licentiesleutel",
     "signInToUnlock": "Meld u aan om premium-functies te ontgrendelen",
     "signIn": "Aanmelden om te ontgrendelen",
     "upgradeDesc": "Upgrade naar Pro voor volledige toegang tot premium-analyses",
@@ -5105,7 +5105,7 @@
       "hotspots": {
         "category": "Nieuws / Hotspots",
         "purpose": "Licht bewaakte geopolitieke hotspots uit en verhoogt hun niveau wanneer gerelateerd nieuws en escalatiesignalen samenkomen.",
-        "source": "Hotspotregister van WorldMonitor, nieuwsinlichtingen via RSS/GDELT, escalatiescore van hotspots, militaire activiteit en context van landinestabiliteit.",
+        "source": "Hotspotregister van {{appName}}, nieuwsinlichtingen via RSS/GDELT, escalatiescore van hotspots, militaire activiteit en context van landinestabiliteit.",
         "freshness": "Hotspotlocaties zijn samengesteld en statisch. De actualiteit van nieuwsstromen wordt apart gevolgd. De niveaus worden opnieuw berekend wanneer de nieuwsstromen van het dashboard verversen, met ongeveer 10 minuten ertussen, terwijl GDELT-inlichtingen langere laad- en cachebudgetten heeft.",
         "confidence": "Bruikbaar als aanwijzing om te sorteren, niet als citeerbare bewering zonder het onderliggende nieuws en de landcontext te openen.",
         "limitations": {
@@ -5152,7 +5152,7 @@
       "conflicts": {
         "category": "Conflicten",
         "purpose": "Toont samengestelde conflictzones en geopolitieke grenslagen, zodat analisten actuele signalen kunnen plaatsen tegen bekende strijdtonelen.",
-        "source": "Conflictzoneregister van WorldMonitor, conflictcontext van UCDP/ACLED en gedocumenteerde grensmetadata, zoals de Koreaanse DMZ.",
+        "source": "Conflictzoneregister van {{appName}}, conflictcontext van UCDP/ACLED en gedocumenteerde grensmetadata, zoals de Koreaanse DMZ.",
         "freshness": "De basiszones zijn samengesteld en statisch. Dynamische conflictgebeurtenissen worden apart gevolgd via ACLED/UCDP-stromen en statussignalen.",
         "confidence": "Goed voor geografische oriëntatie. Op zichzelf bevestigt het geen incident op het moment zelf.",
         "limitations": {
@@ -5185,7 +5185,7 @@
       "ais": {
         "category": "Maritiem",
         "purpose": "Toont scheepsdichtheid en AIS-verstoringssignalen rond strategische wateren en knelpunten.",
-        "source": "Momentopnamen van de AISStream-doorgifte, de maritieme dienst van WorldMonitor en classificeerders van knelpuntverstoring.",
+        "source": "Momentopnamen van de AISStream-doorgifte, de maritieme dienst van {{appName}} en classificeerders van knelpuntverstoring.",
         "freshness": "Momentopnamen van de AIS-doorgifte worden standaard elke 5 seconden opnieuw opgebouwd. De server kan de basisdichtheid 5 minuten in de cache houden, en de laag is uitgeschakeld of verouderd wanneer de inloggegevens of de verbinding van de doorgifte ontbreken.",
         "confidence": "Bruikbaar om maritieme afwijkingen te screenen, maar AIS wordt door de schepen zelf gemeld en die kunnen van de uitzending verdwijnen.",
         "limitations": {
@@ -5202,7 +5202,7 @@
       "tradeRoutes": {
         "category": "Maritiem",
         "purpose": "Tekent de grote container-, energie- en massagoedroutes door strategische knelpunten, om over verstoringstrajecten te redeneren.",
-        "source": "Handelsrouteregister van WorldMonitor, plus de knelpuntstatus van de toeleveringsketen en de transitsamenvattingen.",
+        "source": "Handelsrouteregister van {{appName}}, plus de knelpuntstatus van de toeleveringsketen en de transitsamenvattingen.",
         "freshness": "De geometrie van de routes is statisch. De knelpuntstatus wordt elke 6 minuten licht ververst, en de transitsamenvattingen verversen elke 10 minuten via de caches van de toeleveringsketen en de paden van de doorgifte.",
         "confidence": "Goed voor blootstelling op routeniveau. Het is geen routeringsstroom per schip.",
         "limitations": {
@@ -5256,7 +5256,7 @@
       "weather": {
         "category": "Weer",
         "purpose": "Toont actieve officiële waarschuwingen voor zwaar weer van nationale meteorologische diensten, samengevoegd in één stroom weather:alerts:v1.",
-        "source": "National Weather Service van de Verenigde Staten (NWS), Environment and Climate Change Canada (ECCC) en de CAP-aggregatie van het WMO-informatiecentrum voor zwaar weer (SWIC), geladen via de doorgifte van WorldMonitor.",
+        "source": "National Weather Service van de Verenigde Staten (NWS), Environment and Climate Change Canada (ECCC) en de CAP-aggregatie van het WMO-informatiecentrum voor zwaar weer (SWIC), geladen via de doorgifte van {{appName}}.",
         "freshness": "NWS-, ECCC- en SWIC-waarschuwingen worden elke 15 minuten door de doorgifte geladen en bewaakt tegen een actualiteitsbudget van 45 minuten.",
         "confidence": "Gezaghebbend voor waarschuwingen die de bijdragende nationale diensten uitgeven, afhankelijk van het publicatiemoment bij de bron. NWS en ECCC worden als polygonen getekend. SWIC-waarschuwingen met een locatiecode worden getekend op de centroïde van het land van de uitgevende dienst, met een expliciete precisiemarkering.",
         "limitations": {
@@ -5273,7 +5273,7 @@
       "canadaRoads": {
         "category": "Vervoer",
         "purpose": "Toont officiële wegincidenten, waarschuwingen, condities, afsluitingen, werkzaamheden en gevaren in de ondersteunde Canadese rechtsgebieden.",
-        "source": "Provinciale stromen Ontario 511, Alberta 511 en Manitoba 511, City of Toronto Road Restrictions en DriveBC Open511, geladen via WorldMonitor.",
+        "source": "Provinciale stromen Ontario 511, Alberta 511 en Manitoba 511, City of Toronto Road Restrictions en DriveBC Open511, geladen via {{appName}}.",
         "freshness": "Ontario 511, Alberta 511 en Manitoba 511 worden elke 15 minuten geladen en bewaakt tegen een actualiteitsbudget van 45 minuten. De beperkingen van Toronto worden elke 2 uur geladen, en DriveBC Open511 elke 30 minuten.",
         "confidence": "Gezaghebbend voor de ondersteunde provinciale en gemeentelijke uitgevers, afhankelijk van het publicatiemoment bij de bron en van de gekarteerde geometrie.",
         "limitations": {
@@ -5338,7 +5338,7 @@
       "waterways": {
         "category": "Maritiem",
         "purpose": "Markeert strategische waterwegen en knelpunten, zodat verstoringssignalen tegen een vaste maritieme geografie kunnen worden gelezen.",
-        "source": "Register van strategische waterwegen van WorldMonitor, met statuslagen van knelpunten in de toeleveringsketen uit AIS, NGA-waarschuwingen en van PortWatch afgeleide stromen.",
+        "source": "Register van strategische waterwegen van {{appName}}, met statuslagen van knelpunten in de toeleveringsketen uit AIS, NGA-waarschuwingen en van PortWatch afgeleide stromen.",
         "freshness": "Waterweglocaties zijn statisch. De live knelpuntstatus wordt elke 6 minuten licht ververst, en de transitsamenvattingen verversen elke 10 minuten wanneer het pad van de doorgifte en PortWatch in orde is.",
         "confidence": "Hoog voor de vaste geografie. De betrouwbaarheid van een live verstoring hangt af van de bijbehorende stromen AIS, NGA en PortWatch.",
         "limitations": {
@@ -5355,7 +5355,7 @@
       "ciiChoropleth": {
         "category": "Landrisico",
         "purpose": "Kleurt landen volgens de huidige score van de Country Instability Index, voor een brede eerste sortering van strategisch risico.",
-        "source": "Scoredienst van de Country Instability Index van WorldMonitor, met signalen van conflict, onrust, reisadviezen, cyberdreiging, scheepsvolging, luchtvaart, natuurlijke gebeurtenissen en nieuws.",
+        "source": "Scoredienst van de Country Instability Index van {{appName}}, met signalen van conflict, onrust, reisadviezen, cyberdreiging, scheepsvolging, luchtvaart, natuurlijke gebeurtenissen en nieuws.",
         "freshness": "De cache van risicoscores wordt elke 8 minuten licht ververst. seed-meta en health.riskScores tonen de staat actueel, verouderd, gedeeltelijk of gedegradeerd, tegen een actualiteitsbudget van 30 minuten.",
         "confidence": "Signaal van een samengesteld model, geen officiële landbeoordeling en geen kansverwachting.",
         "limitations": {
@@ -5423,9 +5423,9 @@
     "title": "App installeren",
     "share": "Tik in Safari op Delen (het vierkant met een pijl omhoog). Mogelijk moet je eerst het menu Meer openen.",
     "add": "Kies Zet op beginscherm.",
-    "confirm": "Tik op Voeg toe en open World Monitor vanaf je beginscherm.",
+    "confirm": "Tik op Voeg toe en open {{appName}} vanaf je beginscherm.",
     "close": "Sluiten",
-    "alertsHint": "Installeer World Monitor op je beginscherm om meldingen te ontvangen op deze iPhone of iPad.",
+    "alertsHint": "Installeer {{appName}} op je beginscherm om meldingen te ontvangen op deze iPhone of iPad.",
     "how": "Installatie-instructies"
   },
   "teamDashboards": {
@@ -5676,7 +5676,7 @@
       "placeholder": "Plaats of 25.11, 55.14",
       "submit": "Zoeken",
       "locate": "Mijn locatie",
-      "hint": "Getypte coördinaten en je locatie worden nooit naar WorldMonitor verzonden. Getypte plaatsnamen gaan naar WorldMonitor en OpenStreetMap Nominatim.",
+      "hint": "Getypte coördinaten en je locatie worden nooit naar {{appName}} verzonden. Getypte plaatsnamen gaan naar {{appName}} en OpenStreetMap Nominatim.",
       "results": "Plaatsen",
       "searching": "Zoeken…",
       "tooShort": "Voer minstens twee tekens in, of coördinaten zoals 25.11, 55.14.",
@@ -5870,7 +5870,7 @@
     "privacy": {
       "line": "Je punt gaat alleen naar de beeldarchieven.",
       "more": "Details",
-      "body": "Passages worden op dit apparaat berekend. Om beelden te vinden, stuurt je browser het punt rechtstreeks naar Earth Search, Planetary Computer, NASA GIBS en EUMETSAT; WorldMonitor ontvangt het niet. Op een gemonitorde locatie wordt WorldMonitor om het dagelijkse overzicht van die locatie gevraagd via de ID van de locatie, niet via uw punt. Een getypte plaatsnaam gaat naar WorldMonitor en OpenStreetMap Nominatim om te worden gevonden. Gedeelde links behouden twee decimalen (0,01°)."
+      "body": "Passages worden op dit apparaat berekend. Om beelden te vinden, stuurt je browser het punt rechtstreeks naar Earth Search, Planetary Computer, NASA GIBS en EUMETSAT; {{appName}} ontvangt het niet. Op een gemonitorde locatie wordt {{appName}} om het dagelijkse overzicht van die locatie gevraagd via de ID van de locatie, niet via uw punt. Een getypte plaatsnaam gaat naar {{appName}} en OpenStreetMap Nominatim om te worden gevonden. Gedeelde links behouden twee decimalen (0,01°)."
     },
     "sources": {
       "heading": "Bronnen ({{count}})",
@@ -5990,7 +5990,7 @@
       "map": "Provider, thema en globe",
       "ai": "Modellen, geheugen en frameworks",
       "video": "Kwaliteit en automatisch afspelen",
-      "apiKeys": "Sleutels voor de World Monitor API",
+      "apiKeys": "Sleutels voor de {{appName}} API",
       "embeds": "Widgets voor je eigen site",
       "aiAgents": "Verbonden MCP-clients",
       "about": "Sitelinks, voorwaarden en privacy"
@@ -6006,7 +6006,7 @@
       "planPremium": "Premium",
       "external": {
         "heading": "Premium-toegang",
-        "desc": "Deze toegang wordt niet via uw WorldMonitor-account gefactureerd. Er zijn hier geen betaalmethode of facturen beschikbaar."
+        "desc": "Deze toegang wordt niet via uw {{appName}}-account gefactureerd. Er zijn hier geen betaalmethode of facturen beschikbaar."
       },
       "checking": {
         "heading": "Plan controleren…",
@@ -6027,16 +6027,16 @@
         "desc": "We konden uw huidige plan niet verifiëren. Probeer opnieuw of bekijk plannen in een nieuw tabblad."
       },
       "free": {
-        "heading": "WorldMonitor Gratis",
+        "heading": "{{appName}} Gratis",
         "desc": "Uw huidige plan is Gratis. Upgrade voor alle panelen, AI-analyse en prioritaire gegevensverversing."
       },
       "portal": {
         "openFailed": "Kon de factureringsportal niet openen. Sta pop-ups toe en probeer opnieuw.",
-        "unavailable": "Factureringsportal niet beschikbaar. E-mail support@worldmonitor.app voor hulp."
+        "unavailable": "Factureringsportal niet beschikbaar. E-mail the operator voor hulp."
       },
       "deletion": {
         "heading": "Account verwijderen",
-        "desc": "Dit World Monitor-account permanent verwijderen. Abonnementen worden onmiddellijk opgezegd zonder terugbetaling van de resterende vooruitbetaalde periode. API-sleutels, insluitsleutels en MCP-tokens werken niet meer. Factureringsgegevens die nodig zijn voor de boekhouding, geschillen en wettelijke verzoeken worden bewaard met de klantcontactgegevens die ze bevatten; ze verwijzen niet langer naar uw inlogaccount, maar webhooklogboeken van de betaalprovider die vóór de verwijdering zijn geschreven, behouden de identificatoren waarmee ze zijn afgeleverd. Dashboardvoorkeuren en geheimen van de desktop-app in de sleutelhanger van dit apparaat worden niet op afstand gewist.",
+        "desc": "Dit {{appName}}-account permanent verwijderen. Abonnementen worden onmiddellijk opgezegd zonder terugbetaling van de resterende vooruitbetaalde periode. API-sleutels, insluitsleutels en MCP-tokens werken niet meer. Factureringsgegevens die nodig zijn voor de boekhouding, geschillen en wettelijke verzoeken worden bewaard met de klantcontactgegevens die ze bevatten; ze verwijzen niet langer naar uw inlogaccount, maar webhooklogboeken van de betaalprovider die vóór de verwijdering zijn geschreven, behouden de identificatoren waarmee ze zijn afgeleverd. Dashboardvoorkeuren en geheimen van de desktop-app in de sleutelhanger van dit apparaat worden niet op afstand gewist.",
         "dialogTitle": "Dit account verwijderen?",
         "dialogCopy": "Dit kan niet ongedaan gemaakt worden. Abonnementen worden geannuleerd, sleutels stoppen onmiddellijk met werken, en factureringsgegevens worden bewaard voor boekhoudkundige doeleinden, geschillen en wettelijke verzoeken -- inclusief de contactgegevens die ermee gepaard gaan. Meld u af op andere apparaten en wis daarna de sitegegevens op dit apparaat -- deze zijn buiten het bereik van de server.",
         "phraseLabel": "Typ {{phrase}} ter bevestiging",
@@ -6117,7 +6117,7 @@
           "statusOff": "Uit",
           "turnOn": "Aanzetten",
           "turnOff": "Uitzetten",
-          "description": "Met Enterprise Managed Auth kunnen leden van uw Claude-organisatie World Monitor in Claude verbinden zonder aparte aanmelding. Alleen Claude-uitgegeven aanmeldingen; leden krijgen alleen-lezen toegang.",
+          "description": "Met Enterprise Managed Auth kunnen leden van uw Claude-organisatie {{appName}} in Claude verbinden zonder aparte aanmelding. Alleen Claude-uitgegeven aanmeldingen; leden krijgen alleen-lezen toegang.",
           "setupGuide": "Configuratiehandleiding",
           "tenantId": "Tenant-ID",
           "copy": "Kopiëren",
@@ -6133,7 +6133,7 @@
           "confirmTurnOff": "Aanmelden via Claude uitzetten? Leden die zich al hebben aangemeld, behouden maximaal een uur toegang.",
           "errors": {
             "invalid": "Voer een URL van een Claude-uitgever in met de indeling https://identity.anthropic.com/issuers/<issuer-id>.",
-            "inUse": "Een ander World Monitor-account vertrouwt deze uitgever al. Neem contact op met ondersteuning.",
+            "inUse": "Een ander {{appName}}-account vertrouwt deze uitgever al. Neem contact op met ondersteuning.",
             "limit": "Dit account vertrouwt al het maximum van 10 uitgevers. Verwijder er eerst een.",
             "failed": "Kon aanmelden via Claude niet bijwerken. Probeer het opnieuw.",
             "loadFailed": "Kon de instellingen voor aanmelden via Claude niet laden."
@@ -6165,10 +6165,10 @@
         "cancelScheduledBody": "Voor uw Pro Maandelijks-abonnement is annulering gepland aan het einde van deze periode. Hervat het eerst in de factureringsportal en stap daarna over naar Pro Jaarlijks.",
         "openPortal": "Factureringsportal openen",
         "failedTitle": "Overstap niet bevestigd",
-        "failedBody": "We konden de overstap niet bevestigen. Controleer uw plan in de factureringsportal voordat u het opnieuw probeert, of e-mail support@worldmonitor.app.",
+        "failedBody": "We konden de overstap niet bevestigen. Controleer uw plan in de factureringsportal voordat u het opnieuw probeert, of e-mail the operator.",
         "accountChangedTitle": "Account gewijzigd",
         "accountChangedBody": "U bent na deze offerte van account gewisseld. Start de overstap opnieuw vanuit het account dat u naar Pro Jaarlijks wilt overzetten.",
-        "unavailable": "We kunnen de prijs van de overstap nu niet berekenen. Probeer het over een paar minuten opnieuw, of e-mail support@worldmonitor.app."
+        "unavailable": "We kunnen de prijs van de overstap nu niet berekenen. Probeer het over een paar minuten opnieuw, of e-mail the operator."
       },
       "dataExport": {
         "heading": "Jouw gegevens",

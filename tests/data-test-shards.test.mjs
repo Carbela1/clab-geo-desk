@@ -19,7 +19,10 @@ const ciShards = workflow.jobs['unit-shards'].strategy.matrix.shard;
 const ciShardCount = ciShards.length;
 const [, , ...patterns] = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
   .scripts['test:data'].trim().split(/\s+/);
-const inventory = globSync(patterns, { cwd: root });
+// C-LAB Geo Desk: files retired whole (tests/_lib/clab-retired-files.json) are
+// left out by the runner, so the inventory it must execute excludes them.
+const retiredFiles = new Set(Object.keys(JSON.parse(readFileSync(join(root, 'tests/_lib/clab-retired-files.json'), 'utf8')).files));
+const inventory = globSync(patterns, { cwd: root }).filter((file) => !retiredFiles.has(file));
 const childEnv = { ...process.env };
 delete childEnv.NODE_TEST_CONTEXT;
 const run = (args) => spawnSync(process.execPath, [runner, ...args], { cwd: root, encoding: 'utf8', timeout: 30_000, env: childEnv });

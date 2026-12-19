@@ -57,6 +57,8 @@ export async function loadOutletCatalog(repoRoot) {
     for (const list of rssLists) {
       for (const feed of list) add(feed.name, 'rss', { url: feed.url, lang: feed.lang });
     }
+    // C-LAB Geo Desk: feeds switched off in /feature-flags.json keep a dormant profile.
+    outlets.dormantNames = new Set(client.CLAB_SWITCHED_OFF_FEED_NAMES ?? []);
   } finally {
     cleanup();
   }
@@ -94,6 +96,7 @@ const PROFILE_KEYS = new Set(['country', 'audience', 'language', 'ownershipClass
  * }} input
  */
 export function validateOutletProfiles({ profiles, catalog, validCountries, familyFor, isStateAffiliated }) {
+  const dormantNames = catalog.dormantNames ?? new Set();
   const problems = [];
   const entries = Object.entries(profiles).filter(([name]) => !name.startsWith('_'));
   const profileNames = new Set(entries.map(([name]) => name));
@@ -106,6 +109,7 @@ export function validateOutletProfiles({ profiles, catalog, validCountries, fami
   for (const [name, profile] of entries) {
     const outlet = catalog.get(name);
     if (!outlet) {
+      if (dormantNames.has(name)) continue; // C-LAB Geo Desk: publisher switched off, profile kept dormant
       problems.push(`stale profile (not in any catalog): ${name}`);
       continue;
     }

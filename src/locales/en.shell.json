@@ -1,9 +1,9 @@
 {
   "shell": {
-    "documentTitle": "World Monitor — Real-Time Global Intelligence Dashboard",
-    "metaDescription": "Real-time global intelligence platform. Featured in WIRED. Used by 2M+ people across 190 countries. Conflicts, markets, military, open-source intelligence in one view.",
+    "documentTitle": "{{appName}} — Real-Time Global Intelligence Dashboard",
+    "metaDescription": "{{appName}}: real-time geopolitical and market-moving events on one map. Information only. Not investment advice or a recommendation.",
     "offlineTitle": "You're Offline",
-    "offlineMessage": "World Monitor requires an internet connection for real-time intelligence data.",
+    "offlineMessage": "{{appName}} requires an internet connection for real-time intelligence data.",
     "offlineRetry": "Retry"
   },
   "header": {
@@ -268,7 +268,7 @@
   },
   "premium": {
     "pro": "PRO",
-    "lockedDesc": "Requires a World Monitor license key",
+    "lockedDesc": "Requires a {{appName}} license key",
     "signInToUnlock": "Sign in to unlock premium features",
     "signIn": "Sign In to Unlock",
     "upgradeDesc": "Upgrade to Pro for full access to premium analytics",
@@ -354,12 +354,12 @@
     "phaseError": "Error",
     "previewCheckingHeading": "Connecting the widget builder",
     "previewReadyHeading": "Describe the widget you want",
-    "previewFetchingHeading": "Fetching live WorldMonitor data",
+    "previewFetchingHeading": "Fetching live {{appName}} data",
     "previewComposingHeading": "Composing the widget layout",
     "previewErrorHeading": "The preview needs attention",
     "previewCheckingCopy": "We are validating your widget key and backend availability before enabling generation.",
     "previewReadyCopy": "Use a prompt example or describe the exact live view you want. The preview will update here before you save it.",
-    "previewFetchingCopy": "The agent is calling approved WorldMonitor endpoints and shaping the dataset for the widget.",
+    "previewFetchingCopy": "The agent is calling approved {{appName}} endpoints and shaping the dataset for the widget.",
     "previewComposingCopy": "The preview is rendering with the latest live data and dashboard styling.",
     "previewErrorCopy": "Fix the issue, then retry. Your existing widgets are unaffected.",
     "createInteractive": "Create Interactive Widget",
@@ -522,7 +522,7 @@
     "proBanner": {
       "badge": "PRO",
       "headline": "Daily AI briefs by email or Slack",
-      "tagline": "plus WM Analyst, alert rules and MCP for Claude",
+      "tagline": "plus {{appShortName}} Analyst, alert rules and MCP for Claude",
       "cta": "Upgrade to Pro →",
       "dismiss": "Dismiss",
       "promoBadge": "Black Friday Extended",
@@ -560,7 +560,7 @@
       "infoTooltip": "<strong>Central Bank Watch</strong> Latest statements, rate decisions, and communications from the Federal Reserve, European Central Bank, Bank of England, and other major central banks worldwide."
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>WM Analyst</strong> AI analyst with live context across geopolitical, market, military, and economic domains. Powered by Claude with real-time data injected from active WorldMonitor feeds."
+      "infoTooltip": "<strong>{{appShortName}} Analyst</strong> AI analyst with live context across geopolitical, market, military, and economic domains. Powered by Claude with real-time data injected from active {{appName}} feeds."
     },
     "chokepointStrip": {
       "infoTooltip": "Live status for the seven global oil & gas shipping chokepoints. Flow estimates calibrated from Portwatch vessel carrying capacity + ship tracking observations. See /docs/methodology/chokepoints for methodology.",
@@ -653,7 +653,7 @@
       "infoTooltip": "<strong>AI Forecasts</strong> AI-generated probability estimates for geopolitical and economic events:<ul><li>Cross-domain coverage: conflict, markets, supply chain, cyber, political</li><li>Each forecast shows estimated probability, confidence level, and time horizon</li></ul>Forecasts update as new intelligence signals arrive. Filter by domain using the tabs above."
     },
     "fsi": {
-      "infoTooltip": "<strong>Financial Stress Indicator</strong> WorldMonitor ratio of high-yield credit to long Treasuries, adjusted for equity volatility and the high-yield spread: (HYG / TLT) / (VIX × High-yield spread / 100). This is not the Kansas City Fed Financial Stress Index. A reading of 1.5 or higher is low stress; below 0.3 is high stress.",
+      "infoTooltip": "<strong>Financial Stress Indicator</strong> {{appName}} ratio of high-yield credit to long Treasuries, adjusted for equity volatility and the high-yield spread: (HYG / TLT) / (VIX × High-yield spread / 100). This is not the Kansas City Fed Financial Stress Index. A reading of 1.5 or higher is low stress; below 0.3 is high stress.",
       "title": "Financial Stress Indicator"
     },
     "fuelPrices": {
@@ -725,7 +725,7 @@
       "infoTooltip": "<strong>Force Posture</strong> Correlates military activity with geopolitical context:<ul><li>Military aircraft and naval vessel concentrations by region</li><li>Cross-references with active conflict zones and news spikes</li><li>Highlights unusual force buildups or repositioning</li></ul>Click a card to zoom to the region on the map."
     },
     "monitors": {
-      "infoTooltip": "<strong>Keyword Monitors</strong> Add any term to track live news mentions across all WorldMonitor sources. Results update in real time as matching articles are ingested."
+      "infoTooltip": "<strong>Keyword Monitors</strong> Add any term to track live news mentions across all {{appName}} sources. Results update in real time as matching articles are ingested."
     },
     "oilInventories": {
       "infoTooltip": "<strong>Oil inventories</strong> US commercial crude and strategic reserves, natural gas stocks, European gas storage, and oil stock cover. Sources include the US Energy Information Administration and International Energy Agency."
@@ -854,9 +854,9 @@
         "setSecret": "Set secret",
         "staged": "Staged (save with OK)"
       },
-      "proCloud": "Features without a local API key use World Monitor cloud data.",
-      "skipSetupPro": "Skip the setup: sign in with World Monitor Pro to use cloud data instead of your own API keys.",
-      "getPro": "Get World Monitor Pro",
+      "proCloud": "Features without a local API key use {{appName}} cloud data.",
+      "skipSetupPro": "Skip the setup: sign in with {{appName}} Pro to use cloud data instead of your own API keys.",
+      "getPro": "Get {{appName}} Pro",
       "status": {
         "invalid": "Invalid",
         "looksInvalid": "Looks invalid",
@@ -884,7 +884,7 @@
       "shellCancel": "Cancel",
       "shellSaveClose": "Save & Close",
       "shellSearchPlaceholder": "Search settings...",
-      "shellTitle": "World Monitor Settings",
+      "shellTitle": "{{appName}} Settings",
       "sidecarError": "Could not reach sidecar to toggle verbose mode",
       "sidecarUnreachable": "Sidecar not reachable.",
       "table": {
@@ -906,7 +906,7 @@
         "apiKey": {
           "title": "Desktop key",
           "placeholder": "wm_xxxxxxxxxxxxxxxxxxxxxxxx",
-          "description": "For builds without sign-in. Pro: create one in Settings → API Keys on the web; API-plan keys also work. For your own use; shared or public deployments need an API plan. Help: worldmonitor.app/docs/api-keys"
+          "description": "For builds without sign-in. Pro: create one in Settings → API Keys on the web; API-plan keys also work. For your own use; shared or public deployments need an API plan. Help: {{appName}}/docs/api-keys"
         },
         "dividerOr": "OR",
         "register": {
@@ -934,8 +934,15 @@
     "gpsJamming": {
       "title": "Satellite navigation interference"
     },
-    "pipeline":{"title":"PIPELINE"},
-    "militaryFlight":{"climbRate":"CLIMB RATE","manufacturer":"MANUFACTURER","owner":"OWNER","builtYear":"YEAR BUILT"},
+    "pipeline": {
+      "title": "PIPELINE"
+    },
+    "militaryFlight": {
+      "climbRate": "CLIMB RATE",
+      "manufacturer": "MANUFACTURER",
+      "owner": "OWNER",
+      "builtYear": "YEAR BUILT"
+    },
     "militaryCluster": {
       "showLess": "Show less"
     }
@@ -962,7 +969,21 @@
     "team": "Team",
     "teamDashboards": "Team dashboards"
   },
-  "preferences":{"panelFontScale":"Text size","followGlobalFontScale":"Use global"},
-  "countryHistory":{"title":"Daily country history"},
-  "teamDashboards":{"desc":"Dashboards your team shares. Open one to add it as a new tab.","empty":"Your team hasn't shared a dashboard yet. Share this tab to give everyone on your team its panels, sizes and map.","open":"Open {{name}} as a new tab","stopSharing":"Stop sharing {{name}}","shareTab":"Share this tab with your team","shareChanges":"Share this tab's changes with your team","behind":"Your team changed this dashboard after you opened it.","getLatest":"Get the latest version"}
+  "preferences": {
+    "panelFontScale": "Text size",
+    "followGlobalFontScale": "Use global"
+  },
+  "countryHistory": {
+    "title": "Daily country history"
+  },
+  "teamDashboards": {
+    "desc": "Dashboards your team shares. Open one to add it as a new tab.",
+    "empty": "Your team hasn't shared a dashboard yet. Share this tab to give everyone on your team its panels, sizes and map.",
+    "open": "Open {{name}} as a new tab",
+    "stopSharing": "Stop sharing {{name}}",
+    "shareTab": "Share this tab with your team",
+    "shareChanges": "Share this tab's changes with your team",
+    "behind": "Your team changed this dashboard after you opened it.",
+    "getLatest": "Get the latest version"
+  }
 }

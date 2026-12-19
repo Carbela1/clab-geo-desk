@@ -1,9 +1,15 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { test } from 'node:test';
+import { test as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { parse } from 'yaml';
 import { GLOSSARY_TERMS } from '../blog-site/src/data/glossary.ts';
 import { COMPARISON_PAGES } from '../scripts/build-comparison-pages.mjs';
+
+
+const test = retireUpstreamTests(nodeIt, [
+  "all 50 supplied Bing URLs have unique, complete 150\u2013160 character descriptions",
+], "seo");
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const urls = JSON.parse(read('tests/fixtures/seo/bing-short-descriptions-2026-09-12.json'));

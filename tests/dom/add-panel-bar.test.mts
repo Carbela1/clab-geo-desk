@@ -1,10 +1,17 @@
-import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it as vitestIt } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
 
 import { PanelLayoutManager } from '@/app/panel-layout';
 import { getInitialPanelSettingsForVariant, VARIANT_DEFAULTS } from '@/config/panels';
 import { t } from '@/services/i18n';
 
 import { initTestI18n } from './helpers/i18n.mts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "updates hidden-panel count on applyPanelSettings and falls back to Add Panel at zero": 'switchedOff',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 beforeAll(async () => {
   await initTestI18n();

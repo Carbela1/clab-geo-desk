@@ -1,4 +1,14 @@
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
+
+const it = retireUpstreamTests(nodeIt, [
+  "keeps recursive current documentation in the exact acquisition scan closure",
+  "keeps volatile inventory totals out of hand-authored acquisition copy",
+  "keeps user-visible prices aligned with generated plan facts",
+  "publishes valid, available, canonical offers in source and built HTML",
+  "states the measured source inventory on every surface that quotes it",
+  "derives depth proof stats from live registries, not literals"
+]);
 import { guardProBuiltOutput, withoutUnbuiltProPaths } from './_lib/pro-built-output.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';

@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 /**
  * Optional About-you questions on the MCP connect screen (U4, R7). Rendered as
  * a collapsed section under the consent details, only when the account has not
@@ -41,7 +42,7 @@ export interface McpAboutYouSection {
 const QUESTIONS: ReadonlyArray<{ id: AboutYouChoiceQuestionId; label: string; options: Record<string, string> }> = [
   {
     id: 'primaryUse',
-    label: 'What will you mainly use World Monitor for?',
+    label: 'What will you mainly use ' + PRODUCT_NAME + ' for?',
     options: {
       news: 'News and world events',
       markets: 'Markets and trading',
@@ -100,7 +101,7 @@ export async function mountMcpAboutYou(
   section.id = SECTION_ID;
   section.className = 'about-you';
   const summary = document.createElement('summary');
-  summary.textContent = 'Optional: how will you use World Monitor?';
+  summary.textContent = 'Optional: how will you use ' + PRODUCT_NAME + '?';
   section.append(summary);
 
   for (const question of QUESTIONS) {

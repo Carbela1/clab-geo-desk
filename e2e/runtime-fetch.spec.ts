@@ -1,4 +1,10 @@
-import { expect, test } from '@playwright/test';
+import { expect, test as upstreamTest } from '@playwright/test';
+import { retireUpstreamTests } from './_lib/clab-retired';
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const test = retireUpstreamTests(upstreamTest, {
+  'runtime fetch patch falls back to cloud for local failures': 'brand',
+  'cloud fallback allowed with valid WorldMonitor API key': 'brand',
+});
 
 test.describe('desktop runtime routing guardrails', () => {
   test('runtime fetch patch falls back to cloud for local failures', async ({ page }) => {

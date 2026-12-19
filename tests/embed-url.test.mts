@@ -1,4 +1,6 @@
 import { describe, it } from 'node:test';
+// C-LAB Geo Desk: product name comes from brand.config.json.
+import { PRODUCT_NAME } from '../src/config/brand';
 import assert from 'node:assert/strict';
 import {
   buildEmbedIframeSnippet,
@@ -151,7 +153,7 @@ describe('embed URL contract', () => {
 
   it('escapes iframe snippet attributes', () => {
     const snippet = buildEmbedIframeSnippet('https://www.worldmonitor.app/embed?layers=weather&x="><script>');
-    assert.ok(snippet.includes('title="World Monitor live map"'));
+    assert.ok(snippet.includes(`title="${PRODUCT_NAME} live map"`));
     assert.ok(snippet.includes('loading="lazy"'));
     assert.ok(snippet.includes('referrerpolicy="strict-origin-when-cross-origin"'));
     assert.ok(snippet.includes('&quot;&gt;&lt;script&gt;'));

@@ -526,7 +526,7 @@ async function fetchBrazil() {
 // newest link is read from the reports page.
 const COMCOM_ORIGIN = 'https://www.comcom.govt.nz';
 const COMCOM_FUEL_PAGE = `${COMCOM_ORIGIN}/regulated-industries/fuel/quarterly-monitoring-reports/`;
-const HONEST_UA = 'WorldMonitor/1.0 (+https://www.worldmonitor.app)';
+const HONEST_UA = 'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)';
 const NZ_MAX_AGE_DAYS = 35;
 const XLSX_MAX_COLUMNS = 16_384;
 // Rows are padded to their rightmost cell, so cap the summed width: a 25-byte

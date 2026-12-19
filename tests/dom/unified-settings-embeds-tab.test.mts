@@ -10,13 +10,33 @@
  * Harness mirrors unified-settings-theater-presets.test.mts: same module
  * mocks, same stub-config shape, same overlay activation flow.
  */
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
 
 import { initTestI18n } from './helpers/i18n.mts';
 import type { UnifiedSettingsConfig } from '@/components/UnifiedSettings';
 import type { AuthSession } from '@/services/auth-state';
 import type { EntitlementState } from '@/services/entitlements';
 import type { EmbedKeyInfo } from '@/services/embed-keys';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "allows retry after a failed mint, including a rerender while pending": 'pro',
+  "distinguishes new reads, rendered panels, and existing map grants on revocation": 'pro',
+  "does not let an old account completion unlock a new account mint or expose its key": 'pro',
+  "hides the page entirely without embedAccess, even with apiAccess": 'pro',
+  "keeps one mint pending across repeated Enter and a rerender": 'pro',
+  "keeps open pages when an unchanged entitlement arrives while the search hides the Embeds row": 'pro',
+  "mints a key, shows the plaintext once, and keeps it out of the list": 'pro',
+  "never sends a revoke to the API-key service, or a mint to the embed one": 'pro',
+  "revokes through the real click delegation once confirmed": 'pro',
+  "says the key is shown once BEFORE anyone clicks create": 'pro',
+  "shows the page for a plan with embedAccess but no apiAccess": 'pro',
+  "shows the page for a verified Clerk PRO role before Convex entitlement hydration": 'pro',
+  "states that an embed key is meant to be published, unlike an API key": 'pro',
+  "still remounts when embed access really goes away": 'pro',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 const session: AuthSession = {
   user: { id: 'A', name: 'User A', email: 'a@example.com', role: 'pro' },

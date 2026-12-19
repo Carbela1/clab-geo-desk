@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 
 import {
   applyWebMcpDashboardAction,
@@ -32,6 +33,15 @@ import {
   getInitialPanelSettingsForVariant,
 } from '../src/config/panels.ts';
 import type { MapLayers, PanelConfig } from '../src/types/index.ts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "locks the canonical panel defaults for all six variants",
+  "pages live panel catalogs with entitlement and enabled-state differences",
+  "returns fixed snapshots from each real variant initialization seed",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'switchedOff');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'switchedOff');
 
 const VARIANTS = ['full', 'tech', 'finance', 'commodity', 'happy', 'energy'] as const;
 

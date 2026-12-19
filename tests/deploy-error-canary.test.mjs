@@ -142,7 +142,7 @@ describe('Axiom response boundary', () => {
       },
     });
     assert.equal(calls.length, 2);
-    assert.match(calls[0].init.headers['User-Agent'], /WorldMonitor/);
+    assert.match(calls[0].init.headers['User-Agent'], /CLabGeoDesk/);
     assert.equal(result.ok, false);
     assert.equal(result.report.alerts[0].route, ROUTE);
     assert.equal(result.report.alerts[0].currentErrors, 2_900);

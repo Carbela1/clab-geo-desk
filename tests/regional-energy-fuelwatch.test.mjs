@@ -93,7 +93,7 @@ describe('Western Australia FuelWatch pump prices', () => {
     const big = withRows(Array.from({ length: 25 }, (_, copy) => lines.map(l => l.replace(/^([^,]*),([^,]*),/, (_, d, n) => `${d},${n} #${copy},`))).flat());
     const [current, previous] = fuelWatchCsvUrls(NOW);
     const serve = status => async (url, options) => {
-      assert.match(options.headers['User-Agent'], /^WorldMonitor\/1\.0/);
+      assert.match(options.headers['User-Agent'], /^CLabGeoDesk\/1\.0/);
       if (url === current) return new Response(status === 200 ? big : 'missing', { status });
       if (url === previous) return new Response(big);
       throw new Error(`unexpected request ${url}`);

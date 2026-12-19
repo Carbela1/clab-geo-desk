@@ -122,7 +122,7 @@ async function queryWindow(window, { token, fetchImpl = fetch }) {
     headers: {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
-      'User-Agent': 'WorldMonitor deploy-error-canary (+https://www.worldmonitor.app)',
+      'User-Agent': 'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)',
     },
     body: JSON.stringify({
       apl: buildCanaryApl(window),

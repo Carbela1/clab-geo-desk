@@ -1,3 +1,5 @@
+import brand from '../brand.config.json';
+
 export type TranslationDictionary = Record<string, unknown>;
 
 export interface I18nTranslateOptions {
@@ -112,11 +114,20 @@ function lookupOptionValue(options: I18nTranslateOptions, name: string): { found
   return { found: true, value: current };
 }
 
+// Brand-wide variables available to every string without passing them at the
+// call site (e.g. "{{appName}}"). Values come from /brand.config.json.
+const GLOBAL_INTERPOLATION_VARS: Record<string, string> = {
+  appName: brand.productName,
+  appShortName: brand.shortName,
+};
+
 function interpolate(template: string, options?: I18nTranslateOptions): string {
-  if (!options || !template.includes('{{')) return template;
+  if (!template.includes('{{')) return template;
   return template.replace(INTERPOLATION_RE, (match, name: string) => {
-    const resolved = lookupOptionValue(options, name);
-    if (!resolved.found) return match;
+    const resolved = options ? lookupOptionValue(options, name) : { found: false, value: undefined };
+    if (!resolved.found) {
+      return hasOwn(GLOBAL_INTERPOLATION_VARS, name) ? GLOBAL_INTERPOLATION_VARS[name]! : match;
+    }
     if (resolved.value === undefined || resolved.value === null) return '';
     return String(resolved.value);
   });

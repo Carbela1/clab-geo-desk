@@ -191,6 +191,7 @@ export async function loadGeoCoverageInputs(repoRoot = DEFAULT_REPO_ROOT, paths 
       sourceGeography,
       policy,
       catalogNames,
+      dormantNames: feeds.CLAB_SWITCHED_OFF_FEED_NAMES ?? new Set(),
       defaultEnabled,
       requiredMappedSourceNames,
       validIso2,
@@ -214,10 +215,12 @@ export function validateSourceGeography({
   catalogNames,
   validIso2,
   requiredMappedSourceNames = new Set(),
+  // C-LAB Geo Desk: feeds switched off in /feature-flags.json keep their entry.
+  dormantNames = new Set(),
 }) {
   const problems = [];
   for (const [name, countries] of sourceGeography) {
-    if (!catalogNames.has(name)) {
+    if (!catalogNames.has(name) && !dormantNames.has(name)) {
       problems.push(
         `source-geography.json: "${name}" is not a configured feed source ` +
         '(rename in src/config/feeds.ts or fix the map)',

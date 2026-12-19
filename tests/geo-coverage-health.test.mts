@@ -48,6 +48,7 @@ const STRATEGIC_FLOOR_MIN = 1;
  * fails closed when any required registry changes, while exact arrays prevent
  * a regional desk (including reviewed non-local []) from masking a local gap.
  */
+// C-LAB Geo Desk: Nikkei Asia and Reuters Asia left the theater presets with their switched-off publishers.
 const EXPECTED_REQUIRED_SOURCE_GEOGRAPHY = new Map<string, readonly string[]>([
   ['Actualite.cd', ['CD']],
   ['Africa News', []],
@@ -116,7 +117,6 @@ const EXPECTED_REQUIRED_SOURCE_GEOGRAPHY = new Map<string, readonly string[]>([
   ['MyJoyOnline', ['GH']],
   ['National Post', ['CA']],
   ['NewsMaker', ['MD']],
-  ['Nikkei Asia', ['JP']],
   ['NRK', ['NO']],
   ['NV EN', ['UA']],
   ['OC Media', ['AM', 'AZ', 'GE']],
@@ -127,7 +127,6 @@ const EXPECTED_REQUIRED_SOURCE_GEOGRAPHY = new Map<string, readonly string[]>([
   ['Radio Tamazuj', ['SD', 'SS']],
   ['Radio-Canada', ['CA']],
   ['Rappler', ['PH']],
-  ['Reuters Asia', []],
   ['RFE/RL Central Asia', []],
   ['RFI Afrique', []],
   ['Rudaw', ['IQ']],

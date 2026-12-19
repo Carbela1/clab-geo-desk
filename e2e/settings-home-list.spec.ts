@@ -125,7 +125,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
       expect(hit, 'the scrim still catches clicks beside the sheet').toBe('unifiedSettingsModal');
       await evidenceScreenshot(sheet, { path: testInfo.outputPath(`settings-sidebar-${viewport.width}.png`) });
 
-      for (const id of ['panels', 'sources', 'api-keys', 'about']) {
+      // C-LAB Geo Desk: the upstream API keys page is hidden (World Monitor accounts).
+      await expect(page.locator('[data-settings-nav="api-keys"]')).toHaveCount(0);
+      for (const id of ['panels', 'sources', 'about']) {
         await page.locator(`[data-settings-nav="${id}"]`).click();
         await expect(page.locator(`#us-page-${id}`)).toBeVisible();
         await expect(currentRow(page)).toHaveAttribute('data-settings-nav', id);

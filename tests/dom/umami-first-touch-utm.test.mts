@@ -1,10 +1,23 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
 
 vi.mock('@/utils/after-paint', () => ({
   scheduleAfterFirstPaint: (fn: () => void) => fn(),
 }));
 
 import { initAnalytics, rememberLandingUtm, resetAnalyticsForTesting } from '@/services/analytics';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "caps stored values at 100 characters": 'analytics',
+  "does not override a payload that already carries utm_source": 'analytics',
+  "does not re-attach on a custom event, and does not consume the pageview": 'analytics',
+  "does not re-attach on a second pageview": 'analytics',
+  "keeps an absolute url absolute": 'analytics',
+  "re-attaches utm_source to the first pageview after the URL sync stripped it": 'analytics',
+  "still removes sensitive params while attaching": 'analytics',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 type BeforeSend = (type: string, payload: Record<string, unknown>) => Record<string, unknown>;
 

@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 import { createTimeoutSignal } from '@/services/timeout-signal';
 /**
  * Standalone channel management window (LIVE panel: add/remove/reorder channels).
@@ -67,7 +68,7 @@ export async function initLiveChannelsWindow(containerEl?: HTMLElement): Promise
   }
 
   if (!containerEl) {
-    document.title = `${t('components.liveNews.manage') ?? 'Channel management'} - World Monitor`;
+    document.title = `${t('components.liveNews.manage') ?? 'Channel management'} - ${PRODUCT_NAME}`;
   }
 
   channels = loadChannelsFromStorage();

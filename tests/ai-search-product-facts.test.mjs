@@ -13,7 +13,8 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { fileURLToPath } from 'node:url';
 
 import {
@@ -31,6 +32,26 @@ import { VERSION_HEADER_RE, withVersionHeader } from '../scripts/build-llms-full
 import { SOURCE_DOMAINS } from '../scripts/crawlable-sources-page.mjs';
 import { validateVolatileInventoryClaims, withStatsRoot } from '../scripts/docs-stats.mjs';
 import { loadStatsForInventoryFacts } from '../scripts/generate-inventory-facts.mjs';
+
+
+const it = retireUpstreamTests(nodeIt, [
+  "quantifies every coverage bullet instead of publishing bare nouns",
+  "stamps the coverage section with a reconciliation date",
+  "does not claim a document freshness the generator cannot measure",
+  "publishes changed registry counts and OpenAPI bytes through the real build pipelines",
+  "matches the generator byte for byte",
+  "publishes the same figures /sources/ and product-facts.json publish",
+  "keeps the hand-authored CII prose agreeing with the generated bullet",
+  "reconciles the map-layer figure the homepage publishes instead of contradicting it",
+  "fails the check run when the committed figures are stale",
+  "re-dates only when the figures move, so regeneration is idempotent",
+  "refuses to carry forward a date that was never a real reconciliation",
+  "bumps a stale file once and then stays put",
+  "keeps hand-authored copy outside the coverage block under the drift scanner",
+  "cannot have its exemption widened by an editorial heading change",
+  "declares a machine-readable version header llms-full can copy",
+  "gives llms-full.txt the same version header as llms.txt",
+], "seo");
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (relativePath) => readFileSync(join(repoRoot, relativePath), 'utf8');

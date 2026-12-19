@@ -13,7 +13,8 @@
 // pushManager API, which are browser-only surfaces. We mock via
 // playwright in a future integration pass.
 
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -37,6 +38,24 @@ import {
   HOSTILE_SCHEMES,
   rawsOf,
 } from './fixtures/hostile-push-urls.mjs';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "does not rewrite apex-exempt paths that Cloudflare serves on the apex",
+  "focuses + navigates an existing same-origin window instead of opening",
+  "keeps the generic first-party host list identical across both halves",
+  "never navigates the dashboard tab off-origin for a laundered first-party path",
+  "opens the target url when no existing window matches",
+  "preserves query and fragment when rewriting on https://tech.worldmonitor.app",
+  "preserves query and fragment when rewriting on https://www.worldmonitor.app",
+  "renders a notification with the payload fields",
+  "reuses the open dashboard tab for a www-absolute target on https://tech.worldmonitor.app",
+  "reuses the open dashboard tab for an apex-absolute target on https://tech.worldmonitor.app",
+  "reuses the open dashboard tab for an apex-absolute target on https://www.worldmonitor.app",
+  "still reuses the dashboard tab for same-origin targets",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'brand');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'brand');
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 

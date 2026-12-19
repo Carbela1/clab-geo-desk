@@ -23,8 +23,8 @@ function forms(value) {
 }
 
 describe('brief string table', () => {
-  it('covers all 28 UI languages with every key', () => {
-    assert.equal(UI_LANGUAGES.length, 28);
+  it('covers all 29 UI languages with every key', () => {
+    assert.equal(UI_LANGUAGES.length, 29); // C-LAB Geo Desk: upstream 28 + Hebrew
     assert.deepEqual(Object.keys(BRIEF_STRINGS).sort(), [...UI_LANGUAGES].sort());
     for (const lang of UI_LANGUAGES) {
       assert.deepEqual(Object.keys(BRIEF_STRINGS[lang]).sort(), [...BRIEF_STRING_KEYS].sort(), lang);

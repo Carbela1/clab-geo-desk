@@ -22,6 +22,18 @@ import {
   digestGateProfile,
 } from '../server/worldmonitor/news/v1/_feeds.ts';
 import { bundleFeedsModule } from './_lib/bundle-feeds-module.mts';
+import { isFeedSwitchedOff } from '../shared/clab-source-policy.ts';
+
+// C-LAB Geo Desk: the shipped views drop publishers switched off in
+// feature-flags.json; the catalog builders do not, so filter the expectation.
+type AnyFeed = { name: string; url: string | Record<string, string> };
+const firstUrl = (url: AnyFeed['url']) => (typeof url === 'string' ? url : Object.values(url)[0]);
+const keep = (f: AnyFeed) => !isFeedSwitchedOff(f.name, firstUrl(f.url));
+const keepList = <T,>(feeds: T[]) => feeds.filter((f) => keep(f as unknown as AnyFeed));
+const keepCats = <T,>(cats: Record<string, T[]>) =>
+  Object.fromEntries(Object.entries(cats).map(([c, list]) => [c, keepList(list)]));
+const keepVariants = <T,>(variants: Record<string, Record<string, T[]>>) =>
+  Object.fromEntries(Object.entries(variants).map(([v, cats]) => [v, keepCats(cats)]));
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tempDir = join(repoRoot, 'tmp-news-catalog-shipped-views-test');
@@ -46,11 +58,11 @@ const plain = (value: unknown) => JSON.parse(JSON.stringify(value));
 
 describe('shipped news catalog views match the catalog in order', () => {
   it('server VARIANT_FEEDS equals the catalog server view', () => {
-    assert.deepEqual(plain(VARIANT_FEEDS), plain(buildServerVariantFeeds()));
+    assert.deepEqual(plain(VARIANT_FEEDS), plain(keepVariants(buildServerVariantFeeds())));
   });
 
   it('server INTEL_SOURCES equals the catalog server intel view', () => {
-    assert.deepEqual(plain(SERVER_INTEL), plain(buildServerIntelSources()));
+    assert.deepEqual(plain(SERVER_INTEL), plain(keepList(buildServerIntelSources())));
   });
 
   it('server editions and gate exemptions equal the catalog', () => {
@@ -68,7 +80,7 @@ describe('shipped news catalog views match the catalog in order', () => {
   });
 
   it('browser FULL_FEEDS equals the catalog browser view, category by category', () => {
-    const expected = plain(buildBrowserCategoryFeeds('full'));
+    const expected = plain(keepCats(buildBrowserCategoryFeeds('full')));
     const shipped = plain(feeds.FULL_FEEDS);
     assert.deepEqual(Object.keys(shipped), Object.keys(expected), 'category order');
     for (const category of Object.keys(expected)) {
@@ -77,6 +89,6 @@ describe('shipped news catalog views match the catalog in order', () => {
   });
 
   it('browser INTEL_SOURCES equals the catalog browser intel view', () => {
-    assert.deepEqual(plain(feeds.INTEL_SOURCES), plain(buildBrowserIntelSources()));
+    assert.deepEqual(plain(feeds.INTEL_SOURCES), plain(keepList(buildBrowserIntelSources())));
   });
 });

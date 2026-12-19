@@ -99,6 +99,9 @@ test('the sheet fills the screen from the top down to the tab bar', async ({ pag
 });
 
 test('a page opens at its top and Back returns the list to where it was', async ({ page }) => {
+  // C-LAB Geo Desk: with the upstream account pages hidden, the home list fits
+  // a 852px phone, so a shorter phone keeps the list scrollable for this check.
+  await page.setViewportSize({ width: 393, height: 600 });
   await boot(page);
   await openSettings(page);
   await sheet(page).evaluate((el) => { el.scrollTop = 80; });

@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 import {
   CANONICAL_FEEDS_META as CANONICAL_FEEDS,
   INTEL_SOURCES_META as INTEL_SOURCES,
@@ -96,6 +97,7 @@ import { hasDesktopKeyAccess } from '../../shared/desktop-key-access.js';
 import { createEmbedKey, listEmbedKeys, revokeEmbedKey, type EmbedKeyInfo } from '@/services/embed-keys';
 import { listMcpClients, revokeMcpClient, fetchMcpQuota, type McpClientInfo, type McpQuota } from '@/services/mcp-clients';
 import { MCP_AGENT_CLIENTS, MCP_SERVER_URL, type McpAgentClient } from '@/config/mcp-agent-clients';
+import { UPSTREAM_ACCOUNTS_ENABLED } from '@/config/clab-features';
 import {
   acknowledgePlanLimitNotice,
   listCurrentPlanLimitNotices,
@@ -1187,6 +1189,7 @@ export class UnifiedSettings {
         return this.config.getAllSourceNames().filter((name) => !disabled.has(name)).length;
       })(),
       theme: getThemePreference(),
+      upstreamAccounts: UPSTREAM_ACCOUNTS_ENABLED,
     };
   }
 
@@ -3509,7 +3512,7 @@ export class UnifiedSettings {
         <p class="mcp-agents-plan-note">
           ${signedIn
             ? 'Your free account includes source listings and a few cached datasets: up to 5 calls a day, in up to 3 sessions.'
-            : 'Your agent asks you to sign in with your World Monitor account. A free account includes a few cached datasets: up to 5 calls a day, in up to 3 sessions.'}
+            : 'Your agent asks you to sign in with your ' + PRODUCT_NAME + ' account. A free account includes a few cached datasets: up to 5 calls a day, in up to 3 sessions.'}
           Pro unlocks every tool.
           <a ${LEGAL_LINK_ATTR} href="${escapeHtml(`${WEB_APP_ORIGIN}/pro`)}" target="_blank" rel="noopener noreferrer">Compare plans</a>
         </p>`;

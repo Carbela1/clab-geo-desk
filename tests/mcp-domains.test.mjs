@@ -5,7 +5,8 @@
 // product-facts generator renders both into the server card and into the
 // sentinel/locator spans of the markdown and JSON discovery files; these tests
 // keep the map complete and every rendered copy equal to the source.
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -25,6 +26,14 @@ import {
   renderJsonDomainSurface,
   renderMarkdownDomainSurface,
 } from '../scripts/lib/mcp-domain-summary.mjs';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "public/agent-view.json description carries the summary and is a fixed point",
+  "public/mcp-server.md carries the summary between its sentinels and is a fixed point",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'seo');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'seo');
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFileSync(resolve(ROOT, path), 'utf8');

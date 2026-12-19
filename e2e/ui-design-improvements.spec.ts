@@ -74,8 +74,9 @@ for (const theme of ['light', 'dark']) {
       if (checkNavigation) {
         await openSettingsPage(page, 'notifications');
         await expect(page.locator('#usNotifUpgradeBtn')).toHaveText('Sign In');
-        await openSettingsPage(page, 'api-keys');
-        await expect(page.locator('#us-page-api-keys .settings-access-gate h3')).toHaveText('API and desktop keys');
+        // C-LAB Geo Desk: upstream API/desktop keys belong to World Monitor
+        // accounts, so the fork hides that Settings page entirely.
+        await expect(page.locator('[data-settings-nav="api-keys"]')).toHaveCount(0);
       }
       await openSettingsPage(page, 'ai');
       await page.locator('#fwImportBtn').click();

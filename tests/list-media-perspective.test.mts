@@ -130,10 +130,11 @@ afterEach(() => {
 });
 
 describe('ListMediaPerspective', () => {
+  // C-LAB Geo Desk: CBS News stands in for New York Times World (publisher switched off).
   it('groups headlines about the subject by outlet home country, then audience', async () => {
     put('Al Arabiya', [article('Al Arabiya', 'Saudi Arabia intercepts missiles over Riyadh')]);
     put('Egypt Independent', [article('Egypt Independent', 'Cairo welcomes Saudi investment pledge')]);
-    put('New York Times World', [article('New York Times World', 'Riyadh airport reopens as Saudi Arabia weighs response')]);
+    put('CBS News', [article('CBS News', 'Riyadh airport reopens as Saudi Arabia weighs response')]);
     put('BBC Persian', [article('BBC Persian', 'Saudi Arabia and Iran resume talks', { lang: 'fa' })]);
     put('Mada Masr', [article('Mada Masr', 'Parliament debates the budget')]);
 
@@ -154,7 +155,7 @@ describe('ListMediaPerspective', () => {
   });
 
   it('reads the retained country pool from its own key', async () => {
-    const source = feed('New York Times World');
+    const source = feed('CBS News');
     assert.equal(feedVariants.get(source.url), 'full', 'fixture premise');
     const parsedAt = Date.now() - 600_000;
     cache.set(feedKey(source), { items: [article(source.name, 'Parliament debates the budget')], parsedAt });

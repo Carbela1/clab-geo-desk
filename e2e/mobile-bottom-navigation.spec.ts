@@ -23,7 +23,10 @@ test.describe('mobile primary navigation (#5201 P0)', () => {
     await expect(tabs).toBeVisible();
     // A first visit opens on the map; Today collapses it and keeps that choice.
     await expect(page.locator('#mapSection')).not.toHaveClass(/collapsed/);
-    await expect(page.locator('.site-footer')).toBeHidden();
+    // C-LAB Geo Desk: the legal footer (AGPL source link + HE/EN disclaimer)
+    // stays visible on every viewport, unlike upstream's collapsed footer.
+    await expect(page.locator('.site-footer')).toBeVisible();
+    await expect(page.locator('.site-footer a.clab-source-link')).toHaveText('Source code');
     await expect(page.locator('.hamburger-btn')).toBeHidden();
     await expect(page.locator('#searchMobileFab')).toHaveCount(0);
 

@@ -38,7 +38,7 @@
 // `npm run freeze:crawlable-live-pulse`. The publishing freshness check
 // also covers this snapshot.
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -291,7 +291,11 @@ if (isMain) {
   const expectedTeasers = `${JSON.stringify({ _comment: comment(snapshotPath, snapshot.capturedAt), ...teasers }, null, 2)}\n`;
   const expectedHtml = renderWelcomeHtml({ rootDir: REPO_ROOT, capturedAt: teasers.capturedAt });
   const expectedProHtml = renderProHtml({ rootDir: REPO_ROOT, capturedAt: teasers.capturedAt });
-  const expectedHomeMarkdown = renderHomeMarkdown({ rootDir: REPO_ROOT, capturedAt: teasers.capturedAt });
+  // C-LAB Geo Desk: the upstream agent homepage public/home.md is removed.
+  const hasHomeMarkdown = existsSync(join(REPO_ROOT, HOME_MARKDOWN_PATH));
+  const expectedHomeMarkdown = hasHomeMarkdown
+    ? renderHomeMarkdown({ rootDir: REPO_ROOT, capturedAt: teasers.capturedAt })
+    : null;
   const outPath = join(REPO_ROOT, TEASERS_OUTPUT_PATH);
   const htmlPath = join(REPO_ROOT, WELCOME_HTML_PATH);
   const proHtmlPath = join(REPO_ROOT, PRO_HTML_PATH);
@@ -301,7 +305,7 @@ if (isMain) {
     if (readFileSync(outPath, 'utf8') !== expectedTeasers) stale.push(TEASERS_OUTPUT_PATH);
     if (readFileSync(htmlPath, 'utf8') !== expectedHtml) stale.push(WELCOME_HTML_PATH);
     if (readFileSync(proHtmlPath, 'utf8') !== expectedProHtml) stale.push(PRO_HTML_PATH);
-    if (readFileSync(homeMarkdownPath, 'utf8') !== expectedHomeMarkdown) stale.push(HOME_MARKDOWN_PATH);
+    if (hasHomeMarkdown && readFileSync(homeMarkdownPath, 'utf8') !== expectedHomeMarkdown) stale.push(HOME_MARKDOWN_PATH);
     if (stale.length > 0) {
       console.error(`[build-welcome-teasers] stale: ${stale.join(', ')}. Run \`npm run teasers:welcome\`.`);
       process.exitCode = 1;
@@ -312,7 +316,7 @@ if (isMain) {
     writeFileSync(outPath, expectedTeasers, 'utf8');
     writeFileSync(htmlPath, expectedHtml, 'utf8');
     writeFileSync(proHtmlPath, expectedProHtml, 'utf8');
-    writeFileSync(homeMarkdownPath, expectedHomeMarkdown, 'utf8');
+    if (hasHomeMarkdown) writeFileSync(homeMarkdownPath, expectedHomeMarkdown, 'utf8');
     console.log(`[build-welcome-teasers] wrote ${TEASERS_OUTPUT_PATH}, ${WELCOME_HTML_PATH}, ${PRO_HTML_PATH}, and ${HOME_MARKDOWN_PATH}`);
   }
 }

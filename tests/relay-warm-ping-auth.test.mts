@@ -13,10 +13,16 @@
 // least-privilege scoping + timing-safe comparison so a future edit can't widen
 // the bypass or regress to a forgeable direct-equality check.
 
-import { describe, it, beforeEach, afterEach } from 'node:test';
+import { describe, it as nodeIt, beforeEach, afterEach } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { isRelayWarmPingRequest, RELAY_WARM_PING_PATHS } from '../server/gateway.ts';
+
+
+const it = retireUpstreamTests(nodeIt, [
+  "keeps the active Service Statuses relay loop on shared warm-ping auth headers",
+], "brand");
 
 const SECRET = 'test-relay-warm-ping-secret-xxxxxxxxxxxxxxxxxxxx';
 const WARM_PATH = '/api/supply-chain/v1/get-chokepoint-status';

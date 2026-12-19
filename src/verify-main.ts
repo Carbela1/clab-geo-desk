@@ -8,6 +8,8 @@
  */
 import './bootstrap/abort-signal-fallbacks';
 import './bootstrap/dom-fallbacks';
+// C-LAB: block upstream hosts before any app module can fetch.
+import './bootstrap/clab-egress-guard';
 import {
   renderClaimCardHtml,
   renderFactChecksHtml,

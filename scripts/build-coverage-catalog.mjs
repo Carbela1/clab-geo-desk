@@ -248,7 +248,7 @@ export async function loadCoverageCatalog({ importModule, readJson }) {
   ]);
   const locale = readJson('src/locales/en.json');
   const writtenDescriptions = readJson(PANEL_DESCRIPTIONS_PATH);
-  assertWrittenDescriptionsTargetPanels(writtenDescriptions, panels.ALL_PANELS);
+  assertWrittenDescriptionsTargetPanels(writtenDescriptions, panels.ALL_PANELS, panels.UPSTREAM_PANEL_IDS);
   const catalog = {
     panelGroups: buildPanelGroups({
       allPanels: panels.ALL_PANELS,
@@ -274,8 +274,9 @@ export async function loadCoverageCatalog({ importModule, readJson }) {
 }
 
 /** A renamed or removed panel would otherwise leave its description orphaned. */
-export function assertWrittenDescriptionsTargetPanels(descriptions, allPanels) {
-  const unknown = Object.keys(descriptions).filter((id) => !allPanels[id]);
+export function assertWrittenDescriptionsTargetPanels(descriptions, allPanels, dormantPanelIds = new Set()) {
+  // C-LAB Geo Desk: panels switched off in /feature-flags.json are dormant, not gone.
+  const unknown = Object.keys(descriptions).filter((id) => !allPanels[id] && !dormantPanelIds.has(id));
   if (unknown.length > 0) {
     throw new Error(`${PANEL_DESCRIPTIONS_PATH} describes unknown panels: ${unknown.join(', ')}`);
   }

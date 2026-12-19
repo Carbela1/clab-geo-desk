@@ -34,8 +34,9 @@ const CSS_START = RENDERER.indexOf('const STYLE_BLOCK = `');
 const CSS = RENDERER.slice(CSS_START, RENDERER.indexOf('</style>`', CSS_START));
 
 describe('ui-languages direction helpers', () => {
-  it('isRtlLanguage is true only for ar and fa', () => {
-    assert.deepEqual(UI_LANGUAGES.filter(isRtlLanguage), ['ar', 'fa']);
+  it('isRtlLanguage is true only for he, ar and fa', () => {
+    // C-LAB Geo Desk adds Hebrew (the default UI language).
+    assert.deepEqual(UI_LANGUAGES.filter(isRtlLanguage), ['he', 'ar', 'fa']);
   });
 });
 

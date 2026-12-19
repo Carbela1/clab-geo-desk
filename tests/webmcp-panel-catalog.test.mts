@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 
 import {
   ALL_PANELS,
@@ -23,6 +24,13 @@ import {
 } from '../src/services/webmcp-panel-catalog.ts';
 import { WEBMCP_TOOL_BUDGETS } from '../src/config/webmcp.ts';
 import type { PanelConfig } from '../src/types/index.ts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "reports configured, enabled, mounted, entitled, and gated reasons",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'switchedOff');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'switchedOff');
 
 function liveState(
   variant: string,

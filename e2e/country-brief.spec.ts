@@ -1,3 +1,5 @@
+import { resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
 import type { Page, TestInfo } from '@playwright/test';
 import { test, expect, HYDRATED_MARKET } from './country-brief-fixtures';
 import { captureImfPeriods, type ImfPeriodScenario } from './country-brief-fixtures';
@@ -5,6 +7,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { installCountryBriefDesignData } from './country-brief-design-fixtures';
 import type { CountrySignalOutcome } from '../shared/country-signal-observations';
 import { evidenceScreenshot } from './evidence-screenshot';
+
+// C-LAB Geo Desk: the dashboard self-canonicalizes on the fork's own host.
+const CLAB_DASHBOARD_CANONICAL = `${JSON.parse(readFileSync(resolve(process.cwd(), 'brand.config.json'), 'utf8')).publicUrl}/dashboard`;
 
 // Recording every test was most of this file's runtime (#8347), so CI records
 // nothing and a failure leaves its error, screenshot and evidence files.
@@ -256,7 +261,7 @@ test('country shortcut keeps the dashboard canonical and shares a working dashbo
   await expect(countryName).toBeVisible();
   await page.getByRole('navigation', { name: 'Country topics' }).getByRole('button', { name: 'Economy & trade', exact: true }).click();
   await expectMarkets(page);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.worldmonitor.app/dashboard');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', CLAB_DASHBOARD_CANONICAL);
   await page.locator('#country-deep-dive-panel .cdp-share-btn').click();
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(new URL('/dashboard?c=UA', page.url()).href);
   const sharedUrl = await page.evaluate(() => navigator.clipboard.readText());
@@ -271,7 +276,7 @@ test('country shortcut keeps the dashboard canonical and shares a working dashbo
   await expect(countryName).toHaveText('Ukraine');
   await expect(countryName).toBeVisible();
   expect(new URL(page.url()).pathname).toBe('/dashboard');
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.worldmonitor.app/dashboard');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', CLAB_DASHBOARD_CANONICAL);
 });
 
 test('country brief renders exact RPC records and preserves the country after reload', async ({ page, countryBrief }, testInfo) => {

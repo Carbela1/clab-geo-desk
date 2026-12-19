@@ -8,11 +8,33 @@
  *
  * Harness mirrors unified-settings-desktop-keys.test.mts.
  */
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
 
 import { initTestI18n } from './helpers/i18n.mts';
 import type { UnifiedSettingsConfig } from '@/components/UnifiedSettings';
 import type { AuthSession } from '@/services/auth-state';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "shows the %s state": 'pro',
+  "a failed re-check keeps an active key active and says the check failed": 'pro',
+  "a full re-render resets the section cache so the next refresh is not skipped": 'pro',
+  "a poll keeps a collapsed section collapsed and leaves an unchanged section in place": 'pro',
+  "a rate-limited save says when to try again": 'pro',
+  "a secure origin shows no warning and asks no confirmation": 'pro',
+  "a server that reports disabled shows the operator message and no input": 'pro',
+  "an empty field posts nothing": 'pro',
+  "appears when the verdict arrives after Settings opened": 'pro',
+  "does not render on worldmonitor.app (the route answers 404)": 'pro',
+  "on an insecure origin warns and posts nothing until confirmed": 'pro',
+  "remove clears the state to \"no key\"": 'pro',
+  "renders on a self-hosted install with the relay and trust copy": 'pro',
+  "saving a key the server reports active shows the active state": 'pro',
+  "saving an invalid key shows the invalid state and keeps focus in the field": 'pro',
+  "the account key form reads its own name field, not the desktop key field above it": 'pro',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 const session: AuthSession = { user: null, isPending: false };
 const features = new Set<string>();

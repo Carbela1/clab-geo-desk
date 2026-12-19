@@ -34,7 +34,7 @@ const BLOG_AUTHORS_DIR = new URL('../blog-site/src/pages/authors/', import.meta.
 const GLOSSARY_SOURCE = new URL('../blog-site/src/data/glossary.ts', import.meta.url);
 const ROOT_SITEMAP = new URL('../public/sitemap.xml', import.meta.url);
 const LOCAL_SITEMAP_URL = new URL(`../public/${SITEMAP_MAIN_FILENAME}`, import.meta.url);
-const USER_AGENT = 'WorldMonitor-IndexNow/1.0 (+https://www.worldmonitor.app)';
+const USER_AGENT = 'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)';
 // Every host is submitted sequentially inside one 10-minute job, and fetch has
 // no default deadline — one unresponsive search engine would otherwise stall
 // the run until the job timeout and leave later hosts unsubmitted.

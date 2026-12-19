@@ -122,7 +122,7 @@ describe('Argentina Secretaría de Energía pump prices', () => {
     const calls = [];
     const fetchFn = async (url, options) => {
       calls.push(url);
-      assert.match(options.headers['User-Agent'], /^WorldMonitor\/1\.0/);
+      assert.match(options.headers['User-Agent'], /^CLabGeoDesk\/1\.0/);
       if (url !== SEARG_CSV_URL) throw new Error(`unexpected request ${url}`);
       return new Response(csv);
     };

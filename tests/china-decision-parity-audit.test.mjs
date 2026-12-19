@@ -335,7 +335,7 @@ describe('China decision-signal static and staging audit (#5580)', () => {
     });
     assert.equal(seen.length, 1);
     assert.equal(seen[0].userAgent, CHINA_DECISION_PARITY_USER_AGENT);
-    assert.match(CHINA_DECISION_PARITY_USER_AGENT, /^worldmonitor-[\w-]+\/\d/);
+    assert.match(CHINA_DECISION_PARITY_USER_AGENT, /^CLabGeoDesk\/\d/);
   });
 });
 

@@ -2,12 +2,19 @@ import { strict as assert } from 'node:assert';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import test from 'node:test';
+import nodeTest from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { fileURLToPath } from 'node:url';
 
 import { COUNTRY_CORPUS_NAMES, COUNTRY_CORPUS_SLUGS } from '../api/_country-corpus-slugs.generated.js';
 import { loadCountryCorpusIdentities } from '../scripts/build-crawlable-corpus.mjs';
 import { MIN_CORPUS_COUNTRIES } from '../scripts/generate-country-corpus-slugs.mjs';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "every mapped slug is a country page the published sitemap lists",
+];
+const test = retireUpstreamTests(nodeTest, CLAB_RETIRED, 'seo');
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 

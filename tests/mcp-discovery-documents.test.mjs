@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { test } from 'node:test';
+import { test as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 
 import {
   GUIDE_PATH,
@@ -11,6 +12,11 @@ import {
 } from '../scripts/generate-mcp-discovery-documents.mjs';
 import * as generated from '../api/mcp/discovery-documents.generated.ts';
 import { serverCardTools } from '../api/mcp/server-card-tools.ts';
+
+
+const test = retireUpstreamTests(nodeIt, [
+  "the embedded MCP discovery documents match the files under public/",
+], "seo");
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 

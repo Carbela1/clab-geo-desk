@@ -23,13 +23,13 @@
       if (url.protocol !== 'https:') {
         return false;
       }
-      if (url.hostname === 'worldmonitor.app' || url.hostname.endsWith('.worldmonitor.app')) {
+      if (url.hostname === 'geo.clabdesk.com') {
         return true;
       }
       // Any other host (a Vercel preview) is trusted only as the deployment
       // that served this sandbox. Never match previews by name pattern: a
       // Vercel project subdomain goes to whichever account claims the name
-      // first, so `worldmonitor-*-eliewm` hosts are registrable by anyone.
+      // first, so project-name hosts are registrable by anyone.
       return url.origin === window.location.origin;
     } catch (_err) {
       return false;

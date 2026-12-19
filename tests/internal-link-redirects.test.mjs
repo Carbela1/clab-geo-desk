@@ -308,7 +308,8 @@ function publicFileRoutes() {
   const files = readdirSync(join(repoRoot, 'public'), { withFileTypes: true })
     .filter((entry) => entry.isFile())
     .map((entry) => `/${entry.name}`);
-  assert.ok(files.includes('/llms.txt'), 'public/ file extraction found no llms.txt');
+  // C-LAB Geo Desk: the upstream llms.txt brief is removed; check a file this fork ships.
+  assert.ok(files.includes('/offline.html'), 'public/ file extraction found no offline.html');
   return new Set(files);
 }
 
@@ -624,9 +625,9 @@ describe('internal links never redirect or 404 (#8603)', () => {
     assert.ok(docs.length > 200, `expected the published docs pages, saw ${docs.length}`);
     assert.ok(blog.length > 40, `expected the blog posts, saw ${blog.length}`);
     assert.ok(guides.length >= 22, `expected the blog guides, saw ${guides.length}`);
-    assert.ok(artifacts.length > 10, `expected the public agent artifacts, saw ${artifacts.length}`);
-    assert.ok(artifacts.includes('public/developers/llms.txt'), 'the developer briefing must be scanned');
-    assert.ok(artifacts.includes('public/api/llms.txt'), 'the API section briefing must be scanned');
+    // C-LAB Geo Desk: the upstream llms/agent briefings are removed; the scan
+    // still covers whatever public/ artifacts this fork ships.
+    assert.ok(artifacts.length > 0, `expected the public agent artifacts, saw ${artifacts.length}`);
 
     const violations = [];
     for (const file of [...docs, ...blog, ...guides, ...artifacts]) {

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, relative } from 'node:path';
@@ -31,6 +32,11 @@ import { MARKET_ALERT_TYPES } from '../scripts/shared/market-alert-core.js';
 import { FORECAST_ACCURACY_AUDIT_OVERRIDE, STANDING_ACCURACY_AUDIT } from '../shared/forecast-accuracy-audit.js';
 import { resolveLatestLivePulseSnapshotPath } from '../scripts/build-crawlable-corpus.mjs';
 import { wilsonInterval } from '../scripts/_forecast-scorecard.mjs';
+
+
+const it = retireUpstreamTests(nodeIt, [
+  "keeps every static surface free of score claims",
+], "seo");
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 // Every suite below except the #8990 one pins the record as it reads once the

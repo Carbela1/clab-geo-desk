@@ -8,6 +8,7 @@ import { bundleFeedsModule } from './_lib/bundle-feeds-module.mts';
 import { SOURCE_TIERS, SOURCE_TYPES, SOURCE_PROPAGANDA_RISK } from '../src/config/source-provenance.ts';
 import { isAllowedDomain } from '../api/_rss-allowed-domain-match.js';
 import { publisherFamilyFor } from '../shared/publisher-families.js';
+import { isFeedSwitchedOff } from '../shared/clab-source-policy.ts';
 
 interface FeedEntry {
   name: string;
@@ -109,6 +110,12 @@ describe('direct licensed news feed pack', () => {
     for (const [name, expected] of Object.entries(DIRECT_PACK)) {
       const clientFeed = findFeed(client.FULL_FEEDS, expected.category, name);
       const serverFeed = findFeed(server.VARIANT_FEEDS.full, expected.category, name);
+      if (isFeedSwitchedOff(name, expected.url)) {
+        // C-LAB Geo Desk: publisher switched off in feature-flags.json; both catalogs drop it.
+        assert.equal(clientFeed, undefined, `client still carries switched-off ${name}`);
+        assert.equal(serverFeed, undefined, `server still carries switched-off ${name}`);
+        continue;
+      }
       assert.ok(clientFeed, `client full/${expected.category} missing ${name}`);
       assert.ok(serverFeed, `server full/${expected.category} missing ${name}`);
       assert.equal(clientFeed.url, expected.url, `client URL drifted for ${name}`);
@@ -121,6 +128,7 @@ describe('direct licensed news feed pack', () => {
   it('also exposes finance-specific rows in their finance variant categories', () => {
     for (const [name, expected] of Object.entries(DIRECT_PACK)) {
       if (!('financeCategory' in expected)) continue;
+      if (isFeedSwitchedOff(name, expected.url)) continue; // C-LAB Geo Desk: covered as absent above
       const clientFeed = findFeed(client.CANONICAL_FEEDS, expected.financeCategory, name);
       const serverFeed = findFeed(server.VARIANT_FEEDS.finance, expected.financeCategory, name);
       assert.ok(clientFeed, `client finance/${expected.financeCategory} missing ${name}`);

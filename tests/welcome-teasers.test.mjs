@@ -15,7 +15,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { fileURLToPath } from 'node:url';
 
 import {
@@ -40,6 +41,11 @@ import {
 } from '../pro-test/src/services/teasers.ts';
 import { resolveLatestLivePulseSnapshotPath } from '../scripts/build-crawlable-corpus.mjs';
 import { CHOKEPOINT_REGISTRY } from '../src/config/chokepoint-registry.ts';
+
+
+const it = retireUpstreamTests(nodeIt, [
+  "moves the agent-facing homepage as-of line with the next pulse",
+], "seo");
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 

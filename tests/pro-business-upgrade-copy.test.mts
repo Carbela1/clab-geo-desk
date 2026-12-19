@@ -3,7 +3,8 @@
  * dashboard (src/) and /pro (pro-test/, a sealed build) wording in step.
  */
 
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -20,6 +21,14 @@ import {
 } from '../src/services/pro-business-upgrade-copy.ts';
 import * as copy from '../src/services/pro-business-upgrade-copy.ts';
 import { catalogTranslate, enTranslate } from './helpers/en-translate.mts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "/pro mirrors switch sentence 10: We could not confirm the switch. Check y",
+  "renders the switch copy in he with every figure",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'pro');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'pro');
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 

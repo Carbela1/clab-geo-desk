@@ -78,7 +78,9 @@ const ENGLISH_CEILING = {
   // and German keeps the "SIGINT" type label.
   // de 170 -> 173, ru 66 -> 67: the fire popup adds the brand "NASA FIRMS" (both),
   // the unit "{{value}} MW" and "Region", which is also the German word.
-  ru: 67, sv: 490, sw: 393, th: 307, tr: 404, uk: 101,
+  // ru 67 -> 68, uk 101 -> 102 (C-LAB Geo Desk): the rebranded strings carry
+  // {{appName}} placeholders, which both catalogues keep verbatim.
+  ru: 68, sv: 490, sw: 393, th: 307, tr: 404, uk: 102,
   vi: 185, zh: 358, 'zh-TW': 358,
 };
 
@@ -89,7 +91,9 @@ function lookup(value, dotted) {
 describe('app locale freshness', () => {
   it('tracks every shipped app locale', () => {
     const shipped = readdirSync(LOCALES_DIR)
-      .filter((name) => name.endsWith('.json') && !['en.json', 'en.shell.json'].includes(name))
+      // C-LAB Geo Desk: he.json is the fork's own locale, maintained by
+      // scripts/clab/todo-translations.py rather than the upstream translation pass.
+      .filter((name) => name.endsWith('.json') && !['en.json', 'en.shell.json', 'he.json'].includes(name))
       .map((name) => name.replace(/\.json$/, ''))
       .sort();
     assert.deepEqual(shipped, [...LOCALES].sort());

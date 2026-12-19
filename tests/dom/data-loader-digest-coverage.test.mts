@@ -1,8 +1,15 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
 
 import type { AppContext } from '@/app/app-context';
 import type { ListFeedDigestResponse } from '@/generated/client/worldmonitor/news/v1/service_client';
 import type { ClusteredEvent } from '@/types';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "knows which hosts the analytics tracker runs on": 'brand',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 const mocks = vi.hoisted(() => ({
   checkBatchForBreakingAlerts: vi.fn(),

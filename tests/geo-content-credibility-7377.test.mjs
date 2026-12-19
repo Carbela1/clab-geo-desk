@@ -4,7 +4,8 @@
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 
@@ -16,6 +17,16 @@ import {
   SILICON_CANALS_2M_URL,
   WIRED_FEATURE_URL,
 } from '../shared/press.ts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "(b) unifies country reach and renders GitHub stars from the API badge",
+  "(c) surfaces press URLs, About, and the Silicon Canals 2M citation",
+  "(c2) keeps the indexed press document and about pages carrying the same outlets",
+  "(c3) names the outlets in the llms.txt press section, without leaving the first-party links (#7869)",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'seo');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'seo');
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');

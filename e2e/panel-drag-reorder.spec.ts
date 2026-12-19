@@ -322,7 +322,8 @@ test.describe('monitor panel reload', () => {
   });
 
   test('keeps My Monitors in its saved position after refresh', async ({ page }, testInfo) => {
-    const order = ['monitors', 'live-news', 'live-webcams'];
+    // C-LAB Geo Desk: Live Webcams is switched off (feature-flags.json panelsOff).
+    const order = ['monitors', 'live-news'];
     await loadMonitorDashboard(page, order);
     const visibleOrder = () => page.locator('#panelsGrid > .panel[data-panel]:not(.hidden)')
       .evaluateAll(elements => elements.map(element => (element as HTMLElement).dataset.panel));

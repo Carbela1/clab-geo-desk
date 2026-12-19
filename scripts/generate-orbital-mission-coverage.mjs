@@ -25,7 +25,7 @@ import { isMainModule } from './lib/main-module.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const COVERAGE_PATHS = ['scripts/shared/orbital/mission-coverage.data.js'];
 const SEARCH_URL = 'https://earth-search.aws.element84.com/v1/search';
-const USER_AGENT = 'WorldMonitor orbital coverage generator (+https://www.worldmonitor.app)';
+const USER_AGENT = 'CLabGeoDesk/1.0 (+https://geo.clabdesk.com)';
 export const CELL_DEG = 0.25;
 const WIDTH = Math.round(360 / CELL_DEG);
 const HEIGHT = Math.round(180 / CELL_DEG);

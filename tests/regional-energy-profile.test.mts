@@ -132,7 +132,7 @@ test('a provider response survives publication envelope, Redis decoding and both
     nowMs: now,
     fetchFn: async (url, options) => {
       assert.equal(url, 'https://erp.powergrid.gov.bd/w/generations/view_generations');
-      assert.match(options.headers['User-Agent'], /WorldMonitor/);
+      assert.match(options.headers['User-Agent'], /CLabGeoDesk/);
       assert.equal(options.redirect, 'manual');
       return new Response(html);
     },

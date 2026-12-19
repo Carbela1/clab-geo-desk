@@ -195,7 +195,7 @@ export const PUBLIC_PRODUCT_FACTS = {
     "stockExchanges": 29,
     "mcpTools": 108,
     "commands": 628,
-    "languages": 28
+    "languages": 29
   },
   "resilienceCoverage": {
     "ranked": 170,

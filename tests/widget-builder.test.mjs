@@ -564,7 +564,7 @@ describe('widget data-tool contracts', () => {
     for (const prompt of prompts) {
       assert.match(prompt, /### read_page — read a page that search_web returned/);
       assert.match(prompt, /source domain and as-of date/);
-      assert.match(prompt, /Never label web values "Source: WorldMonitor"/);
+      assert.match(prompt, /Never label web values "Source: C-LAB Geo Desk"/);
       assert.match(prompt, /identify the period it covers/);
       assert.match(prompt, /Never infer, extrapolate, estimate or fill from memory/);
       assert.match(prompt, /4 tool calls once you have used search_web/);
@@ -1062,7 +1062,7 @@ describe('widget page reader', () => {
     const read = load(async (_url, init) => { inits.push(init); abort.abort(); return { ok: false }; });
     assert.equal(await read('https://example.com/t', { signal: abort.signal }), null);
     assert.equal(inits.length, 1, 'no Firecrawl fallback after cancellation');
-    assert.match(inits[0].headers['User-Agent'], /WorldMonitor/);
+    assert.match(inits[0].headers['User-Agent'], /CLabGeoDesk/);
     assert.equal(inits[0].signal.aborted, true);
   });
 
@@ -1082,7 +1082,7 @@ describe('widget page reader', () => {
       'https://api.exa.ai/contents', 'https://api.firecrawl.dev/v2/scrape',
     ]);
     const init = calls[1][1];
-    assert.match(init.headers['User-Agent'], /WorldMonitor/);
+    assert.match(init.headers['User-Agent'], /CLabGeoDesk/);
     assert.deepEqual(JSON.parse(init.body), {
       url: 'https://example.com/t', formats: ['markdown'], onlyMainContent: true, maxAge: 0, timeout: 20_000,
     });
@@ -1184,6 +1184,8 @@ describe('widget-agent relay — anonymous data session', () => {
       console: { warn() {} },
       Date: { now: () => now },
       AbortSignal,
+      // C-LAB Geo Desk: the relay mints against this install's own API.
+      APP_API_BASE: 'http://worldmonitor:8080',
       fetch: async (url, init) => { calls.push({ url, init }); return mint(calls.length); },
     });
     assert.ok(start > 0 && end > start, 'Missing widget data session helpers');
@@ -1197,7 +1199,7 @@ describe('widget-agent relay — anonymous data session', () => {
     assert.equal(await context.getWidgetDataSessionToken(), 'wms_1');
     assert.equal(await context.getWidgetDataSessionToken(), 'wms_1');
     assert.equal(calls.length, 1);
-    assert.equal(calls[0].url, 'https://api.worldmonitor.app/api/wm-session');
+    assert.equal(calls[0].url, 'http://worldmonitor:8080/api/wm-session');
     assert.equal(calls[0].init.method, 'POST');
     advance(12 * 3600_000 - 60_000);
     assert.equal(await context.getWidgetDataSessionToken(), 'wms_2');
@@ -2030,11 +2032,11 @@ describe('proxy routing — widgetAgentUrl', () => {
     );
   });
 
-  it('widgetAgentUrl targets proxy.worldmonitor.app (not toRuntimeUrl)', () => {
-    // The URL may be in a constant above the function; search the whole file
+  it('widgetAgentUrl never targets upstream hosts (not toRuntimeUrl)', () => {
+    // C-LAB Geo Desk: no upstream relay; desktop uses the local relay base.
     assert.ok(
-      proxy.includes('proxy.worldmonitor.app'),
-      'Must target proxy.worldmonitor.app directly (sidecar destroys SSE via arrayBuffer)',
+      !proxy.includes('proxy.worldmonitor.app'),
+      'Must not target the upstream proxy.worldmonitor.app relay',
     );
     // Verify the function itself does not use toRuntimeUrl
     const fnIdx = proxy.indexOf('function widgetAgentUrl');
@@ -2540,15 +2542,16 @@ describe('PRO widget — store and sanitizer', () => {
     );
   });
 
-  it('widget sandbox trusts worldmonitor.app hosts and never a vercel.app name pattern', () => {
+  it('widget sandbox trusts only the C-LAB Geo Desk host and never a vercel.app name pattern', () => {
+    // C-LAB Geo Desk: the self-hosted sandbox trusts its own exact hostname.
     assert.ok(
-      sandbox.includes("url.hostname === 'worldmonitor.app'")
-        && sandbox.includes("url.hostname.endsWith('.worldmonitor.app')"),
-      'sandbox must parse hostname and allow the worldmonitor.app apex/subdomains only',
+      sandbox.includes("url.hostname === 'geo.clabdesk.com'"),
+      'sandbox must parse hostname and allow the exact geo.clabdesk.com host',
     );
+    assert.ok(!sandbox.includes('worldmonitor.app'), 'sandbox must not trust upstream hosts');
     assert.ok(
-      !sandbox.includes("endsWith('worldmonitor.app')") && !sandbox.includes('endsWith("worldmonitor.app")'),
-      'sandbox must not use raw suffix checks that allow evilworldmonitor.app',
+      !sandbox.includes("endsWith('clabdesk.com')") && !sandbox.includes('endsWith("clabdesk.com")'),
+      'sandbox must not use raw suffix checks that allow evilclabdesk.com',
     );
     // `<project>.vercel.app` goes to whichever Vercel account claims the name
     // first, so a team-slug suffix proves nothing. Previews are trusted only
@@ -2625,15 +2628,15 @@ describe('PRO widget — store and sanitizer', () => {
     const invalidMessages = [
       {
         data: { type: 'other', id: 'wm-1', token: 'test-token', html: '<p>bad type</p>' },
-        origin: 'https://worldmonitor.app',
+        origin: 'https://geo.clabdesk.com',
       },
       {
         data: { type: 'wm-html', id: 'wrong-id', token: 'test-token', html: '<p>bad id</p>' },
-        origin: 'https://worldmonitor.app',
+        origin: 'https://geo.clabdesk.com',
       },
       {
         data: { type: 'wm-html', id: 'wm-1', token: 'wrong-token', html: '<p>bad token</p>' },
-        origin: 'https://worldmonitor.app',
+        origin: 'https://geo.clabdesk.com',
       },
     ];
     for (const invalidMessage of invalidMessages) {
@@ -2844,7 +2847,7 @@ describe('PRO widget — store and sanitizer', () => {
     let guardedAtWrite = false;
     let vmContext;
     const document = {
-      referrer: 'https://worldmonitor.app/dashboard',
+      referrer: 'https://geo.clabdesk.com/dashboard',
       open() {
         // Real document.open() clears Window listeners. The guard must restore
         // its stopper after this reset and before widget HTML begins parsing.
@@ -2904,7 +2907,7 @@ window.dispatchEvent(new Event('click'));
     assert.doesNotThrow(() => {
       message.call(sandboxWindow, {
         data: { type: 'wm-html', id: 'wm-1', token: 'test-token', html: widgetHtml },
-        origin: 'https://worldmonitor.app',
+        origin: 'https://geo.clabdesk.com',
         source: parent,
       });
     });

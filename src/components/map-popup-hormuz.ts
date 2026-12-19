@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 import type { HormuzBypassMarker } from '@/services/hormuz-monitor';
 import { t } from '@/services/i18n';
 import { escapeHtml } from '@/utils/sanitize';
@@ -61,7 +62,7 @@ export function renderHormuzBypassPopup(marker: HormuzBypassPopupData): string {
 
   const subtitleText = [kindLabel, marker.subtitle].filter(Boolean).join(' · ');
   const sanctionNote = marker.sanctioned
-    ? '<p class="popup-description"><strong>Sanctions match:</strong> Screened against WorldMonitor OFAC / US-CSL / SEMA entity index.</p>'
+    ? '<p class="popup-description"><strong>Sanctions match:</strong> Screened against ' + PRODUCT_NAME + ' OFAC / US-CSL / SEMA entity index.</p>'
     : '';
 
   return `

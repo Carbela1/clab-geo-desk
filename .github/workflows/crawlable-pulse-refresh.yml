@@ -177,6 +177,8 @@ jobs:
         # Markdown contract: the first capture with a military air reading put
         # a bare URL there, no listed test checked it, and the PR went red on
         # unit-shards instead (#11545).
+        # C-LAB Geo Desk: this fork ships no public/llms.txt, so that test is
+        # retired (tests/_lib/clab-retired-files.json) and left out here.
         if: steps.reconcile.outputs.skip != 'true'
         run: |
           node --import tsx --test --test-concurrency=1 \
@@ -192,8 +194,7 @@ jobs:
             tests/freeze-crawlable-live-pulse.test.mjs \
             tests/welcome-teasers.test.mjs \
             tests/sitemap-generation.test.mjs \
-            tests/country-corpus-slugs-freshness.test.mjs \
-            tests/llms-txt-mcp-tools.test.mjs
+            tests/country-corpus-slugs-freshness.test.mjs
       - name: Open the weekly pulse PR
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         env:

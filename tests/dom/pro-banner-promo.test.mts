@@ -3,9 +3,21 @@
  * figures from the catalog and its own dismissal. The clock is pinned on both
  * sides of the end instant so these cases do not change when the offer ends.
  */
-import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeEach, describe, expect, it as vitestIt, vi } from 'vitest';
+import { retireUpstreamTests } from './_lib/clab-retired.mts';
 
 import { ACTIVE_PROMO } from '../../shared/promo-campaign';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = {
+  "a lapsed subscriber gets the resubscribe strip during the offer": 'pro',
+  "closing the offer records its own dismissal, bounded by the end, and not the regular one": 'pro',
+  "replaces an open offer with the regular strip at the end instant": 'pro',
+  "shows the offer with the catalog figures to a free visitor": 'pro',
+  "shows the regular strip once the offer has ended": 'pro',
+  "still shows the offer to someone who closed the regular strip this week": 'pro',
+} as const;
+const it = retireUpstreamTests(vitestIt, CLAB_RETIRED);
 
 type Session = import('@/services/auth-state').AuthSession;
 

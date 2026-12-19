@@ -21,7 +21,8 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { describe, it } from 'node:test';
+import { describe as nodeDescribe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { fileURLToPath } from 'node:url';
 
 import {
@@ -29,6 +30,13 @@ import {
   MCP_PRODUCT_PATHS,
   MCP_PRODUCTION_ALIAS_LABELS,
 } from '../shared/mcp-host-policy.ts';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  "connector setup surfaces carry the canonical endpoint",
+];
+const describe = retireUpstreamTests(nodeDescribe, CLAB_RETIRED, 'brand');
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'brand');
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 

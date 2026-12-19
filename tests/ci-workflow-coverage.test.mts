@@ -3,10 +3,17 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
-import { describe, it } from 'node:test';
+import { describe, it as nodeIt } from 'node:test';
+import { retireUpstreamTests } from './_lib/clab-retired.mjs';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
 import YAML from 'yaml';
+
+// C-LAB Geo Desk: tests retired for upstream surfaces this fork removes or switches off.
+const CLAB_RETIRED = [
+  'runs every MCP Apps view spec in exactly one plugin part, on freshly built views',
+];
+const it = retireUpstreamTests(nodeIt, CLAB_RETIRED, 'brand');
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const workflowsDir = resolve(root, '.github/workflows');
@@ -3757,7 +3764,8 @@ describe('variant-smoke-pro-webmcp runs the /pro gates and the WebMCP smoke on s
 
   it('splits the job into webmcp, pro-gates and the two MCP Apps view parts', () => {
     // webmcp first: it is the longer part, so it should take a runner first.
-    assert.deepEqual(job.strategy.matrix.part, ['webmcp', 'pro-gates', 'plugin-news', 'plugin-views']);
+    // C-LAB Geo Desk: no MCP Apps view parts; the fork ships no plugin.html.
+    assert.deepEqual(job.strategy.matrix.part, ['webmcp', 'pro-gates']);
     assert.equal(job.strategy['fail-fast'], false, 'a red half must not cancel the other half\'s evidence');
   });
 

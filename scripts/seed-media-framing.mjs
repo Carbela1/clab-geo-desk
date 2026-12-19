@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { allSettledWithConcurrency, getRedisCredentials, loadEnvFile, redisCommand, runSeed, withRetry, SEED_REDIS_RETRY_ATTEMPTS } from './_seed-utils.mjs';
 import { extractFirstJsonObject } from './_llm-json.mjs';
+import { isFeedSwitchedOff } from './clab/feed-policy.mjs';
 import { listRankableCountries } from './shared/rankable-universe.mjs';
 import { countryMentionTerms, localizedCountryNames, mentionsCountry, mentionsLocalizedCountry } from './shared/country-mention.js';
 import {
@@ -75,6 +76,9 @@ export function mediaFramingFeeds(catalog = NEWS_CATALOG) {
   const byUrl = new Map();
   const add = (edition, feed) => {
     if (typeof feed.url !== 'string') return;
+    // C-LAB Geo Desk: ListMediaPerspective reads VARIANT_FEEDS, which drops
+    // publishers switched off in feature-flags.json.
+    if (isFeedSwitchedOff(feed.name, feed.url)) return;
     const key = `${FEED_KEY_PREFIX}:${edition}:${feed.url}`;
     const known = byUrl.get(feed.url);
     if (!known) byUrl.set(feed.url, { name: feed.name, url: feed.url, keys: [key] });

@@ -7,26 +7,26 @@
  * literal (scripts regex-parse it); tests/ui-languages.test.mjs pins them.
  */
 
-/** @type {readonly ['en','bg','cs','fr','de','el','es','hr','hu','it','pl','pt','nl','sv','ru','uk','ar','fa','zh','zh-TW','ja','ko','ro','tr','th','vi','hi','sw']} */
+/** @type {readonly ['he','en','bg','cs','fr','de','el','es','hr','hu','it','pl','pt','nl','sv','ru','uk','ar','fa','zh','zh-TW','ja','ko','ro','tr','th','vi','hi','sw']} */
 export const UI_LANGUAGES = Object.freeze([
-  'en', 'bg', 'cs', 'fr', 'de', 'el', 'es', 'hr', 'hu', 'it', 'pl', 'pt', 'nl', 'sv',
+  'he', 'en', 'bg', 'cs', 'fr', 'de', 'el', 'es', 'hr', 'hu', 'it', 'pl', 'pt', 'nl', 'sv',
   'ru', 'uk', 'ar', 'fa', 'zh', 'zh-TW', 'ja', 'ko', 'ro', 'tr', 'th', 'vi', 'hi', 'sw',
 ]);
 
 /** @type {ReadonlySet<string>} */
 export const UI_LANGUAGE_SET = new Set(UI_LANGUAGES);
 
-/** @type {readonly ['ar','fa']} */
-export const RTL_UI_LANGUAGES = Object.freeze(['ar', 'fa']);
+/** @type {readonly ['ar','fa','he']} */
+export const RTL_UI_LANGUAGES = Object.freeze(['ar', 'fa', 'he']);
 
-/** True for languages written right to left (ar, fa). */
+/** True for languages written right to left (ar, fa, he). */
 export function isRtlLanguage(code) {
   return RTL_UI_LANGUAGES.includes(code);
 }
 
 /** English names, used in LLM prompts (a bare code like `ja` is not enough). */
 export const UI_LANGUAGE_NAMES = Object.freeze({
-  en: 'English', bg: 'Bulgarian', cs: 'Czech', fr: 'French', de: 'German', el: 'Greek',
+  he: 'Hebrew', en: 'English', bg: 'Bulgarian', cs: 'Czech', fr: 'French', de: 'German', el: 'Greek',
   es: 'Spanish', hr: 'Croatian', hu: 'Hungarian', it: 'Italian', pl: 'Polish',
   pt: 'Portuguese', nl: 'Dutch', sv: 'Swedish', sw: 'Swahili', ru: 'Russian',
   uk: 'Ukrainian', ar: 'Arabic', fa: 'Persian', zh: 'Simplified Chinese',

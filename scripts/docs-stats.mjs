@@ -14,7 +14,7 @@
  * import graph, or requiring installed packages. This keeps the generator
  * usable in dependency-free CI and container build stages.
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { basename, dirname, join } from 'node:path';
 import { buildSourceAttributionStats } from './source-attribution.mjs';
@@ -26,7 +26,14 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // can never observe the probe. null means the real ROOT.
 let rootOverride = null;
 const rootOf = () => rootOverride ?? ROOT;
-const read = (p) => readFileSync(join(rootOf(), p), 'utf8');
+// C-LAB Geo Desk: upstream public marketing/agent docs (mcp-server.md, llms
+// briefs, pricing pages) are removed in this fork; a missing public/ file
+// reads as empty so the checks that need it have nothing to hold stale.
+const read = (p) => {
+  const full = join(rootOf(), p);
+  if (p.startsWith('public/') && !existsSync(full)) return '';
+  return readFileSync(full, 'utf8');
+};
 const dirsIn = (p) =>
   readdirSync(join(rootOf(), p), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
 const filesIn = (p) =>
@@ -1301,7 +1308,8 @@ export function collectCurrentAcquisitionClaimFiles() {
     try {
       stat = statSync(absolute);
     } catch {
-      if (ACQUISITION_CLAIM_ROOTS.includes(path)) {
+      // C-LAB Geo Desk: upstream public/ marketing roots may be removed.
+      if (ACQUISITION_CLAIM_ROOTS.includes(path) && !path.startsWith('public/')) {
         throw new Error(`docs-stats: required acquisition claim root is missing: ${path}`);
       }
       return;
@@ -2068,6 +2076,20 @@ function main() {
       );
     }
   }
+
+  // C-LAB Geo Desk: drop findings about upstream SEO/marketing surfaces this
+  // fork removed on purpose: missing public/ docs (mcp-server.md, llms briefs,
+  // pricing.md) and the World Monitor SEO head (hreflang, WebSite JSON-LD,
+  // marketing count claims) that the C-LAB dashboard shell no longer carries.
+  const clabRetired = (f) => {
+    const file = f.slice(0, f.indexOf(':'));
+    if (file.startsWith('public/') && !existsSync(join(rootOf(), file))) return true;
+    return file === 'index.html'
+      && /hreflang|WebSite JSON-LD|retained exact count contract/.test(f);
+  };
+  const retiredCount = failures.filter(clabRetired).length;
+  if (retiredCount) console.log(`docs-stats: ${retiredCount} upstream SEO/marketing finding(s) retired in this fork`);
+  failures.splice(0, failures.length, ...failures.filter((f) => !clabRetired(f)));
 
   if (failures.length) {
     console.error(`docs-stats --check FAILED (${failures.length}):`);

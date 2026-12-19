@@ -1375,7 +1375,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [webmcp, pro-gates, plugin-news, plugin-views]
+        # C-LAB Geo Desk: upstream's plugin-news and plugin-views parts build
+        # the MCP Apps views (plugin.html) for World Monitor's hosted MCP
+        # server, which this fork does not ship, so only two parts run.
+        part: [webmcp, pro-gates]
     runs-on: ubuntu-latest
     # No secrets are injected here. The smoke allows provider-level
     # unavailable/stale states and gates app-level boot, variant, 401,

@@ -20,7 +20,11 @@ import {
   _resetSentryDeferStateForTests,
   _setSentryLoaderForTests,
   scheduleSentryInit,
+  _setClabSentryEnabledForTests,
 } from '@/bootstrap/sentry-defer';
+
+// C-LAB Geo Desk: Sentry is opt-in (VITE_CLAB_SENTRY_ENABLED); these tests cover the opted-in path.
+_setClabSentryEnabledForTests(true);
 
 // ---------------------------------------------------------------------------
 // Helpers

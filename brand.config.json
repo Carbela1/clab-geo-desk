@@ -1,0 +1,17 @@
+{
+  "$comment": "Single source of truth for product naming. Rename the product here only; HTML, PWA manifest, UI strings ({{appName}}), desktop config and server user-agents read from this file.",
+  "productName": "C-LAB Geo Desk",
+  "shortName": "Geo Desk",
+  "tagline": "Real-time global geo-intelligence desk",
+  "description": "Real-time map of geopolitics, markets, energy, climate and infrastructure, built from public data. Information only. Not investment advice or a recommendation.",
+  "descriptionHe": "מפה בזמן אמת של גאופוליטיקה, שווקים, אנרגיה, אקלים ותשתיות. המידע לצורכי מידע בלבד ואינו מהווה ייעוץ השקעות או המלצה.",
+  "publicUrl": "https://geo.clabdesk.com",
+  "parentSiteUrl": "https://clabdesk.com",
+  "parentSiteName": "CLABDESK.COM",
+  "sourceRepoUrl": "https://github.com/Carbela1/clab-geo-desk",
+  "upstreamName": "World Monitor",
+  "upstreamRepoUrl": "https://github.com/koala73/worldmonitor",
+  "license": "AGPL-3.0-only",
+  "desktopIdentifier": "com.clabdesk.geodesk",
+  "userAgent": "CLabGeoDesk/1.0 (+https://geo.clabdesk.com)"
+}

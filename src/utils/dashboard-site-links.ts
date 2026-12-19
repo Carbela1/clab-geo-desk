@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/config/brand';
 /**
  * Site-link markup for the dashboard Settings surface (#10461).
  *
@@ -23,7 +24,7 @@ export function dashboardSiteLinksHtml(origin: string): string {
     `<a class="dashboard-site-links-item" href="${escapeHtml(href)}"`
     + ` target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
   )).join('');
-  return `<nav aria-label="World Monitor site" class="dashboard-site-links-row">`
+  return `<nav aria-label="${PRODUCT_NAME} site" class="dashboard-site-links-row">`
     + `${reference}${pricing}${external}</nav>`;
 }
 

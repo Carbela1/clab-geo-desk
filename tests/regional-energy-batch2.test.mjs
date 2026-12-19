@@ -33,7 +33,7 @@ function server(routes) {
   const calls = [];
   const fetchFn = async (url, options) => {
     calls.push({ url, options });
-    assert.match(options.headers['User-Agent'], /^WorldMonitor\/1\.0/);
+    assert.match(options.headers['User-Agent'], /^CLabGeoDesk\/1\.0/);
     assert.equal(options.redirect, 'manual');
     if (!Object.hasOwn(routes, url)) throw new Error(`unexpected request ${url}`);
     const body = routes[url];
@@ -264,7 +264,7 @@ describe('Guatemala MEM fuel prices', () => {
     const calls = [];
     const fetchFn = async (url, options) => {
       calls.push({ url, method: options.method ?? 'GET' });
-      assert.match(options.headers['User-Agent'], /^WorldMonitor\/1\.0/);
+      assert.match(options.headers['User-Agent'], /^CLabGeoDesk\/1\.0/);
       assert.equal(options.redirect, 'manual');
       if (Object.hasOwn(overrides, url)) return overrides[url];
       if (!Object.hasOwn(files, url)) return new Response('', { status: 404 });

@@ -26,6 +26,8 @@
  * name that a variant doesn't load is a silent no-op rather than an error.
  */
 
+import { isFeedSwitchedOff } from './clab-features';
+
 export interface TheaterPreset {
   /** Stable id, used for the chip's data attribute and future analytics. */
   id: string;
@@ -37,7 +39,7 @@ export interface TheaterPreset {
   sourceNames: readonly string[];
 }
 
-export const THEATER_PRESETS: readonly TheaterPreset[] = [
+const UPSTREAM_THEATER_PRESETS: readonly TheaterPreset[] = [
   {
     id: 'ukraine-war',
     labelKey: 'theaterPresets.ukraineWar.label',
@@ -156,6 +158,13 @@ export const THEATER_PRESETS: readonly TheaterPreset[] = [
     ],
   },
 ];
+
+// C-LAB Geo Desk: publishers switched off in /feature-flags.json are dropped
+// from presets so a preset never offers a source the catalog no longer loads.
+export const THEATER_PRESETS: readonly TheaterPreset[] = UPSTREAM_THEATER_PRESETS.map((preset) => ({
+  ...preset,
+  sourceNames: preset.sourceNames.filter((name) => !isFeedSwitchedOff(name, undefined)),
+}));
 
 export function getTheaterPreset(id: string): TheaterPreset | undefined {
   return THEATER_PRESETS.find((preset) => preset.id === id);
