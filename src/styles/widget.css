@@ -67,3 +67,19 @@ body.clab-widget {
 body.clab-widget > .clab-footer-standalone {
   display: none;
 }
+
+/* Ad-free Live News (subscriber password): small tag beside the panel title. */
+.clab-widget-adfree {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 2px 6px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-strong);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+}

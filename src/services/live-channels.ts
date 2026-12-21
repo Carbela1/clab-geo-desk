@@ -3,6 +3,7 @@ import { STORAGE_KEYS } from '@/config/variants/base';
 import { LIVE_NEWS_SOURCES, type LiveNewsSlotId } from '@/config/live-video-sources';
 import { CHANNEL_ID, type LiveVideoSource } from '@/services/live-video/model';
 import { loadFromStorage, saveToStorage } from '@/utils';
+import { adFreeEntries, isAdFreeMode } from '@/services/clab-adfree';
 
 export interface LiveChannel {
   id: string;
@@ -160,7 +161,13 @@ const DEFAULT_LIVE_CHANNELS = SITE_VARIANT === 'tech' ? TECH_LIVE_CHANNELS : SIT
 
 /** Default channel list for the current variant (for restore in channel management). */
 export function getDefaultLiveChannels(): LiveChannel[] {
-  return [...DEFAULT_LIVE_CHANNELS];
+  return playableInCurrentMode([...DEFAULT_LIVE_CHANNELS]);
+}
+
+/** In ad-free mode a channel with no HLS feed has nothing to play, so it is left out of every list. */
+function playableInCurrentMode(channels: LiveChannel[]): LiveChannel[] {
+  if (!isAdFreeMode()) return channels;
+  return channels.filter((channel) => liveVideoSourceFor(channel).entries.length > 0);
 }
 
 export const BUILTIN_IDS = new Set<string>([
@@ -185,16 +192,19 @@ export function customChannelEntry(channel: LiveChannel): string | null {
 /** What the live video session tries for a channel, in order. */
 export function liveVideoSourceFor(channel: LiveChannel): LiveVideoSource {
   if (isBuiltinId(channel.id)) {
-    return { slot: `live-news/${channel.id}`, entries: LIVE_NEWS_SOURCES[channel.id], origin: 'builtin' };
+    const builtin = LIVE_NEWS_SOURCES[channel.id];
+    return { slot: `live-news/${channel.id}`, entries: isAdFreeMode() ? adFreeEntries(builtin) : builtin, origin: 'builtin' };
   }
   const entry = customChannelEntry(channel);
+  const entries = entry ? [entry] : [];
   // Per-channel slot so failure memory does not bleed across custom streams.
-  return { slot: `live-news/${channel.id}`, entries: entry ? [entry] : [], origin: 'custom' };
+  return { slot: `live-news/${channel.id}`, entries: isAdFreeMode() ? adFreeEntries(entries) : entries, origin: 'custom' };
 }
 
 /** A built-in channel with no configured stream has nothing to play, so channel management hides it. */
 export function hasBuiltinStreams(channel: BuiltinLiveChannel): boolean {
-  return LIVE_NEWS_SOURCES[channel.id].length > 0;
+  const entries = LIVE_NEWS_SOURCES[channel.id];
+  return (isAdFreeMode() ? adFreeEntries(entries) : entries).length > 0;
 }
 
 /** Returns playable optional channels filtered by user country. Channels without geoAvailability pass through. */
@@ -282,10 +292,13 @@ export function loadChannelsFromStorage(): LiveChannel[] {
     const ch = channelMap.get(id);
     if (ch) result.push(ch);
   }
-  return result;
+  return playableInCurrentMode(result);
 }
 
 export function saveChannelsToStorage(channels: LiveChannel[]): void {
+  // Ad-free mode shows a filtered playback view; saving it would drop the hidden
+  // YouTube-only channels, custom entries and renames from the shared record.
+  if (isAdFreeMode()) return;
   const order = channels.map((c) => c.id);
   const custom = channels.filter((c) => !BUILTIN_IDS.has(c.id));
   const builtinNames = new Map<string, string>();
