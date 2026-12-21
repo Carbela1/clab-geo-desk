@@ -73,12 +73,12 @@ body.clab-widget > .clab-footer-standalone {
   display: inline-block;
   margin-inline-start: 8px;
   padding: 2px 6px;
-  border: 1px solid #c6f432;
-  border-radius: 2px;
-  color: #c6f432;
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-strong);
+  letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
   vertical-align: middle;
   white-space: nowrap;

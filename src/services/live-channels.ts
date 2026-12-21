@@ -296,6 +296,9 @@ export function loadChannelsFromStorage(): LiveChannel[] {
 }
 
 export function saveChannelsToStorage(channels: LiveChannel[]): void {
+  // Ad-free mode shows a filtered playback view; saving it would drop the hidden
+  // YouTube-only channels, custom entries and renames from the shared record.
+  if (isAdFreeMode()) return;
   const order = channels.map((c) => c.id);
   const custom = channels.filter((c) => !BUILTIN_IDS.has(c.id));
   const builtinNames = new Map<string, string>();
