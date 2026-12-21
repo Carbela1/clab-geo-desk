@@ -19,6 +19,7 @@ import { initI18n, t } from '@/services/i18n';
 import { ensureWmSession, installWmSessionFetchInterceptor } from '@/services/wm-session';
 import { parseWidgetPanelId, WIDGET_REFRESH_MS } from '../shared/widget-panels';
 import { WIDGET_PANELS } from '@/widget/widget-panels';
+import { enableAdFreeIfKeyValid } from '@/services/clab-adfree';
 
 function applyThemeParam(params: URLSearchParams): void {
   const theme = params.get('theme') === 'light' ? 'light' : 'dark';
@@ -30,6 +31,18 @@ function mountMessage(root: HTMLElement, text: string): void {
   box.className = 'clab-widget-message';
   box.textContent = text;
   root.replaceChildren(box);
+}
+
+function markAdFree(element: HTMLElement): void {
+  const title = element.querySelector('.panel-title');
+  if (!title) return;
+  const badge = document.createElement('span');
+  badge.className = 'clab-widget-adfree';
+  badge.textContent = document.documentElement.lang.startsWith('he') ? 'ללא פרסומות' : 'AD-FREE';
+  badge.title = document.documentElement.lang.startsWith('he')
+    ? 'שידורי הערוצים עצמם, בלי נגן YouTube'
+    : "Broadcasters' own streams, no YouTube player";
+  title.insertAdjacentElement('afterend', badge);
 }
 
 function mountAttribution(root: HTMLElement): void {
@@ -71,11 +84,15 @@ async function bootWidget(): Promise<void> {
   installWmSessionFetchInterceptor();
   void ensureWmSession().catch(() => false);
 
+  // Live News only: a valid subscriber password switches the player to HLS-only, ad-free sources.
+  const adFree = id === 'live-news' && await enableAdFreeIfKeyValid(params.get('key'));
+
   const definition = WIDGET_PANELS[id];
   try {
     const panel = await definition.create();
     const element = panel.getElement();
     element.classList.add('clab-widget-panel');
+    if (adFree) markAdFree(element);
     const frame = document.createElement('div');
     frame.className = 'clab-widget-frame';
     frame.appendChild(element);
