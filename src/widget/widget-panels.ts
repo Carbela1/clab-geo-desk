@@ -76,6 +76,17 @@ async function loadEconomic(panel: Panel): Promise<void> {
   ]);
 }
 
+async function loadPredictions(panel: Panel): Promise<void> {
+  const { fetchPredictionCandidates } = await import('@/services/prediction');
+  const { displayed } = await fetchPredictionCandidates();
+  (panel as import('@/components/PredictionPanel').PredictionPanel).renderPredictions(displayed);
+}
+
+async function loadCrypto(panel: Panel): Promise<void> {
+  const { fetchCrypto } = await import('@/services/market');
+  (panel as import('@/components/MarketPanel').CryptoPanel).renderCrypto(await fetchCrypto());
+}
+
 export const WIDGET_PANELS: Record<WidgetPanelId, WidgetPanelDefinition> = {
   'live-news': {
     create: async () => new (await import('@/components/LiveNewsPanel')).LiveNewsPanel(),
@@ -114,5 +125,33 @@ export const WIDGET_PANELS: Record<WidgetPanelId, WidgetPanelDefinition> = {
     create: async () => new (await import('@/components/NationalDebtPanel')).NationalDebtPanel(),
     load: (panel) => (panel as import('@/components/NationalDebtPanel').NationalDebtPanel).refresh(),
     selfRefreshing: true,
+  },
+  polymarket: {
+    create: async () => new (await import('@/components/PredictionPanel')).PredictionPanel(),
+    load: loadPredictions,
+  },
+  crypto: {
+    create: async () => new (await import('@/components/MarketPanel')).CryptoPanel(),
+    load: loadCrypto,
+  },
+  'cot-positioning': {
+    create: async () => new (await import('@/components/CotPositioningPanel')).CotPositioningPanel(),
+    load: fetchSelf,
+  },
+  'yield-curve': {
+    create: async () => new (await import('@/components/YieldCurvePanel')).YieldCurvePanel(),
+    load: fetchSelf,
+  },
+  'economic-calendar': {
+    create: async () => new (await import('@/components/EconomicCalendarPanel')).EconomicCalendarPanel(),
+    load: fetchSelf,
+  },
+  'material-events': {
+    create: async () => new (await import('@/components/MaterialEventsPanel')).MaterialEventsPanel(),
+    load: fetchSelf,
+  },
+  'macro-tiles': {
+    create: async () => new (await import('@/components/MacroTilesPanel')).MacroTilesPanel(),
+    load: fetchSelf,
   },
 };
