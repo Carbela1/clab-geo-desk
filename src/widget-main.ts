@@ -19,6 +19,7 @@ import { initI18n, t } from '@/services/i18n';
 import { ensureWmSession, installWmSessionFetchInterceptor } from '@/services/wm-session';
 import { parseWidgetPanelId, WIDGET_REFRESH_MS } from '../shared/widget-panels';
 import { WIDGET_PANELS } from '@/widget/widget-panels';
+import { accessDeadline, mountNewsRegistration, newsBrand, watchAccess } from '@/widget/news-access';
 
 function applyThemeParam(params: URLSearchParams): void {
   const theme = params.get('theme') === 'light' ? 'light' : 'dark';
@@ -53,7 +54,7 @@ function mountAttribution(root: HTMLElement): void {
   root.appendChild(bar);
 }
 
-async function bootWidget(): Promise<void> {
+async function bootWidget(temporaryToken?: string): Promise<void> {
   const root = document.getElementById('widgetRoot');
   if (!root) return;
   const params = new URLSearchParams(window.location.search);
@@ -72,8 +73,14 @@ async function bootWidget(): Promise<void> {
   void ensureWmSession().catch(() => false);
 
   const definition = WIDGET_PANELS[id];
+  const brand = newsBrand(params.get('brand'));
+  const he = params.get('lang') === 'he' || document.documentElement.lang.startsWith('he');
+  const lock = () => mountNewsRegistration(root, brand, he, token => { void bootWidget(token); });
+  const access = id === 'live-news' ? await accessDeadline(brand, temporaryToken) : undefined;
+  if (access && access.deadline <= Date.now()) { lock(); return; }
   try {
     const panel = await definition.create();
+    if (access && access.deadline <= Date.now()) { try { panel.destroy(); } catch { /* removing the widget still stops embedded playback */ } lock(); return; }
     const element = panel.getElement();
     element.classList.add('clab-widget-panel');
     const frame = document.createElement('div');
@@ -83,6 +90,11 @@ async function bootWidget(): Promise<void> {
     mountAttribution(root);
     document.title = `${element.querySelector('.panel-title')?.textContent?.trim() || id} | ${PRODUCT_NAME}`;
 
+    if (access) watchAccess(brand, access, () => {
+      try { panel.destroy(); } catch { /* fail closed even if cleanup failed */ }
+      lock();
+    });
+    if (access && !root.contains(element)) return;
     const run = (): void => {
       void definition.load(panel).catch((error: unknown) => {
         console.warn(`[widget] ${id} load failed:`, error);
