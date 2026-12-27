@@ -90,7 +90,10 @@ async function bootWidget(temporaryToken?: string): Promise<void> {
     mountAttribution(root);
     document.title = `${element.querySelector('.panel-title')?.textContent?.trim() || id} | ${PRODUCT_NAME}`;
 
-    if (access) watchAccess(brand, access, () => { panel.destroy(); lock(); });
+    if (access) watchAccess(brand, access, () => {
+      try { panel.destroy(); } catch { /* fail closed even if cleanup failed */ }
+      lock();
+    });
     if (access && !root.contains(element)) return;
     const run = (): void => {
       void definition.load(panel).catch((error: unknown) => {
