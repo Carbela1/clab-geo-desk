@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import { NEWS_TRIAL_MS, previewDeadline, newsBrand, trialKey, watchAccess } from '../src/widget/news-access.ts';
+const map = new Map<string,string>();
+const storage={getItem:(k:string)=>map.get(k)??null,setItem:(k:string,v:string)=>{map.set(k,v)}};
+const start=1_800_000_000_000;
+assert.equal(NEWS_TRIAL_MS,300000);
+assert.equal(previewDeadline(storage,'bella',start),start+300000);
+assert.equal(previewDeadline(storage,'bella',start+299999),start+300000);
+assert.equal(previewDeadline(storage,'bella',start+300001),start+300000);
+assert.equal(previewDeadline(storage,'carbel',start+10),start+300010);
+assert.equal(newsBrand('bella'),'bella');assert.equal(newsBrand(null),'carbel');
+map.set(trialKey('bella'),'NaN');assert.equal(previewDeadline(storage,'bella',start),0);
+map.set(trialKey('bella'),String(start+300001));assert.equal(previewDeadline(storage,'bella',start),0);
+assert.equal(previewDeadline({getItem(){throw Error('blocked')},setItem(){}},'bella',start),0);
+console.log('PASS: 300 seconds, refresh, expiry, independent brands, malformed/blocked storage');
+
+const realNow=Date.now;
+let now=start;
+const events=new EventTarget();
+const doc=new EventTarget();
+const fake={...storage,addEventListener:events.addEventListener.bind(events),removeEventListener:events.removeEventListener.bind(events),
+localStorage:storage,setTimeout:()=>1,clearTimeout:()=>{}};
+Object.defineProperty(globalThis,'window',{value:fake,configurable:true});
+Object.defineProperty(globalThis,'document',{value:doc,configurable:true});
+Date.now=()=>now;
+map.clear();
+let locked=0;
+const deadline=previewDeadline(storage,'carbel',start);
+const cleanup=watchAccess('carbel',{deadline,verified:false},()=>locked++);
+now=start+299999;
+events.dispatchEvent(new Event('focus'));assert.equal(locked,0);
+now=start+300000;
+doc.dispatchEvent(new Event('visibilitychange'));assert.equal(locked,1);
+events.dispatchEvent(new Event('focus'));assert.equal(locked,1);
+cleanup();
+Date.now=realNow;
+console.log('PASS: gate lock callback fires at 300,000 ms and only once');
