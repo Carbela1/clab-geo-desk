@@ -50,7 +50,8 @@ export function watchAccess(brand: NewsBrand, access: {deadline:number;verified:
     window.removeEventListener('focus',check);
     window.removeEventListener('storage',check);
     document.removeEventListener('visibilitychange',check);
-    window.removeEventListener('pagehide',cleanup);
+    window.removeEventListener('pagehide',onHide);
+    window.removeEventListener('pageshow',check);
   };
   function check() {
     if (stopped) return;
@@ -67,10 +68,12 @@ export function watchAccess(brand: NewsBrand, access: {deadline:number;verified:
     // A short periodic check handles wall-clock changes, focus and delayed background timers.
     timer = window.setTimeout(check,Math.min(1000,deadline-now));
   }
+  function onHide(event: PageTransitionEvent) { if (!event.persisted) cleanup(); }
   window.addEventListener('focus',check);
   window.addEventListener('storage',check);
   document.addEventListener('visibilitychange',check);
-  window.addEventListener('pagehide',cleanup,{once:true});
+  window.addEventListener('pagehide',onHide);
+  window.addEventListener('pageshow',check);
   check();
   return cleanup;
 }
